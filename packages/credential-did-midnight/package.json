@@ -1,5 +1,5 @@
 {
-  "name": "@midnight-ntwrk/credential-did-midnight",
+  "name": "@midnightntwrk/credential-did-midnight",
   "version": "1.0.0",
   "description": "Composable Midnight DID binding for Midnight verifiable credentials",
   "license": "Apache-2.0",
@@ -50,7 +50,7 @@
   },
   "dependencies": {
     "@midnight-ntwrk/compact-runtime": "0.21.0",
-    "@midnight-ntwrk/credential-compact": "workspace:*",
+    "@midnightntwrk/credential-compact": "workspace:*",
     "@midnight-ntwrk/midnight-did-domain": "1.0.0-rc1",
     "@midnight-ntwrk/midnight-did-jubjub-schnorr": "1.0.0-rc1",
     "@noble/hashes": "^2.2.0"
@@ -82,7 +82,7 @@
     },
     "compactDependencies": [
       {
-        "package": "@midnight-ntwrk/credential-compact",
+        "package": "@midnightntwrk/credential-compact",
         "compositionEntrypoint": "./credentials/composable.compact"
       }
     ]

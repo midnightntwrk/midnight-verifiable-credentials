@@ -17,16 +17,16 @@ import {
   computeReleaseVersion,
   requireStableVersion,
 } from "./prepare-release-version.mjs";
-import { compareStableVersions } from "./validate-release-base.mjs";
+import { compareBaseToLatest, compareStableVersions } from "./validate-release-base.mjs";
 
 const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../..",
 );
 const supportedTarballNames = [
-  "midnight-ntwrk-credential-model",
-  "midnight-ntwrk-credential-compact",
-  "midnight-ntwrk-credential-did-midnight",
+  "midnightntwrk-credential-model",
+  "midnightntwrk-credential-compact",
+  "midnightntwrk-credential-did-midnight",
 ];
 const writeSupportedTarballs = (directory, version = "1.0.0") => {
   for (const packageName of supportedTarballNames) {
@@ -34,60 +34,7 @@ const writeSupportedTarballs = (directory, version = "1.0.0") => {
   }
 };
 
-test("new-scope publish preflights bootstrap before publishing", () => {
-  const root = mkdtempSync(path.join(os.tmpdir(), "vc-new-scope-test-"));
-  const bin = path.join(root, "bin");
-  const tarballs = path.join(root, "tarballs");
-  mkdirSync(bin);
-  mkdirSync(tarballs);
-  const log = path.join(root, "npm.log");
-  const fakeNpm = path.join(bin, "npm");
-  writeFileSync(fakeNpm, `#!/usr/bin/env bash
-set -euo pipefail
-if [[ "$1" == "--version" ]]; then echo 11.5.1; exit 0; fi
-echo "$*" >> "$FAKE_NPM_LOG"
-if [[ "$1" == "view" ]]; then
-  if [[ "$2" == *@0.3.0 || "$2" == "@midnightntwrk/credential-compact" ]]; then
-    echo 'npm error code E404' >&2
-    exit 1
-  fi
-  echo "$2"
-  exit 0
-fi
-exit 0
-`);
-  chmodSync(fakeNpm, 0o755);
-  try {
-    for (const name of ["credential-model", "credential-compact"]) {
-      const stage = path.join(root, name);
-      const packageDir = path.join(stage, "package");
-      mkdirSync(packageDir, { recursive: true });
-      writeFileSync(path.join(packageDir, "package.json"), JSON.stringify({
-        name: `@midnight-ntwrk/${name}`,
-        version: "0.3.0",
-      }));
-      const packed = spawnSync("tar", [
-        "-czf", path.join(tarballs, `${name}.tgz`), "-C", stage, "package",
-      ]);
-      assert.equal(packed.status, 0, packed.stderr?.toString());
-    }
-    const result = spawnSync("bash", [
-      path.join(repoRoot, "tooling/scripts/publish-midnightntwrk-scope.sh"),
-      tarballs,
-      "latest",
-    ], {
-      encoding: "utf8",
-      env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, FAKE_NPM_LOG: log },
-    });
-    assert.equal(result.status, 1, result.stderr);
-    assert.match(result.stdout, /not on npmjs yet: @midnightntwrk\/credential-compact/u);
-    assert.doesNotMatch(readFileSync(log, "utf8"), /^publish /mu);
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
-});
-
-test("computes rc and stable release metadata", () => {
+ test("computes rc and stable release metadata", () => {
   assert.deepEqual(
     computeReleaseVersion({
       baseVersion: "0.4.0",
@@ -113,14 +60,14 @@ test("computes rc and stable release metadata", () => {
   );
 });
 
-test("prepares the 1.0.0 RC1 with the established undotted npm suffix", () => {
+test("prepares the 1.0.0 RC3 with the established undotted npm suffix", () => {
   assert.deepEqual(
     computeReleaseVersion({
       baseVersion: "1.0.0",
       channel: "rc",
-      rcIndex: "1",
+      rcIndex: "3",
     }),
-    { channel: "rc", version: "1.0.0-rc1", npmTag: "rc" },
+    { channel: "rc", version: "1.0.0-rc3", npmTag: "rc" },
   );
 });
 
@@ -156,13 +103,26 @@ test("orders stable release bases numerically", () => {
   );
 });
 
+test("allows an RC base above a prerelease latest of the same version", () => {
+  assert.deepEqual(compareBaseToLatest("1.0.0", "1.0.0-rc2"), {
+    comparison: 0,
+    prerelease: true,
+  });
+  assert.deepEqual(compareBaseToLatest("1.0.0", "0.0.0-bootstrap.0"), {
+    comparison: 1,
+    prerelease: true,
+  });
+  assert.throws(() => compareBaseToLatest("1.0.0", "not-semver"), /semantic version/u);
+});
+
 test("configures npm publication for the protected OIDC environment", () => {
   const workflow = readFileSync(
     path.join(repoRoot, ".github/workflows/publish.yml"),
     "utf8",
   );
 
-  assert.match(workflow, /^    environment: npm-release$/mu);
+  assert.match(workflow, /^    environment: npm-publish-stable$/mu);
+  assert.doesNotMatch(workflow, /publish-midnightntwrk|environment: npm-release/u);
   assert.match(workflow, /^      id-token: write$/mu);
   assert.match(workflow, /^  group: vc-npm-publish$/mu);
   assert.doesNotMatch(workflow, /MIDNIGHTCI_NPMJS_TOKEN/u);
@@ -221,7 +181,7 @@ case "\${FAKE_NPM_LATEST}" in
     exit 1
     ;;
   mixed)
-    if [[ "$2" == "@midnight-ntwrk/credential-model" && "$3" == "dist-tags.latest" ]]; then
+    if [[ "$2" == "@midnightntwrk/credential-model" && "$3" == "dist-tags.latest" ]]; then
       echo '0.2.0'
     else
       echo 'npm error code E404' >&2
@@ -229,7 +189,7 @@ case "\${FAKE_NPM_LATEST}" in
     fi
     ;;
   mixed-401)
-    if [[ "$2" == "@midnight-ntwrk/credential-model" && "$3" == "dist-tags.latest" ]]; then
+    if [[ "$2" == "@midnightntwrk/credential-model" && "$3" == "dist-tags.latest" ]]; then
       echo '0.2.0'
     elif [[ "$3" == "dist-tags.latest" ]]; then
       echo 'npm error code E401' >&2
@@ -329,12 +289,15 @@ esac
     assert.notEqual(stableOlder.status, 0);
     assert.match(stableOlder.stderr, /must be at least npm latest 1\.1\.0/u);
 
-    const invalidLatest = runValidation("1.0.0-rc1");
+    const prereleaseLatest = runValidation("1.0.0-rc2");
+    assert.equal(prereleaseLatest.status, 0, prereleaseLatest.stderr);
+
+    const prereleaseLatestStable = runValidation("1.0.0-rc2", "release");
+    assert.equal(prereleaseLatestStable.status, 0, prereleaseLatestStable.stderr);
+
+    const invalidLatest = runValidation("not-semver");
     assert.notEqual(invalidLatest.status, 0);
-    assert.match(
-      invalidLatest.stderr,
-      /credential-model has invalid npm latest 1\.0\.0-rc1/u,
-    );
+    assert.match(invalidLatest.stderr, /invalid npm latest not-semver/u);
 
     const registryError = runValidation("error");
     assert.notEqual(registryError.status, 0);
@@ -518,7 +481,7 @@ echo "0.2.0"
     assert.match(readFileSync(npmLog, "utf8"), /--prefer-online/u);
     assert.match(
       readFileSync(npmLog, "utf8"),
-      /--@midnight-ntwrk:registry=https:\/\/registry\.npmjs\.org\//u,
+      /--@midnightntwrk:registry=https:\/\/registry\.npmjs\.org\//u,
     );
     assert.doesNotMatch(result.stdout, /publish-secret/u);
     assert.doesNotMatch(result.stderr, /publish-secret/u);
@@ -777,7 +740,7 @@ fi
     const commands = readFileSync(npmLog, "utf8");
     assert.match(
       commands,
-      /dist-tag add @midnight-ntwrk\/credential-model@1\.0\.0 rc/u,
+      /dist-tag add @midnightntwrk\/credential-model@1\.0\.0 rc/u,
     );
     assert.doesNotMatch(commands, /^publish /mu);
     assert.doesNotMatch(commands, /dist-tag rm/u);
@@ -800,7 +763,7 @@ if env | grep -Fq 'publish-secret'; then
   echo 'registry read received publish credentials' >&2
   exit 42
 fi
-if [[ " $* " != *" --prefer-online "* || " $* " != *" --userconfig /dev/null "* || " $* " != *" --globalconfig /dev/stdin "* || " $* " != *" --@midnight-ntwrk:registry=https://registry.npmjs.org/ "* ]]; then
+if [[ " $* " != *" --prefer-online "* || " $* " != *" --userconfig /dev/null "* || " $* " != *" --globalconfig /dev/stdin "* || " $* " != *" --@midnightntwrk:registry=https://registry.npmjs.org/ "* ]]; then
   echo "registry read is not fresh and anonymous: $*" >&2
   exit 43
 fi
@@ -945,7 +908,7 @@ esac
     assert.equal(protoTagSnapshot.status, 0, protoTagSnapshot.stderr);
     const protoTagState = JSON.parse(readFileSync(statePath, "utf8"));
     assert.equal(
-      protoTagState.packages["@midnight-ntwrk/credential-model"].distTags
+      protoTagState.packages["@midnightntwrk/credential-model"].distTags
         .__proto__,
       "9.9.9",
     );
@@ -954,7 +917,7 @@ esac
     assert.equal(zeroTagSnapshot.status, 0, zeroTagSnapshot.stderr);
     const zeroTagState = JSON.parse(readFileSync(statePath, "utf8"));
     assert.deepEqual(
-      zeroTagState.packages["@midnight-ntwrk/credential-model"].distTags,
+      zeroTagState.packages["@midnightntwrk/credential-model"].distTags,
       { latest: null, rc: null },
     );
 
@@ -966,7 +929,7 @@ esac
       "midnight-vc-npm-release-state.v2",
     );
     assert.deepEqual(
-      savedState.packages["@midnight-ntwrk/credential-model"].distTags,
+      savedState.packages["@midnightntwrk/credential-model"].distTags,
       { latest: null, rc: null },
     );
     const firstRc = verify("rc", "0.4.0-rc1", "first-rc-after");
@@ -1007,7 +970,7 @@ esac
 
     const invalidSnapshot = structuredClone(savedState);
     delete invalidSnapshot.packages[
-      "@midnight-ntwrk/credential-model"
+      "@midnightntwrk/credential-model"
     ].distTags.latest;
     writeFileSync(statePath, `${JSON.stringify(invalidSnapshot)}\n`);
     const missingAbsentState = verify(

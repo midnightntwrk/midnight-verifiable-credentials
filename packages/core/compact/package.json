@@ -1,5 +1,5 @@
 {
-  "name": "@midnight-ntwrk/credential-compact",
+  "name": "@midnightntwrk/credential-compact",
   "version": "1.0.0",
   "description": "Schema-neutral Compact VC and VP semantics",
   "license": "Apache-2.0",

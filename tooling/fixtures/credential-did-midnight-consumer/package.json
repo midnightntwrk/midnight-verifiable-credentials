@@ -8,14 +8,14 @@
     "pnpm": "11.25.0"
   },
   "dependencies": {
-    "@midnight-ntwrk/credential-did-midnight": "file:./vendor/package.tgz"
+    "@midnightntwrk/credential-did-midnight": "file:./vendor/package.tgz"
   },
   "devDependencies": {
     "@types/node": "^24.13.6",
     "typescript": "^5.8.3"
   },
   "scripts": {
-    "test:node": "node --input-type=module -e \"import('@midnight-ntwrk/credential-did-midnight').then(({ midnightDIDMethodId, signMidnightDIDCredentialProof, signMidnightDIDPresentationProof }) => { if (midnightDIDMethodId('#key-1').length !== 32 || typeof signMidnightDIDCredentialProof !== 'function' || typeof signMidnightDIDPresentationProof !== 'function') process.exit(1); })\"",
+    "test:node": "node --input-type=module -e \"import('@midnightntwrk/credential-did-midnight').then(({ midnightDIDMethodId, signMidnightDIDCredentialProof, signMidnightDIDPresentationProof }) => { if (midnightDIDMethodId('#key-1').length !== 32 || typeof signMidnightDIDCredentialProof !== 'function' || typeof signMidnightDIDPresentationProof !== 'function') process.exit(1); })\"",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   }
 }

@@ -1,4 +1,4 @@
-# @midnight-ntwrk/credential-model
+# @midnightntwrk/credential-model
 
 > Maturity: `core`
 > Package class: `dist`
@@ -11,18 +11,17 @@ deployment, proof artifacts, or encoding.
 ## Install
 
 ```bash
-# Planned candidate: run only after registry verification confirms publication.
-pnpm add -E @midnight-ntwrk/credential-model@1.0.0-rc1
+# Pin the published prerelease.
+pnpm add -E @midnightntwrk/credential-model@1.0.0-rc2
 ```
 
-This source tree uses the `1.0.0` release base and prepares `1.0.0-rc1`;
-that candidate is **not published yet**. Install it only after that immutable
-version is verified in the registry. The RC is a prerelease; pin exact versions
+The new scope published `1.0.0-rc2` under the `rc` tag on 2026-11-27. The RC
+is a prerelease; pin exact versions
 for reproducible builds. Inspect registry tags before selecting a stable or
 release-candidate version:
 
 ```bash
-npm view @midnight-ntwrk/credential-model dist-tags --json
+npm view @midnightntwrk/credential-model dist-tags --json
 ```
 
 Do not infer an immutable version from a moving dist-tag in release-sensitive
@@ -43,7 +42,7 @@ It has zero runtime dependencies.
 ## Define a schema
 
 ```ts
-import { defineCredentialSchema } from "@midnight-ntwrk/credential-model";
+import { defineCredentialSchema } from "@midnightntwrk/credential-model";
 
 export const employeeSchema = defineCredentialSchema({
   id: "urn:example:employee",
@@ -73,7 +72,7 @@ Use the assertion function for JSON, configuration, or other untyped input:
 import {
   assertCredentialSchemaDefinition,
   type CredentialSchemaDefinition,
-} from "@midnight-ntwrk/credential-model";
+} from "@midnightntwrk/credential-model";
 
 export const parseSchema = (value: unknown): CredentialSchemaDefinition => {
   assertCredentialSchemaDefinition(value);

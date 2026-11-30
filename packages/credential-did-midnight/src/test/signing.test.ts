@@ -1,8 +1,4 @@
 import {
-  type Proof,
-  pureCircuits as credentialPureCircuits,
-} from "@midnight-ntwrk/credential-compact";
-import {
   createMidnightDIDDocument,
   createMidnightDIDString,
   LedgerToDomain,
@@ -15,6 +11,10 @@ import {
   deriveJubjubPublicKey,
   seedBytesToJubjubSecretScalar,
 } from "@midnight-ntwrk/midnight-did-jubjub-schnorr";
+import {
+  type Proof,
+  pureCircuits as credentialPureCircuits,
+} from "@midnightntwrk/credential-compact";
 import { describe, expect, it } from "vitest";
 
 import {

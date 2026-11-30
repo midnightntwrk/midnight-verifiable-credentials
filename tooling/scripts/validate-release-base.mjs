@@ -31,6 +31,25 @@ export const compareStableVersions = (left, right) => {
   return 0;
 };
 
+const latestVersionPattern =
+  /^((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/u;
+
+export const compareBaseToLatest = (baseVersion, latest) => {
+  const match = latestVersionPattern.exec(latest);
+  if (
+    match === null ||
+    match[2]
+      ?.split(".")
+      .some((part) => /^\d+$/u.test(part) && /^0\d/u.test(part))
+  ) {
+    throw new Error(`npm latest must be a semantic version: ${latest}`);
+  }
+  return {
+    comparison: compareStableVersions(baseVersion, match[1]),
+    prerelease: match[2] !== undefined,
+  };
+};
+
 const parseArgs = (args) => {
   const options = { registry: "https://registry.npmjs.org/" };
   for (let index = 0; index < args.length; index += 1) {
@@ -113,15 +132,16 @@ export const validateReleaseBase = (options) => {
     publishedLatestCount += 1;
 
     let comparison;
+    let prerelease;
     try {
-      comparison = compareStableVersions(baseVersion, latest);
+      ({ comparison, prerelease } = compareBaseToLatest(baseVersion, latest));
     } catch (error) {
       throw new Error(
         `${packageName} has invalid npm latest ${latest}: ${error.message}`,
       );
     }
 
-    if (options.channel === "rc" && comparison <= 0) {
+    if (options.channel === "rc" && (comparison < 0 || (comparison === 0 && !prerelease))) {
       throw new Error(
         `${packageName} release base ${baseVersion} must be newer than npm latest ${latest}`,
       );

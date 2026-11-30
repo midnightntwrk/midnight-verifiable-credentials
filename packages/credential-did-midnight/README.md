@@ -1,24 +1,22 @@
-# @midnight-ntwrk/credential-did-midnight
+# @midnightntwrk/credential-did-midnight
 
 > Release stage: `supported`
 > Maturity: `core extension`
 > Package class: `dist`
 
 Composable Midnight DID binding for the protocol-independent VC/VP primitives
-in `@midnight-ntwrk/credential-compact`.
+in `@midnightntwrk/credential-compact`.
 
 See [`CHANGELOG.md`](./CHANGELOG.md) for package release history.
 
 ## Install
 
 ```bash
-# Planned candidate: run only after registry verification confirms publication.
-pnpm add -E @midnight-ntwrk/credential-did-midnight@1.0.0-rc1
+# Pin the published prerelease.
+pnpm add -E @midnightntwrk/credential-did-midnight@1.0.0-rc2
 ```
 
-This source tree uses the `1.0.0` release base and prepares `1.0.0-rc1`;
-that candidate is **not published yet**. Install it only after that immutable
-version is verified in the registry. It installs the matching Compact core
+The new scope published `1.0.0-rc2` under the `rc` tag on 2026-11-27. It installs the matching Compact core
 dependency; keep the model and Compact packages on that same version. The RC is
 a prerelease. Inspect the moving registry tags before selecting a stable or
 release-candidate graph.
@@ -85,11 +83,11 @@ for the required validation and migration boundary.
 import {
   createMidnightDIDSignerDescriptor,
   resolveMidnightDIDMethodBinding,
-} from "@midnight-ntwrk/credential-did-midnight";
+} from "@midnightntwrk/credential-did-midnight";
 import {
   AuthorizationState,
   SignerRole,
-} from "@midnight-ntwrk/credential-compact";
+} from "@midnightntwrk/credential-compact";
 
 const method = await resolveMidnightDIDMethodBinding({
   resolver,
@@ -122,7 +120,7 @@ it is returned.
 import {
   signMidnightDIDCredentialProof,
   signMidnightDIDPresentationProof,
-} from "@midnight-ntwrk/credential-did-midnight";
+} from "@midnightntwrk/credential-did-midnight";
 
 const credentialProof = signMidnightDIDCredentialProof({
   methodBinding: issuerMethod,
@@ -167,7 +165,7 @@ path. On Unix-like systems, for example:
 
 ```bash
 compact compile --compact-path \
-  "node_modules/@midnight-ntwrk/credential-compact/dist:node_modules/@midnight-ntwrk/credential-did-midnight/dist" \
+  "node_modules/@midnightntwrk/credential-compact/dist:node_modules/@midnightntwrk/credential-did-midnight/dist" \
   src/contract.compact managed/contract
 ```
 
@@ -215,7 +213,7 @@ circuit.
 The packed-package release gate compiles and executes one synthetic composition
 using only public tarball surfaces. It resolves separate issuer and holder
 Midnight DID methods, validates nonempty schema metadata with
-`@midnight-ntwrk/credential-model`, signs typed credential and presentation
+`@midnightntwrk/credential-model`, signs typed credential and presentation
 bodies, and rejects credential-claim, disclosure, body, issuer, holder, method,
 key, relationship, context, and signature substitution. This is
 package-composition evidence, not

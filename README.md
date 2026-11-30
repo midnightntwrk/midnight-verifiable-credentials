@@ -28,9 +28,9 @@ belong in independently versioned consumer repositories.
 
 | Need | Package | Does not provide |
 | --- | --- | --- |
-| Describe and validate a credential schema | `@midnight-ntwrk/credential-model` | Credentials, proofs, protocols, or deployment |
-| Compose schema-neutral VC/VP circuits and encode Compact values | `@midnight-ntwrk/credential-compact` | Issuer trust, status authority, trusted time, or a wallet flow |
-| Map a resolved `did:midnight` Jubjub method into the core types and circuits | `@midnight-ntwrk/credential-did-midnight` | A DID resolver, current-state proof, or trust policy |
+| Describe and validate a credential schema | `@midnightntwrk/credential-model` | Credentials, proofs, protocols, or deployment |
+| Compose schema-neutral VC/VP circuits and encode Compact values | `@midnightntwrk/credential-compact` | Issuer trust, status authority, trusted time, or a wallet flow |
+| Map a resolved `did:midnight` Jubjub method into the core types and circuits | `@midnightntwrk/credential-did-midnight` | A DID resolver, current-state proof, or trust policy |
 
 All three packages are in the executable publication allowlist, and their
 packed artifacts pass build and clean-consumer checks. They are ESM-only
@@ -51,23 +51,19 @@ packages and must not import this repository's source or generated internals.
 
 ## Release channels
 
-The source package graph is the `1.0.0` release base for the planned
-`1.0.0-rc1` candidate, which is **not published yet**. Source manifests keep the
-stable base; the protected publish workflow applies the RC suffix only in its
-release checkout. The current npm `latest` graph is `0.3.0`, and the current `rc`
-graph is `0.3.0-rc1` (registry verified 2026-11-17). These older releases predate
-the flat schema API and Ledger9 profile documented by this source tree. Install
-exact published versions so a consumer build cannot change when a dist-tag moves:
+The source package graph uses the `1.0.0` release base. The new npm scope has
+`1.0.0-rc2` under both `rc` and `latest` tags; `latest` currently points to a
+prerelease, not a stable release (registry verified 2026-11-30). Install exact
+prerelease versions:
 
 ```bash
 pnpm add -E \
-  @midnight-ntwrk/credential-model@0.3.0 \
-  @midnight-ntwrk/credential-compact@0.3.0
+  @midnightntwrk/credential-model@1.0.0-rc2 \
+  @midnightntwrk/credential-compact@1.0.0-rc2
 ```
 
-Add `@midnight-ntwrk/credential-did-midnight@0.3.0` only when the schema implementation or
-consumer uses Midnight DID methods. The `0.3.0-rc1` graph is available under
-the `rc` tag for explicit prerelease evaluation; it is not the stable release.
+Add `@midnightntwrk/credential-did-midnight@1.0.0-rc2` only when the schema
+implementation or consumer uses Midnight DID methods. This is a prerelease.
 See the [quickstart](https://midnightntwrk.github.io/midnight-verifiable-credentials/guide/quickstart)
 for guarded stable and RC installation.
 

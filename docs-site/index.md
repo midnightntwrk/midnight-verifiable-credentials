@@ -19,19 +19,16 @@ belong in independently versioned consumer repositories.
 
 | Package                                   | Responsibility                                               |
 | ----------------------------------------- | ------------------------------------------------------------ |
-| `@midnight-ntwrk/credential-model`        | Credential schema and claim metadata with validation         |
-| `@midnight-ntwrk/credential-compact`      | Schema-neutral Compact VC/VP structures and proof primitives |
-| `@midnight-ntwrk/credential-did-midnight` | Optional Midnight DID-to-core binding and Compact extension  |
+| `@midnightntwrk/credential-model`        | Credential schema and claim metadata with validation         |
+| `@midnightntwrk/credential-compact`      | Schema-neutral Compact VC/VP structures and proof primitives |
+| `@midnightntwrk/credential-did-midnight` | Optional Midnight DID-to-core binding and Compact extension  |
 
 The packages are intentionally small, composable building blocks. None defines
 an issuance or presentation protocol.
 
-This source tree documents the `1.0.0` release base and planned `1.0.0-rc1`
-candidate, which is **not published yet**. The current npm `latest` graph is
-`0.3.0`, and `0.3.0-rc1` is available under `rc` (registry verified 2026-11-17).
-Those older versions predate the flat schema API and Ledger9 profile shown here.
-The [quickstart](/guide/quickstart) distinguishes planned candidate examples from
-published versions and guards moving tags.
+The new npm scope has `1.0.0-rc2` under the `rc` tag; `latest` remains a
+bootstrap placeholder (registry verified 2026-11-27). The
+[quickstart](/guide/quickstart) explains pinned prerelease installation.
 
 ## Trust Boundary
 

@@ -14,31 +14,28 @@
 
 ## Install
 
-This source tree documents the `1.0.0` release base and planned `1.0.0-rc1`
-candidate, which is **not published yet**. The examples below target that
-candidate: run them only after registry verification confirms all three exact
-versions are published. Install only the boundaries the consumer needs:
+This source tree uses the `1.0.0` release base. The examples pin the published
+`1.0.0-rc2` prerelease. Install only the boundaries the consumer needs:
 
 ```bash
 # Metadata only
-pnpm add -E @midnight-ntwrk/credential-model@1.0.0-rc1
+pnpm add -E @midnightntwrk/credential-model@1.0.0-rc2
 
 # Metadata plus schema-neutral Compact primitives
 pnpm add -E \
-  @midnight-ntwrk/credential-model@1.0.0-rc1 \
-  @midnight-ntwrk/credential-compact@1.0.0-rc1
+  @midnightntwrk/credential-model@1.0.0-rc2 \
+  @midnightntwrk/credential-compact@1.0.0-rc2
 
 # Add only for did:midnight method binding
-pnpm add -E @midnight-ntwrk/credential-did-midnight@1.0.0-rc1
+pnpm add -E @midnightntwrk/credential-did-midnight@1.0.0-rc2
 ```
 
 The packages do not provide a concrete credential implementation, wallet flow, exchange
 protocol, DID resolver, status authority, or issuer trust policy. A consumer
 repository owns those choices.
 
-The registry-verified channels on 2026-11-17 remain `latest: 0.3.0` and
-`rc: 0.3.0-rc1`. Those older versions predate the flat schema API and Ledger9
-profile in this source tree; do not use them with the candidate examples below.
+On 2026-11-30, both `rc` and `latest` point to `1.0.0-rc2`; no stable release
+exists under this scope yet.
 
 For release-sensitive automation, this guarded function demonstrates installing
 a published stable graph. It verifies every immutable version before recording
@@ -50,9 +47,9 @@ install_stable_graph() (
   EXPECTED_STABLE="${1:?usage: install_stable_graph VERSION}"
   NPM_REGISTRY="${NPM_REGISTRY:-https://registry.npmjs.org/}"
   for package in \
-    @midnight-ntwrk/credential-model \
-    @midnight-ntwrk/credential-compact \
-    @midnight-ntwrk/credential-did-midnight; do
+    @midnightntwrk/credential-model \
+    @midnightntwrk/credential-compact \
+    @midnightntwrk/credential-did-midnight; do
     if ! actual_version="$(npm view --registry "$NPM_REGISTRY" \
       "${package}@${EXPECTED_STABLE}" version)"; then
       printf 'could not resolve %s@%s\n' \
@@ -66,12 +63,12 @@ install_stable_graph() (
     fi
   done
   pnpm add --registry "$NPM_REGISTRY" -E \
-    "@midnight-ntwrk/credential-model@${EXPECTED_STABLE}" \
-    "@midnight-ntwrk/credential-compact@${EXPECTED_STABLE}" \
-    "@midnight-ntwrk/credential-did-midnight@${EXPECTED_STABLE}"
+    "@midnightntwrk/credential-model@${EXPECTED_STABLE}" \
+    "@midnightntwrk/credential-compact@${EXPECTED_STABLE}" \
+    "@midnightntwrk/credential-did-midnight@${EXPECTED_STABLE}"
 )
 
-install_stable_graph 0.3.0
+# Invoke with an exact version once a stable release exists.
 ```
 
 Keep the package graph on one exact version for reproducible consumer
@@ -80,9 +77,9 @@ builds. The moving `rc` dist-tag may identify a prerelease older or newer than
 
 ```bash
 NPM_REGISTRY="${NPM_REGISTRY:-https://registry.npmjs.org/}"
-MODEL_RC="$(npm view --registry "$NPM_REGISTRY" @midnight-ntwrk/credential-model dist-tags.rc)"
-COMPACT_RC="$(npm view --registry "$NPM_REGISTRY" @midnight-ntwrk/credential-compact dist-tags.rc)"
-DID_RC="$(npm view --registry "$NPM_REGISTRY" @midnight-ntwrk/credential-did-midnight dist-tags.rc)"
+MODEL_RC="$(npm view --registry "$NPM_REGISTRY" @midnightntwrk/credential-model dist-tags.rc)"
+COMPACT_RC="$(npm view --registry "$NPM_REGISTRY" @midnightntwrk/credential-compact dist-tags.rc)"
+DID_RC="$(npm view --registry "$NPM_REGISTRY" @midnightntwrk/credential-did-midnight dist-tags.rc)"
 printf 'model=%s compact=%s did=%s\n' "$MODEL_RC" "$COMPACT_RC" "$DID_RC"
 ```
 
@@ -96,9 +93,9 @@ install_rc_graph() (
   set -euo pipefail
   EXPECTED_RC="${1:?usage: install_rc_graph VERSION}"
   NPM_REGISTRY="${NPM_REGISTRY:-https://registry.npmjs.org/}"
-  MODEL_RC="$(npm view --registry "$NPM_REGISTRY" @midnight-ntwrk/credential-model dist-tags.rc)"
-  COMPACT_RC="$(npm view --registry "$NPM_REGISTRY" @midnight-ntwrk/credential-compact dist-tags.rc)"
-  DID_RC="$(npm view --registry "$NPM_REGISTRY" @midnight-ntwrk/credential-did-midnight dist-tags.rc)"
+  MODEL_RC="$(npm view --registry "$NPM_REGISTRY" @midnightntwrk/credential-model dist-tags.rc)"
+  COMPACT_RC="$(npm view --registry "$NPM_REGISTRY" @midnightntwrk/credential-compact dist-tags.rc)"
+  DID_RC="$(npm view --registry "$NPM_REGISTRY" @midnightntwrk/credential-did-midnight dist-tags.rc)"
   if [[ "$MODEL_RC" != "$EXPECTED_RC" || \
     "$COMPACT_RC" != "$EXPECTED_RC" || "$DID_RC" != "$EXPECTED_RC" ]]; then
     printf 'refusing unapproved RC graph: expected=%s model=%s compact=%s did=%s\n' \
@@ -106,25 +103,24 @@ install_rc_graph() (
     exit 1
   fi
   pnpm add --registry "$NPM_REGISTRY" -E \
-    "@midnight-ntwrk/credential-model@${EXPECTED_RC}" \
-    "@midnight-ntwrk/credential-compact@${EXPECTED_RC}" \
-    "@midnight-ntwrk/credential-did-midnight@${EXPECTED_RC}"
+    "@midnightntwrk/credential-model@${EXPECTED_RC}" \
+    "@midnightntwrk/credential-compact@${EXPECTED_RC}" \
+    "@midnightntwrk/credential-did-midnight@${EXPECTED_RC}"
 )
 ```
 
 Use those install commands only when the reported `rc` versions are the exact
 prerelease graph you intend to evaluate. After recording that version, invoke
-the function explicitly. For the planned candidate, use
-`install_rc_graph 1.0.0-rc1` **only after publication and registry verification**;
-the guard must reject today's older `rc` tags. Keep all three packages on that
-same exact version. Prerelease adoption should not happen implicitly.
+the function explicitly, for example `install_rc_graph 1.0.0-rc2`. Keep all
+three packages on that same exact version. Prerelease adoption should not
+happen implicitly.
 
 ## Define Metadata
 
 `credential-model` validates protocol-neutral credential schema metadata:
 
 ```ts
-import { defineCredentialSchema } from "@midnight-ntwrk/credential-model";
+import { defineCredentialSchema } from "@midnightntwrk/credential-model";
 
 export const membershipSchema = defineCredentialSchema({
   id: "urn:example:membership",

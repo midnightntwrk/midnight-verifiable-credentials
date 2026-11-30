@@ -30,11 +30,11 @@ This repository owns:
 
 The original supported public release graph contained:
 
-- `@midnight-ntwrk/credential-model`;
-- `@midnight-ntwrk/credential-compact`.
+- `@midnightntwrk/credential-model`;
+- `@midnightntwrk/credential-compact`.
 
 [ADR-0017](./0017-midnight-did-binding-extension.md) adds the flat,
-protocol-independent `@midnight-ntwrk/credential-did-midnight` extension while
+protocol-independent `@midnightntwrk/credential-did-midnight` extension while
 preserving the exclusions below.
 
 [ADR-0018](./0018-credential-schema-model.md) replaces the credential-family

@@ -53,7 +53,7 @@ Rules:
 
 - `packages/core` must not depend on adapters, registries, or apps.
 - `packages/credential-did-midnight` may depend on
-  `@midnight-ntwrk/credential-compact` and published Midnight DID packages, but
+  `@midnightntwrk/credential-compact` and published Midnight DID packages, but
   core packages must not depend on it.
 - packages must expose public entrypoints; consumers must not deep-import
   another package's `src`, `dist`, or generated implementation files.
