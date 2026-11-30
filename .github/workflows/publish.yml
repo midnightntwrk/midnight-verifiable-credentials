@@ -39,6 +39,7 @@ jobs:
     outputs:
       npm_tag: ${{ steps.version.outputs.npm_tag }}
       version: ${{ steps.version.outputs.version }}
+      package_count: ${{ steps.version.outputs.package_count }}
     permissions:
       contents: read
       id-token: write
@@ -218,6 +219,8 @@ jobs:
           sparse-checkout: |
             .nvmrc
             tooling/scripts/publish-midnightntwrk-scope.sh
+            tooling/scripts/verify-midnightntwrk-publication.mjs
+            tooling/scripts/npm-public-metadata.mjs
           sparse-checkout-cone-mode: false
 
       - name: Set up Node.js
@@ -236,3 +239,10 @@ jobs:
         env:
           NPM_TAG: ${{ needs.publish.outputs.npm_tag }}
         run: ./tooling/scripts/publish-midnightntwrk-scope.sh release-evidence/npm "$NPM_TAG"
+
+      - name: Verify new-scope versions and dist-tags on npmjs
+        env:
+          NPM_TAG: ${{ needs.publish.outputs.npm_tag }}
+          VERSION: ${{ needs.publish.outputs.version }}
+          PACKAGE_COUNT: ${{ needs.publish.outputs.package_count }}
+        run: node ./tooling/scripts/verify-midnightntwrk-publication.mjs release-evidence/npm "$VERSION" "$NPM_TAG" "$PACKAGE_COUNT"
