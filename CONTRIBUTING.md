@@ -113,7 +113,7 @@ exact package name and version to `minimumReleaseAgeExclude` in
 record a removal date, then remove the exception after the seven-day window. A
 package name must appear only once in the list; update an existing selector with
 pnpm's version-union syntax instead of appending another entry for the same
-package. Do not exempt an entire scope such as `@midnight-ntwrk/*`.
+package. Do not exempt an entire scope such as `@midnightntwrk/*`.
 
 The clean-consumer harness inherits these workspace policies. Registry-mode
 verification adds exact exemptions only for the VC package version that the

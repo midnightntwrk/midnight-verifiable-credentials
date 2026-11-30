@@ -62,7 +62,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   meta = with lib; {
     description = "Midnight verifiable credentials npm artifact tarballs";
-    homepage = "https://github.com/midnight-ntwrk/midnight-verifiable-credentials";
+    homepage = "https://github.com/midnightntwrk/midnight-verifiable-credentials";
     license = lib.licenses.asl20;
     platforms = compact-toolchain.meta.platforms;
   };
