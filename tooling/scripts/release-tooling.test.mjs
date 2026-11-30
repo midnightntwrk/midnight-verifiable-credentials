@@ -811,7 +811,7 @@ case "\${FAKE_NPM_PHASE}" in
     exit 1
     ;;
   zero-tags)
-    echo 'npm error No dist-tags found for @midnight-ntwrk/example' >&2
+    echo 'npm error No dist-tags found for @midnightntwrk/example' >&2
     exit 1
     ;;
   first-rc-after)

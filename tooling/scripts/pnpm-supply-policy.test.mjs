@@ -180,7 +180,7 @@ test("rejects broad and duplicate policy exceptions", () => {
     () =>
       validateRootPnpmSupplyPolicy({
         ...validPolicy,
-        minimumReleaseAgeExclude: ["@midnight-ntwrk/*"],
+        minimumReleaseAgeExclude: ["@midnightntwrk/*"],
       }),
     /must not contain broad selector/,
   );
