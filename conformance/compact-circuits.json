@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "package": "@midnight-ntwrk/credential-compact",
+  "package": "@midnightntwrk/credential-compact",
   "sourceRoot": "packages/core/compact/src",
   "entrypoints": [
     {

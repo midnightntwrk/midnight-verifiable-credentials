@@ -75,15 +75,15 @@ importers:
       '@midnight-ntwrk/compact-runtime':
         specifier: 0.21.0
         version: 0.21.0
-      '@midnight-ntwrk/credential-compact':
-        specifier: workspace:*
-        version: link:../core/compact
       '@midnight-ntwrk/midnight-did-domain':
         specifier: 1.0.0-rc1
         version: 1.0.0-rc1
       '@midnight-ntwrk/midnight-did-jubjub-schnorr':
         specifier: 1.0.0-rc1
         version: 1.0.0-rc1
+      '@midnightntwrk/credential-compact':
+        specifier: workspace:*
+        version: link:../core/compact
       '@noble/hashes':
         specifier: ^2.2.0
         version: 2.4.0

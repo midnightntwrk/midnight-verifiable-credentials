@@ -1,4 +1,4 @@
-import { defineCredentialSchema } from "@midnight-ntwrk/credential-model";
+import { defineCredentialSchema } from "@midnightntwrk/credential-model";
 
 export const accessSchema = defineCredentialSchema({
   id: "urn:fixture:access",

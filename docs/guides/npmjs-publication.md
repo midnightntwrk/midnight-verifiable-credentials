@@ -15,7 +15,7 @@ of this release train.
 
 The normal release workflow uses npm trusted publishing through GitHub OIDC.
 It does not receive a long-lived npm token. Each publish runs in the protected
-`npm-release` GitHub environment and requests `id-token: write` only for the
+`npm-publish-stable` GitHub environment and requests `id-token: write` only for the
 publishing job.
 
 An npm owner must configure a trusted publisher on all supported packages
@@ -26,7 +26,7 @@ with these exact values:
 | Organization | `midnightntwrk` |
 | Repository | `midnight-verifiable-credentials` |
 | Workflow filename | `publish.yml` |
-| Environment | `npm-release` |
+| Environment | `npm-publish-stable` |
 | Allowed action | `npm publish` |
 
 The GitHub environment should require the designated release reviewers and
@@ -71,16 +71,25 @@ Before dispatch:
    reusable packages.
 4. Confirm the package changelog, support policy, and version are current.
 5. Confirm all packages have the exact npm trusted-publisher configuration
-   above and the `npm-release` GitHub environment is protected.
+   above and the `npm-publish-stable` GitHub environment is protected.
 6. Confirm the requested version does not already contain different bytes.
+7. For the next DID-bound VC candidate, verify the exact new-scope DID domain,
+   Jubjub Schnorr, and development DID package versions on npm: inspect their
+   `rc` tags, tarball integrity and dependency metadata, and match those bytes
+   to the corresponding upstream release artifacts. Then pin those versions in
+   the DID binding, regenerate the lockfile under the existing supply policy,
+   and check that packed VC manifests and clean consumer installs resolve the
+   new-scope DID graph. Keep the RC dispatch on hold until that graph passes
+   conformance and the bounded signer proof checks.
 
 The workflow reruns `./run.sh --light`, validates the packed release contents,
 runs local clean-consumer tests, generates SBOMs, and publishes with provenance. It uploads
 the tested tarballs and SPDX SBOMs as a 90-day GitHub Actions artifact.
-Before an RC build starts, it also fails closed unless the manifest base is
-strictly newer than the current npm `latest` version of every catalog package.
-A stable build permits an equal base for an idempotent rerun, but rejects any
-base older than npm `latest`.
+Before an RC build starts, it fails closed if the manifest base is older than
+the current npm `latest` version of any catalog package. An equal base is
+allowed only when `latest` is a prerelease of that base; an equal stable latest
+requires a newer base. A stable build permits an equal base for an idempotent
+rerun, but rejects any base older than npm `latest`.
 Individual catalog packages without a published version are allowed so a new
 package can join an existing release train. The guard rejects a catalog where
 every package appears absent, because that result cannot be distinguished
@@ -90,55 +99,56 @@ registry state is triaged explicitly.
 
 ## Prerelease publication
 
-Published channels (registry verified 2026-11-17; not the planned candidate):
+Published channels for the new scope (registry verified 2026-11-30):
 
 | Channel | Version | Meaning |
 | --- | --- | --- |
-| `latest` | `0.3.0` | Stable consumer release |
-| `rc` | `0.3.0-rc1` | Explicit 0.3 evaluation release |
+| `latest` | `1.0.0-rc2` | RC exposed by the current tag, not a stable release |
+| `rc` | `1.0.0-rc2` | Evaluation release |
 
 Update this table and all guarded install examples only after registry
 verification succeeds. Cutting a changelog section or merging a release PR does
 not make a version installable.
 
-### Planned 1.0.0 RC1
+### 1.0.0 RC series
 
 The reviewed source base is prepared as `1.0.0` in the root and all three
-supported package manifests. The planned npm version is **`1.0.0-rc1`**, which
-is **not published yet**. This supersedes the unpublished `0.4.0` target; it does
-not change the schema migration or authorize a stable release.
+supported package manifests. The new scope has published `1.0.0-rc2`; use an
+unused higher RC index for the next publication.
 
 Use the existing undotted `-rcN` spelling, matching the
-[published Midnight DID RC1](https://github.com/midnightntwrk/midnight-did/releases/tag/v1.0.0-rc1)
+[published Midnight DID RC2](https://github.com/midnightntwrk/midnight-did/releases/tag/v1.0.0-rc2)
 and this repository's earlier npm RCs. Both `-rc1` and `-rc.1` are valid
 [SemVer prereleases](https://semver.org/spec/v2.0.0.html#spec-item-9), but they
-are distinct versions. Do not rewrite the DID dependency versions or mix the
-suffixes within this release sequence. A separately authorized Git tag would
-be `v1.0.0-rc1`; the npm version has no `v` prefix.
+are distinct versions. Do not mix suffixes within this release sequence. The
+DID binding still pins old-scope DID RC1; advance its direct and development
+dependencies only after verifying the exact new-scope DID RC3 registry payload,
+tags, and matching artifacts. A separately authorized Git tag for the next VC
+candidate would be `v1.0.0-rc3`; the npm version has no `v` prefix.
 
 Keep committed manifests at the stable base, not the suffixed version. Check
 the exact candidate without changing any files:
 
 ```bash
 node ./tooling/scripts/prepare-release-version.mjs \
-  --channel rc --rc-index 1 --dry-run --json
+  --channel rc --rc-index 3 --dry-run --json
 ```
 
-The result must name `1.0.0-rc1`, npm tag `rc`, and three packages. Only after the
+The result must name `1.0.0-rc3`, npm tag `rc`, and three packages. Only after the
 preparation PR is merged, its CI is green, publication is explicitly authorized,
 and all release gates above are satisfied, dispatch `Publish npmjs Packages`
 from `develop` with:
 
 ```text
 channel: rc
-rc_index: 1
+rc_index: 3
 ```
 
 The current release graph publishes three packages under the `rc` dist-tag:
 
-- `@midnight-ntwrk/credential-model`
-- `@midnight-ntwrk/credential-compact`
-- `@midnight-ntwrk/credential-did-midnight`
+- `@midnightntwrk/credential-model`
+- `@midnightntwrk/credential-compact`
+- `@midnightntwrk/credential-did-midnight`
 
 The workflow preserves an existing `latest` tag and fails if npm changes it
 during a prerelease.
@@ -179,8 +189,8 @@ version into a fresh temporary project, rejects local locators, and runs the
 cataloged Node, TypeScript, browser, and applicable Compact checks.
 
 Pass `VERSION` and `TAG` as positional arguments to the verifier below so the
-selected values cannot be shadowed by defaults. This stable example verifies
-the `0.3.0` release:
+selected values cannot be shadowed by defaults. This example verifies the
+currently published RC2 under the new scope:
 
 ```bash
 verify_release() (
@@ -231,11 +241,11 @@ verify_release() (
   exit "$verification_failed"
 )
 
-verify_release 0.3.0 latest
+verify_release 1.0.0-rc2 rc
 ```
 
-For an RC, call the function with the suffixed version and `rc`, for example
-`verify_release 0.3.0-rc1 rc`. The workflow verifies the selected tag and fails
+For a stable release, call the function with its exact stable version and
+`latest`. The workflow verifies the selected tag and fails
 if any other recorded tag is added, removed, or changed relative to the
 pre-dispatch snapshot. Inspecting `release-state.json` from the release-evidence
 artifact remains useful secondary evidence, but it is not the only guard for

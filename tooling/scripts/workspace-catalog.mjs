@@ -18,8 +18,8 @@ export const supportedPackages = [
     path: "packages/credential-did-midnight",
     consumerFixture: "tooling/fixtures/credential-did-midnight-consumer",
     consumerChecks: ["node", "typescript"],
-    localReleaseDependencies: ["@midnight-ntwrk/credential-compact"],
-    consumerReleaseDependencies: ["@midnight-ntwrk/credential-model"],
+    localReleaseDependencies: ["@midnightntwrk/credential-compact"],
+    consumerReleaseDependencies: ["@midnightntwrk/credential-model"],
   },
 ];
 

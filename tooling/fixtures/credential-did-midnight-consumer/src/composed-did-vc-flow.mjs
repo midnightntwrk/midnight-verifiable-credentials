@@ -7,8 +7,8 @@ import {
   resolveMidnightDIDMethodBinding,
   signMidnightDIDCredentialProof,
   signMidnightDIDPresentationProof,
-} from "@midnight-ntwrk/credential-did-midnight";
-import { defineCredentialSchema } from "@midnight-ntwrk/credential-model";
+} from "@midnightntwrk/credential-did-midnight";
+import { defineCredentialSchema } from "@midnightntwrk/credential-model";
 
 const [compiledOutput] = process.argv.slice(2);
 if (compiledOutput === undefined) {

@@ -194,7 +194,7 @@ const run = (command, commandArgs, cwd, label) => {
 
 const releasePackages = supportedPackages;
 const midnightDIDBindingPackageName =
-  "@midnight-ntwrk/credential-did-midnight";
+  "@midnightntwrk/credential-did-midnight";
 if (releasePackages.length === 0) {
   fail("workspace catalog has no supported release packages");
 }
@@ -646,7 +646,7 @@ for (const releasePackage of releasePackages) {
           entrypoint,
         ]);
       }
-      if (sourcePackageJson.name === "@midnight-ntwrk/credential-compact") {
+      if (sourcePackageJson.name === "@midnightntwrk/credential-compact") {
         compileExternalSource(
           "core-bindings-conformance",
           readFileSync(
@@ -680,7 +680,7 @@ for (const releasePackage of releasePackages) {
       }
       if (
         sourcePackageJson.name ===
-        "@midnight-ntwrk/credential-did-midnight"
+        "@midnightntwrk/credential-did-midnight"
       ) {
         const composedFlowOutput = compileExternalSource(
           "composed-did-vc-flow",

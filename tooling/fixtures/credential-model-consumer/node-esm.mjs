@@ -4,7 +4,7 @@ import {
   CredentialModelError,
   assertCredentialSchemaDefinition,
   defineCredentialSchema,
-} from "@midnight-ntwrk/credential-model";
+} from "@midnightntwrk/credential-model";
 
 const accessSchema = defineCredentialSchema({
   id: "urn:fixture:access",

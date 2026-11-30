@@ -213,7 +213,7 @@ test("classifies every circuit exported by each Compact entrypoint", () => {
   assert.equal(compactCircuitInventory.formatVersion, 1);
   assert.equal(
     compactCircuitInventory.package,
-    "@midnight-ntwrk/credential-compact",
+    "@midnightntwrk/credential-compact",
   );
   assert.match(
     compactCircuitInventory.sourceRoot,

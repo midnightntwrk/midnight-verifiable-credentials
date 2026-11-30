@@ -3,7 +3,7 @@ import {
   AuthorizationState,
   SignerRole,
   VerificationRelationship,
-} from "@midnight-ntwrk/credential-compact";
+} from "@midnightntwrk/credential-compact";
 import { describe, expect, it } from "vitest";
 
 import { pureCircuits } from "../managed/did-midnight/contract/index.js";

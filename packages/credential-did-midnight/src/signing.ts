@@ -1,12 +1,12 @@
 import {
-  type Proof,
-  VerificationRelationship,
-} from "@midnight-ntwrk/credential-compact";
-import {
   deriveJubjubPublicKey,
   JUBJUB_ORDER,
   normalizeScalar,
 } from "@midnight-ntwrk/midnight-did-jubjub-schnorr";
+import {
+  type Proof,
+  VerificationRelationship,
+} from "@midnightntwrk/credential-compact";
 import { hmac } from "@noble/hashes/hmac.js";
 import { sha512 } from "@noble/hashes/sha2.js";
 import { concatBytes, randomBytes, utf8ToBytes } from "@noble/hashes/utils.js";

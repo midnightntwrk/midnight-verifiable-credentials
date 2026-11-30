@@ -80,7 +80,7 @@ packages as its adapter compatibility baseline, retaining canonical 0.7
 big-endian Jubjub coordinates. Strict consumers and bounded native signer
 proof tests pass with the documented limits in the
 [migration gates](../docs/guides/ledger9-migration.md). The optional
-`@midnight-ntwrk/credential-did-midnight` package owns the deterministic mapping
+`@midnightntwrk/credential-did-midnight` package owns the deterministic mapping
 and structural Compact binding. Consumers still own resolver configuration,
 DID-state acceptance, and trust policy.
 

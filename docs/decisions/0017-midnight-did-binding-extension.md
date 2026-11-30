@@ -20,9 +20,9 @@ flows. Restoring that hierarchy would violate the core-only direction.
 
 Publish one flat extension package:
 
-- `@midnight-ntwrk/credential-did-midnight`.
+- `@midnightntwrk/credential-did-midnight`.
 
-It depends one-way on `@midnight-ntwrk/credential-compact` and the published
+It depends one-way on `@midnightntwrk/credential-compact` and the published
 Midnight DID packages (selected migration: exact `1.0.0-rc1` domain/Schnorr,
 with DID RC1 as a development dependency). It provides an injected TypeScript
 resolver adapter plus standalone and composition-safe Compact entrypoints.

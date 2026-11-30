@@ -146,7 +146,7 @@ Conformance changes atomically with the implementation:
 - every normative specification section that names the model or operation,
   including the data model, terminology, and security considerations;
 - public validation through `assertCredentialSchemaDefinition`;
-- the published `@midnight-ntwrk/credential-model` package description;
+- the published `@midnightntwrk/credential-model` package description;
 - repository and agent reference lists, entrypoint prose, and package tables
   that describe the public model or point readers to this decision;
 - hand-authored package and guide examples that use the public API;

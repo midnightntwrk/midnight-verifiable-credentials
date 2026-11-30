@@ -3,7 +3,7 @@
 ## Ledger9 signer authorization
 
 `signer-authorization-ledger9-consumer.compact` is compile-only evidence that a
-downstream contract can compose the packed `@midnight-ntwrk/credential-compact`
+downstream contract can compose the packed `@midnightntwrk/credential-compact`
 public entrypoint. It is not a deployable application or a Trust Registry.
 The fixture instantiates the generic VC module with empty claims, explicit
 holder binding, and no status binding so issuer authorization is derived from a
@@ -31,7 +31,7 @@ concrete VC schema.
 `composed-did-vc-flow.compact` and the
 `credential-did-midnight-consumer` runtime driver are executable evidence for
 the packed public package graph. The fixture defines nonempty synthetic claims,
-validates its schema definition through `@midnight-ntwrk/credential-model`,
+validates its schema definition through `@midnightntwrk/credential-model`,
 derives the Compact package identifier from an explicit stable package name,
 derives the schema identifier from the validated stable schema ID, selects the
 Compact compatibility version separately, resolves issuer and holder Midnight

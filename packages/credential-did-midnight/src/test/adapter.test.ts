@@ -1,10 +1,5 @@
 import { ecMulGenerator } from "@midnight-ntwrk/compact-runtime";
 import {
-  AuthorizationState,
-  SignerRole,
-  VerificationRelationship,
-} from "@midnight-ntwrk/credential-compact";
-import {
   createMidnightDIDDocument,
   createMidnightDIDString,
   LedgerToDomain,
@@ -19,6 +14,11 @@ import {
   KeyType,
   VerificationMethodType,
 } from "@midnight-ntwrk/midnight-did-domain";
+import {
+  AuthorizationState,
+  SignerRole,
+  VerificationRelationship,
+} from "@midnightntwrk/credential-compact";
 import { describe, expect, it } from "vitest";
 
 import {

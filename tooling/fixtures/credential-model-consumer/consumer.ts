@@ -1,7 +1,7 @@
 import {
   assertCredentialSchemaDefinition,
   type CredentialSchemaDefinition,
-} from "@midnight-ntwrk/credential-model";
+} from "@midnightntwrk/credential-model";
 
 import { accessSchema } from "./schema.js";
 

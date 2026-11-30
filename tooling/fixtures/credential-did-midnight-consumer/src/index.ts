@@ -4,7 +4,7 @@ import {
   signMidnightDIDPresentationProof,
   type MidnightDIDMethodBinding,
   type MidnightDIDResolutionSource,
-} from "@midnight-ntwrk/credential-did-midnight";
+} from "@midnightntwrk/credential-did-midnight";
 
 export const fragmentHash = midnightDIDMethodId("#key-1");
 

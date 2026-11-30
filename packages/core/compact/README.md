@@ -1,4 +1,4 @@
-# @midnight-ntwrk/credential-compact
+# @midnightntwrk/credential-compact
 
 > Release stage: `supported`
 > Maturity: `core`
@@ -11,18 +11,16 @@ credential schema implementation, proof artifact, or registry authority.
 ## Install
 
 ```bash
-# Planned candidate: run only after registry verification confirms publication.
-pnpm add -E @midnight-ntwrk/credential-compact@1.0.0-rc1
+# Pin the published prerelease.
+pnpm add -E @midnightntwrk/credential-compact@1.0.0-rc2
 ```
 
-This source tree uses the `1.0.0` release base and prepares `1.0.0-rc1`;
-that candidate is **not published yet**. Install it only after that immutable
-version is verified in the registry, and keep every package in the VC graph on
+The new scope published `1.0.0-rc2` under the `rc` tag on 2026-11-27. Keep every package in the VC graph on
 the same version. The RC is a prerelease. Inspect registry tags before selecting
 a stable or release-candidate version:
 
 ```bash
-npm view @midnight-ntwrk/credential-compact dist-tags --json
+npm view @midnightntwrk/credential-compact dist-tags --json
 ```
 
 ## Scope
@@ -128,7 +126,7 @@ for that type.
 import {
   decodeCompactValue,
   encodeCompactValue,
-} from "@midnight-ntwrk/credential-compact";
+} from "@midnightntwrk/credential-compact";
 
 const encoded = encodeCompactValue([Uint8Array.of(1, 2, 3)]);
 const decoded = decodeCompactValue(encoded);

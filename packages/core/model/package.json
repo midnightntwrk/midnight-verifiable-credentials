@@ -1,5 +1,5 @@
 {
-  "name": "@midnight-ntwrk/credential-model",
+  "name": "@midnightntwrk/credential-model",
   "version": "1.0.0",
   "description": "Protocol-neutral credential schema contracts for Midnight verifiable credentials",
   "license": "Apache-2.0",
