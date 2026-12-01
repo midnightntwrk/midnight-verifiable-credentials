@@ -9,6 +9,7 @@ overrides:
   brace-expansion@1: 5.0.12
   brace-expansion@2: 5.0.12
   brace-expansion@5: 5.0.12
+  cross-spawn@7: 7.1.0
   js-yaml: 4.3.2
   postcss: 8.5.23
   source-map-js: 1.2.2
@@ -75,22 +76,22 @@ importers:
       '@midnight-ntwrk/compact-runtime':
         specifier: 0.21.0
         version: 0.21.0
-      '@midnight-ntwrk/midnight-did-domain':
-        specifier: 1.0.0-rc1
-        version: 1.0.0-rc1
-      '@midnight-ntwrk/midnight-did-jubjub-schnorr':
-        specifier: 1.0.0-rc1
-        version: 1.0.0-rc1
       '@midnightntwrk/credential-compact':
         specifier: workspace:*
         version: link:../core/compact
+      '@midnightntwrk/midnight-did-domain':
+        specifier: 1.0.0-rc3
+        version: 1.0.0-rc3
+      '@midnightntwrk/midnight-did-jubjub-schnorr':
+        specifier: 1.0.0-rc3
+        version: 1.0.0-rc3
       '@noble/hashes':
         specifier: ^2.2.0
         version: 2.4.0
     devDependencies:
-      '@midnight-ntwrk/midnight-did':
-        specifier: 1.0.0-rc1
-        version: 1.0.0-rc1
+      '@midnightntwrk/midnight-did':
+        specifier: 1.0.0-rc3
+        version: 1.0.0-rc3
 
 packages:
 
@@ -465,24 +466,24 @@ packages:
   '@midnight-ntwrk/compact-runtime@0.21.0':
     resolution: {integrity: sha512-M0tAjLul3nUhdAz8ZLV7BrNGR59Rg2l05pMOBwywPKlyJGqxsVhwB6+mpXXb6hnsgIJlwNQoezqLmaqnFM4S0g==}
 
-  '@midnight-ntwrk/midnight-did-contract@1.0.0-rc1':
-    resolution: {integrity: sha512-oxwzncOdTBjpuptYFFWyjUx2vVPn/pJD4RlzcB26UR/HVHcnsg6ZEDjAn/zrugDcU9C3QrSJrlOPRQAlA77pEg==}
+  '@midnightntwrk/ledger-v9@1.0.2':
+    resolution: {integrity: sha512-rj4SBGSwFtNbVTi9GG+V7XV4FB5rm0pFiSAmQFamcubNHRChfSNzhCNbrDlOyoa3XLCrwldtcA9kU0Wd7D8JCg==}
+
+  '@midnightntwrk/midnight-did-contract@1.0.0-rc3':
+    resolution: {integrity: sha512-ndZ76lAEOA6EAGHR/aGEiIsbWMjIeGBv6gvcX1dpaDj7Vj6L9UrwZ5VQBrvpM18Z1vqLIgRh7kIsT57IZZlyag==}
     engines: {node: '>=24', pnpm: '>=10'}
 
-  '@midnight-ntwrk/midnight-did-domain@1.0.0-rc1':
-    resolution: {integrity: sha512-Jlq8vAGlF6AYqX03bN+9W74yhpxxFVxSUnuP/rK/QgPzNHSsZvaJjAdYD14hPfAl1OC2Zc4VITM9XH3Dio/GGg==}
+  '@midnightntwrk/midnight-did-domain@1.0.0-rc3':
+    resolution: {integrity: sha512-LfjZZ2+FZm6Hkk1yiBkZ2xZiXNThElLU+XRUEbRv4IVMHEyWp78zN6/uuZAdB6kWHqYrqVbY1Fgd9yvIMqZxFg==}
     engines: {node: '>=24', pnpm: '>=10'}
 
-  '@midnight-ntwrk/midnight-did-jubjub-schnorr@1.0.0-rc1':
-    resolution: {integrity: sha512-rsJ0hV4bbTgx/Qb3BYNlPqu9CYE9Sz7Ir91yw9sIxS4e1cCXtPWu/oxmatGvHsEc2r0wAzFwWT/pNUxiy9wqog==}
+  '@midnightntwrk/midnight-did-jubjub-schnorr@1.0.0-rc3':
+    resolution: {integrity: sha512-GKHTxVMS5gE4v4TrDEqPYLGffFmZSmst5Owo53R8rJ+v+j53OA88kDhbdWa2u4l5XdRLvyq+9lymmjhc99EAuw==}
     engines: {node: '>=24', pnpm: '>=10'}
 
-  '@midnight-ntwrk/midnight-did@1.0.0-rc1':
-    resolution: {integrity: sha512-s3rKy/ZTkIXBiTMNhC/XGVNKzz6iaOt8p9KzeUB7tTIUg1MGo1pD9l7s9klXTh/cbmZWX2KnNga2HzUWO9wlwA==}
+  '@midnightntwrk/midnight-did@1.0.0-rc3':
+    resolution: {integrity: sha512-rbiihFVhPGXH4B4tT5EhVUO9ncJeXTtzfUVSQynql+pJXmSlXyQ/b5m7on4x+7UNFC5HqoiiBl5LyLZQ/Jecxw==}
     engines: {node: '>=24', pnpm: '>=10'}
-
-  '@midnightntwrk/ledger-v9@1.0.0':
-    resolution: {integrity: sha512-0o45+ypO1Yo2PRcP6fqp9YgqTwceNEyl+o9X81VIVWVjZNOIbK0z7ztVKxrECiPQq/WgpQWrrVu66GfLvjZZww==}
 
   '@midnightntwrk/onchain-runtime-v4@4.0.1':
     resolution: {integrity: sha512-drKRjU8FfrjXFuQXnTvoTwy2/MqBOUDKmJ2mJApcjHTfy4Og/OvYJ0pWm5+aJ7rhAFVyWn9yrIuz6zJPyAa0RQ==}
@@ -1002,8 +1003,8 @@ packages:
     resolution: {integrity: sha512-ufbM3smX/Jbnpk5wcQjzd1MgBpzmqfNETUAyZNrGwU9foRlyHoGzMMBBCRzEhQLBjZfFDE1W2ufPXX2vdWkV8Q==}
     engines: {node: '>=18'}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.0:
+    resolution: {integrity: sha512-/PHUIV1x/hZLpJN8KmyV2aYkT8pll4RjQ59TmhwkL/9B4HdOtlBQ2pos6iB2cfVRzpGHk3HXlRa8sdVYrPjIYw==}
     engines: {node: '>= 8'}
 
   csstype@3.2.3:
@@ -1946,30 +1947,30 @@ snapshots:
       '@types/object-inspect': 1.13.0
       object-inspect: 1.13.4
 
-  '@midnight-ntwrk/midnight-did-contract@1.0.0-rc1':
+  '@midnightntwrk/ledger-v9@1.0.2': {}
+
+  '@midnightntwrk/midnight-did-contract@1.0.0-rc3':
     dependencies:
       '@midnight-ntwrk/compact-runtime': 0.21.0
-      '@midnight-ntwrk/midnight-did-jubjub-schnorr': 1.0.0-rc1
+      '@midnightntwrk/midnight-did-jubjub-schnorr': 1.0.0-rc3
 
-  '@midnight-ntwrk/midnight-did-domain@1.0.0-rc1':
+  '@midnightntwrk/midnight-did-domain@1.0.0-rc3':
     dependencies:
       '@midnight-ntwrk/compact-runtime': 0.21.0
       '@noble/hashes': 2.4.0
       zod: 4.6.7
 
-  '@midnight-ntwrk/midnight-did-jubjub-schnorr@1.0.0-rc1':
+  '@midnightntwrk/midnight-did-jubjub-schnorr@1.0.0-rc3':
     dependencies:
       '@midnight-ntwrk/compact-runtime': 0.21.0
-      '@midnightntwrk/ledger-v9': 1.0.0
+      '@midnightntwrk/ledger-v9': 1.0.2
       '@noble/hashes': 2.4.0
 
-  '@midnight-ntwrk/midnight-did@1.0.0-rc1':
+  '@midnightntwrk/midnight-did@1.0.0-rc3':
     dependencies:
-      '@midnight-ntwrk/midnight-did-contract': 1.0.0-rc1
-      '@midnight-ntwrk/midnight-did-domain': 1.0.0-rc1
+      '@midnightntwrk/midnight-did-contract': 1.0.0-rc3
+      '@midnightntwrk/midnight-did-domain': 1.0.0-rc3
       zod: 4.6.7
-
-  '@midnightntwrk/ledger-v9@1.0.0': {}
 
   '@midnightntwrk/onchain-runtime-v4@4.0.1': {}
 
@@ -2469,7 +2470,7 @@ snapshots:
 
   copy-anything@4.1.0: {}
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.0:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -2568,7 +2569,7 @@ snapshots:
       '@humanwhocodes/retry': 0.4.3
       '@types/estree': 1.0.9
       ajv: 6.15.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.0
       debug: 4.4.3
       escape-string-regexp: 4.0.0
       eslint-scope: 9.1.2

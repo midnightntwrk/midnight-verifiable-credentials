@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Pin the published new-scope Midnight DID `1.0.0-rc3` domain and Schnorr
+  packages and the development-only DID resolver. Align the public Ledger 9
+  support metadata to `@midnightntwrk/ledger-v9@1.0.2`. Rebuild and recheck
+  standalone and composable Compact consumers against the exact cohort.
+
 - Preserve Field proof/challenge representation with explicit Jubjub scalar
   conversions required by compiler0.36. Conformance crypto known answers stay
   unchanged; off-curve decoder diagnostics change in runtime0.21. Strict

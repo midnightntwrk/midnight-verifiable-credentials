@@ -1,10 +1,4 @@
 import type {
-  DIDDocumentMetadata,
-  DIDKeyID,
-  VerificationMethod,
-} from "@midnight-ntwrk/midnight-did-domain";
-import type { MidnightDIDString } from "@midnight-ntwrk/midnight-did-domain/midnight";
-import type {
   AuthorizationState,
   AuthorizedSignerDescriptor,
   ExplicitHolderBinding,
@@ -13,6 +7,12 @@ import type {
   VerificationMethodRef,
   VerificationRelationship,
 } from "@midnightntwrk/credential-compact";
+import type {
+  DIDDocumentMetadata,
+  DIDKeyID,
+  VerificationMethod,
+} from "@midnightntwrk/midnight-did-domain";
+import type { MidnightDIDString } from "@midnightntwrk/midnight-did-domain/midnight";
 
 export type MidnightDIDVerificationRelationship =
   | "assertionMethod"

@@ -51,12 +51,12 @@
   "dependencies": {
     "@midnight-ntwrk/compact-runtime": "0.21.0",
     "@midnightntwrk/credential-compact": "workspace:*",
-    "@midnight-ntwrk/midnight-did-domain": "1.0.0-rc1",
-    "@midnight-ntwrk/midnight-did-jubjub-schnorr": "1.0.0-rc1",
+    "@midnightntwrk/midnight-did-domain": "1.0.0-rc3",
+    "@midnightntwrk/midnight-did-jubjub-schnorr": "1.0.0-rc3",
     "@noble/hashes": "^2.2.0"
   },
   "devDependencies": {
-    "@midnight-ntwrk/midnight-did": "1.0.0-rc1"
+    "@midnightntwrk/midnight-did": "1.0.0-rc3"
   },
   "files": [
     "dist/**",
@@ -70,7 +70,7 @@
     "compactBackendVersion": "zkir-3.2.0-rc.2",
     "supportedLedger": {
       "name": "@midnightntwrk/ledger-v9",
-      "version": "1.0.0"
+      "version": "1.0.2"
     },
     "compactEntrypoints": {
       "standalone": [

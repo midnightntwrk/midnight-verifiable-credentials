@@ -23,7 +23,7 @@ release-candidate graph.
 
 The TypeScript adapter resolves an on-chain `did:midnight` document through an
 injected structural `MidnightDIDResolutionSource`. The published
-`@midnight-ntwrk/midnight-did` RC1 resolver retains that interface, but the
+`@midnightntwrk/midnight-did` RC3 resolver retains that interface, but the
 full resolver implementation is not a runtime dependency of this package. The
 adapter binds a subject-owned native Jubjub verification method to the core
 `VerificationMethodRef`, the observed DID state version, and one supported
@@ -31,13 +31,13 @@ verification relationship. Bounded software helpers can sign credential and
 presentation proofs with that method. The package does not store keys, deploy
 or mutate a DID, select a trust policy, or call another contract.
 
-The selected migration profile is Midnight DID `1.0.0-rc1`, retaining the
-canonical 0.7 coordinate codec. Strict RC1 consumers and bounded native signer
+The selected migration profile is Midnight DID `1.0.0-rc3`, retaining the
+canonical 0.7 coordinate codec. Strict RC3 consumers and bounded native signer
 proof validation pass; see the
 [Ledger9 migration guide](../../docs/guides/ledger9-migration.md).
 Jubjub JWK coordinates
 are canonical unpadded base64url of exactly 32 unsigned big-endian bytes and
-are decoded with `@midnight-ntwrk/midnight-did-domain`'s public codec. Persisted
+are decoded with `@midnightntwrk/midnight-did-domain`'s public codec. Persisted
 0.6 little-endian DID-document snapshots must be re-resolved through a 0.7
 resolver or explicitly migrated from authenticated 0.6 provenance. The adapter
 does not auto-detect the byte order. Not every 0.6 snapshot is detectably
@@ -147,7 +147,7 @@ the matching core circuit from the complete credential or presentation; signing
 an arbitrary caller-provided root does not authenticate a different envelope.
 
 Do not substitute
-`@midnight-ntwrk/midnight-did-jubjub-schnorr`'s
+`@midnightntwrk/midnight-did-jubjub-schnorr`'s
 `signJubjubPayloadFromSeed`. That operation intentionally uses the DID
 contract's payload-digest challenge domain. These helpers reuse its Jubjub key
 and scalar primitives but use the VC core's issuance or presentation challenge.
@@ -229,7 +229,7 @@ root or verify an authority-signed descriptor before relying on it. DID and
 Trust Registry policy stays outside this package.
 
 The selected build profile is Compact `0.36.0`, runtime `0.21.0`, backend
-`zkir-3.2.0-rc.2`, and public npm cohort `@midnightntwrk/ledger-v9@1.0.0`.
+`zkir-3.2.0-rc.2`, and public npm cohort `@midnightntwrk/ledger-v9@1.0.2`.
 Schema-2 build manifests distinguish backend identity from Ledger support.
 Ledger9 cross-contract validation is outside this extension; capability does
 not imply live-resolution guarantees. Bounded local proof validation does not
@@ -238,11 +238,11 @@ establish live provider or deployment support.
 ## Compatibility and support
 
 - The TypeScript surface is ESM-only and supports Node.js 24 or newer.
-- The selected adapter profile is Midnight DID `1.0.0-rc1`, with canonical
+- The selected adapter profile is Midnight DID `1.0.0-rc3`, with canonical
   0.7-compatible coordinates; it is not compatible with raw
   0.6 little-endian DID-document snapshots.
 - Both Compact packages select compiler `0.36.0` / runtime `0.21.0` together.
-  Use exact published DID domain/Schnorr RC1 packages, never sibling sources.
+  Use exact published DID domain/Schnorr RC3 packages, never sibling sources.
   Ledger8 DIDs require explicit application migration/rebinding, not a
   transparent history-preserving upgrade. See the migration guide for limits.
 - During `0.x`, breaking API changes may ship in a minor release. Keep exact

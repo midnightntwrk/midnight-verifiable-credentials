@@ -1,24 +1,24 @@
 import { ecMulGenerator } from "@midnight-ntwrk/compact-runtime";
 import {
+  AuthorizationState,
+  SignerRole,
+  VerificationRelationship,
+} from "@midnightntwrk/credential-compact";
+import {
   createMidnightDIDDocument,
   createMidnightDIDString,
   LedgerToDomain,
   type MidnightDIDResolverInterface,
   MidnightNetwork,
   parseContractAddress,
-} from "@midnight-ntwrk/midnight-did";
+} from "@midnightntwrk/midnight-did";
 import {
   CurveType,
   decodeBase64UrlBytes32,
   decodeJubjubJwkCoordinate,
   KeyType,
   VerificationMethodType,
-} from "@midnight-ntwrk/midnight-did-domain";
-import {
-  AuthorizationState,
-  SignerRole,
-  VerificationRelationship,
-} from "@midnightntwrk/credential-compact";
+} from "@midnightntwrk/midnight-did-domain";
 import { describe, expect, it } from "vitest";
 
 import {
