@@ -1,4 +1,8 @@
 import {
+  SignerRole,
+  VerificationRelationship,
+} from "@midnightntwrk/credential-compact";
+import {
   CurveType,
   decodeJubjubJwkCoordinate,
   KeyType,
@@ -7,11 +11,7 @@ import {
   parseMidnightDID,
   resolveDIDURLReference,
   VerificationMethodType,
-} from "@midnight-ntwrk/midnight-did-domain";
-import {
-  SignerRole,
-  VerificationRelationship,
-} from "@midnightntwrk/credential-compact";
+} from "@midnightntwrk/midnight-did-domain";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { utf8ToBytes } from "@noble/hashes/utils.js";
 

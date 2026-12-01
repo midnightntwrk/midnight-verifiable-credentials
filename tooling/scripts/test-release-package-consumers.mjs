@@ -436,7 +436,7 @@ for (const releasePackage of releasePackages) {
     }
     if (
       sourcePackageJson.name === midnightDIDBindingPackageName &&
-      lockfile.includes("@midnight-ntwrk/midnight-did@")
+      lockfile.includes("@midnightntwrk/midnight-did@")
     ) {
       fail(
         "credential-did-midnight must not install the full Midnight DID package",
@@ -486,7 +486,7 @@ for (const releasePackage of releasePackages) {
         .map((file) => readFileSync(path.join(declarationRoot, file), "utf8"))
         .join("\n");
       if (
-        /["']@midnight-ntwrk\/midnight-did(?:\/[^"']*)?["']/u.test(
+        /["']@midnightntwrk\/midnight-did(?:\/[^"']*)?["']/u.test(
           declarations,
         )
       ) {

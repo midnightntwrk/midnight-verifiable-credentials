@@ -16,7 +16,7 @@ semantics without defining a second signature scheme or challenge domain.
 Except for the authenticated historical-snapshot migration defined under
 [Canonical mapping](#canonical-mapping), an implementation MUST resolve an
 on-chain `did:midnight` through a resolver compatible with
-`@midnight-ntwrk/midnight-did` `1.0.0-rc1` for the selected Ledger9 migration
+`@midnightntwrk/midnight-did` `1.0.0-rc3` for the selected Ledger9 migration
 profile. The canonical coordinate profile is retained from 0.7. Full consumer
 compatibility remains subject to the
 [migration validation gates](../docs/guides/ledger9-migration.md).
@@ -56,7 +56,7 @@ Jubjub JWK `x` and `y` coordinates MUST use the Midnight DID 0.7 profile:
 canonical unpadded base64url of exactly 32 unsigned big-endian bytes, with each
 decoded integer below the Jubjub base-field modulus. The binding MUST use the
 public `decodeJubjubJwkCoordinate` codec from
-`@midnight-ntwrk/midnight-did-domain`.
+`@midnightntwrk/midnight-did-domain`.
 
 Midnight DID 0.6 used fixed-width little-endian coordinate bytes. Persisted 0.6
 DID-document snapshots MUST NOT be supplied directly to the 0.7 binding.
@@ -177,7 +177,7 @@ structurally valid MUST NOT be represented as current DID or trust-registry
 evidence.
 
 The selected migration targets Compact `0.36.0`, runtime `0.21.0`, backend
-`zkir-3.2.0-rc.2`, and public npm cohort `@midnightntwrk/ledger-v9@1.0.0`.
+`zkir-3.2.0-rc.2`, and public npm cohort `@midnightntwrk/ledger-v9@1.0.2`.
 Compiler backend identity is not the npm Ledger version. Cross-contract DID
 validation remains outside this extension. Ledger8 DID replacement changes
 DID/address and requires explicit consumer rebinding or reissuance policy;

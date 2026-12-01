@@ -14,9 +14,9 @@ Release numbering and publication require separate release approval.
 | Backend dependency, measured with `compact compile --ledger-version` | `zkir-3.2.0-rc.2` |
 | Generated ZKIR format | 3.1, per the compiler release notes |
 | Compact runtime, both packages | `@midnight-ntwrk/compact-runtime@0.21.0` |
-| DID domain / Schnorr direct dependencies | `@midnight-ntwrk/midnight-did-domain@1.0.0-rc1`, `@midnight-ntwrk/midnight-did-jubjub-schnorr@1.0.0-rc1` |
-| DID development dependency / transitive contract | `@midnight-ntwrk/midnight-did@1.0.0-rc1`, `@midnight-ntwrk/midnight-did-contract@1.0.0-rc1` |
-| Public Ledger operation cohort (Schnorr dependency) | `@midnightntwrk/ledger-v9@1.0.0` (scope has no hyphen) |
+| DID domain / Schnorr direct dependencies | `@midnightntwrk/midnight-did-domain@1.0.0-rc3`, `@midnightntwrk/midnight-did-jubjub-schnorr@1.0.0-rc3` |
+| DID development dependency / transitive contract | `@midnightntwrk/midnight-did@1.0.0-rc3`, `@midnightntwrk/midnight-did-contract@1.0.0-rc3` |
+| Public Ledger operation cohort (Schnorr dependency) | `@midnightntwrk/ledger-v9@1.0.2` (scope has no hyphen) |
 | Contributor environment | Node.js 24, pnpm 11.25.0; Compact devtool 0.5.1 |
 
 The compiler/backend measurement is not the npm Ledger version. Do not replace
@@ -51,7 +51,7 @@ packed `dist/compact-build.json` contract is now **schema 2** in both packages:
   },
   "supportedLedger": {
     "name": "@midnightntwrk/ledger-v9",
-    "version": "1.0.0"
+    "version": "1.0.2"
   }
 }
 ```
@@ -71,14 +71,18 @@ ZKIR3; recompiling older contracts changes keys. Deployment owners must follow
 the compiler's key replacement/redeployment guidance. This library does not
 perform deployments or add cross-contract calls.
 
-Published [DID RC1](https://github.com/midnightntwrk/midnight-did/releases/tag/v1.0.0-rc1),
-from `750268664278c162e9171406983dc45f24bb5be7`, is Ledger9-only. Its existing
-Ledger8 DID histories cannot be transparently preserved through the RC1 public
+Published [DID RC3](https://github.com/midnightntwrk/midnight-did/releases/tag/v1.0.0-rc3),
+from `008a8aba720d6e973bb318958c84b6676f689271`, is Ledger9-only. Its existing
+Ledger8 DID histories cannot be transparently preserved through the RC3 public
 API. Replacement deployment changes the DID/address: consuming applications
 must explicitly re-resolve/rebind issuer and holder methods, pinned roots and
 authorization descriptors, or select a credential reissuance policy. Full DID
-applications coordinate all five RC1 packages and their matching ZK archive;
+applications coordinate all five RC3 packages and their matching ZK archive;
 this VC repository does not add DID-api, wallets, Dust, or an application stack.
+The upstream [RC3 ZK archive](https://github.com/midnightntwrk/midnight-did/releases/download/v1.0.0-rc3/midnight-did-zk-artifacts-1.0.0-rc3.tar.gz)
+has SHA-256 `71c95e61341291bf72ecef95a6ec028337620b4e12f1d62b74122c76031ece35`;
+its release includes a signed manifest and SLSA provenance. The VC packages
+consume published npm tarballs and rebuild their own Compact artifacts.
 
 Canonical 32-byte big-endian Jubjub JWKs remain the mapping profile. Do not
 reintroduce little-endian autodetection, use state versions as codec markers,
@@ -196,7 +200,7 @@ All three serialized proofs roundtrip and verify again. Each circuit rejects:
 - the original valid proof against an altered public transcript statement.
 
 This is bounded standalone circuit proving/verification for the named synthetic
-flows, not a submitted transaction, live RC1 resolver, arbitrary state/lifecycle
+flows, not a submitted transaction, live RC3 resolver, arbitrary state/lifecycle
 coverage, network deployment or end-to-end application test. The verifier's
 initial state is still an external trust input. Ordinary packed-consumer CI
 continues to use `--skip-zk`; native results must be identified separately, not
@@ -222,6 +226,6 @@ Node-only metadata regressions use synthetic fixtures, not the selected runtime.
 Pure-circuit execution does not prove a deployed contract. Consumer compilation
 with `--skip-zk` is composition evidence, not proving evidence. The composed
 DID VC/VP fixture injects synthetic DID documents and does not establish live
-RC1 provider resolution or deployment. Any live support claim needs separately
+RC3 provider resolution or deployment. Any live support claim needs separately
 identified, immutable upstream/downstream integration evidence and a supported
 network. The bounded local gates above do not establish live deployment support.
