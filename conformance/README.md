@@ -33,7 +33,7 @@ classifies the circuits owned by the optional Midnight DID composition
 extension. It binds both published entrypoints: the composition root must expose
 exactly the extension circuits, while the standalone root must expose the exact
 core-plus-extension union. Its executable vectors cover controller, method,
-key, state-version, relationship, holder, proof, and signer-authorization
+network, key, state-version, relationship, holder, proof, and signer-authorization
 substitution.
 
 Signer-authorization vectors include fixed known-answer roots, challenges, and

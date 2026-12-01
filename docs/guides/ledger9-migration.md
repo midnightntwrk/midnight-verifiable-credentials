@@ -28,6 +28,12 @@ prove that the package is installed or compatible. Internal older Ledger/SDK
 packages can be intentional; inspect actual resolved edges and nominal/WASM
 object boundaries, rather than banning every older package name.
 
+The next binding revision requires an explicit expected DID network and commits
+its fixed code into the method root. Existing RC3 pinned roots omit that code;
+consumers must recompute and reauthorize roots when adopting the new revision.
+This changes VC binding keys and composition artifacts independently of the
+upstream DID verifier-key rotation.
+
 ## Reproducible compiler and packed metadata
 
 The repository-owned [Nix derivation](../../nix/packages/compact-toolchain.nix)

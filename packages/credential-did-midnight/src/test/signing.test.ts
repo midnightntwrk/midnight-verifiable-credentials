@@ -61,6 +61,7 @@ const challengeHash = bytes(0xb2);
 describe("Midnight DID proof signing", () => {
   it("signs a credential proof with a resolved Midnight DID key", async () => {
     const methodBinding = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver,
       did,
       verificationMethodId: "#proof-key",
@@ -100,6 +101,7 @@ describe("Midnight DID proof signing", () => {
 
   it("signs a presentation proof and rejects signature substitution", async () => {
     const methodBinding = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver,
       did,
       verificationMethodId: "#proof-key",
@@ -169,12 +171,14 @@ describe("Midnight DID proof signing", () => {
 
   it("rejects wrong keys, relationships, and malformed signed inputs", async () => {
     const assertionMethod = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver,
       did,
       verificationMethodId: "#proof-key",
       relationship: "assertionMethod",
     });
     const authentication = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver,
       did,
       verificationMethodId: "#proof-key",

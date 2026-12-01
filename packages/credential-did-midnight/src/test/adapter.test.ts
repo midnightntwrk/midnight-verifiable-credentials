@@ -114,6 +114,7 @@ const bytesToBigIntLE = (bytes: Uint8Array): bigint => {
 describe("resolveMidnightDIDMethodBinding", () => {
   it("maps a subject-bound native Jubjub method to Compact values", async () => {
     const binding = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver: resolver(),
       did,
       verificationMethodId: "#issuer-key",
@@ -126,6 +127,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
     expect(binding.verificationMethodRef.methodId).toEqual(
       midnightDIDMethodId("#issuer-key"),
     );
+    expect(binding.networkCode).toBe(2n);
     expect(binding.publicKey).toEqual(publicKey);
     expect(binding.didStateVersion).toBe(12n);
     expect(binding.verificationRelationship).toBe(
@@ -139,8 +141,62 @@ describe("resolveMidnightDIDMethodBinding", () => {
     });
   });
 
+  it("rejects an unexpected network and commits the resolved network to the root", async () => {
+    await expect(
+      resolveMidnightDIDMethodBinding({
+        resolver: resolver(),
+        did,
+        expectedNetwork: MidnightNetwork.Mainnet,
+        verificationMethodId: "#issuer-key",
+        relationship: "assertionMethod",
+      }),
+    ).rejects.toThrow("network does not match expected network");
+
+    const mainnetDid = createMidnightDIDString(
+      address,
+      MidnightNetwork.Mainnet,
+    );
+    const mainnetDocument = createMidnightDIDDocument({
+      id: mainnetDid,
+      verificationMethod: [
+        {
+          id: "#issuer-key",
+          type: VerificationMethodType.JsonWebKey,
+          controller: mainnetDid,
+          publicKeyJwk,
+        } as never,
+      ],
+      authentication: ["#issuer-key"],
+      assertionMethod: ["#issuer-key"],
+    });
+    const testnetBinding = await resolveMidnightDIDMethodBinding({
+      resolver: resolver(),
+      did,
+      expectedNetwork: MidnightNetwork.Testnet,
+      verificationMethodId: "#issuer-key",
+      relationship: "assertionMethod",
+    });
+    const mainnetBinding = await resolveMidnightDIDMethodBinding({
+      resolver: resolver({ didDocument: mainnetDocument }),
+      did: mainnetDid,
+      expectedNetwork: MidnightNetwork.Mainnet,
+      verificationMethodId: "#issuer-key",
+      relationship: "assertionMethod",
+    });
+
+    expect(mainnetBinding.verificationMethodRef).toEqual(
+      testnetBinding.verificationMethodRef,
+    );
+    expect(mainnetBinding.publicKey).toEqual(testnetBinding.publicKey);
+    expect(mainnetBinding.networkCode).toBe(3n);
+    expect(
+      pureCircuits.midnightDIDMethodBindingRoot(mainnetBinding),
+    ).not.toEqual(pureCircuits.midnightDIDMethodBindingRoot(testnetBinding));
+  });
+
   it("documents the 0.6 native point and commits the canonical 0.7 key", async () => {
     const binding = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver: resolver({
         didDocument: documentWithMethod({
           publicKeyJwk: midnightDID07Vector,
@@ -177,6 +233,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
   it("does not auto-detect the Midnight DID 0.6 little-endian profile", async () => {
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver({
           didDocument: documentWithMethod({
             publicKeyJwk: {
@@ -194,6 +251,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
 
   it("documents that an in-range 0.6 snapshot can silently bind the wrong point", async () => {
     const binding = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver: resolver({
         didDocument: documentWithMethod({
           publicKeyJwk: {
@@ -229,6 +287,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
   it("rejects a method absent from the requested relationship", async () => {
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver(),
         did,
         verificationMethodId: "#issuer-key",
@@ -240,6 +299,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
   it("rejects deactivated and unversioned DID state", async () => {
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver({
           didDocumentMetadata: { deactivated: true, versionId: "13" },
         }),
@@ -251,6 +311,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
 
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver({ didDocumentMetadata: {} }),
         did,
         verificationMethodId: "#issuer-key",
@@ -262,6 +323,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
   it("rejects unresolved, mismatched, and offchain DID subjects", async () => {
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: { resolveResult: async () => null },
         did,
         verificationMethodId: "#issuer-key",
@@ -275,6 +337,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
     );
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver({
           didDocument: documentWith({ id: otherDid as typeof document.id }),
         }),
@@ -286,6 +349,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
 
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver(),
         did: `did:midnight:offchain:${"ab".repeat(32)}` as typeof did,
         verificationMethodId: "#issuer-key",
@@ -301,6 +365,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
     );
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver({
           didDocument: documentWith({ verificationMethod: [] }),
         }),
@@ -312,6 +377,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
 
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver({
           didDocument: documentWithMethod({
             controller: otherDid as unknown as VerificationMethod["controller"],
@@ -325,6 +391,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
 
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver({
           didDocument: documentWithMethod({
             type: VerificationMethodType.Undefined,
@@ -338,6 +405,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
 
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver({
           didDocument: documentWithMethod({
             publicKeyJwk: {
@@ -355,6 +423,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
 
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver({
           didDocument: documentWithMethod({
             publicKeyJwk: {
@@ -379,6 +448,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
     } as VerificationMethod;
     const localMethod = document.verificationMethod?.[0] as VerificationMethod;
     const binding = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver: resolver({
         didDocument: documentWith({
           verificationMethod: [foreignMethod, localMethod],
@@ -407,6 +477,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
 
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver({
           didDocument: documentWith({ verificationMethod: [foreignMethod] }),
         }),
@@ -418,6 +489,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
 
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver({
           didDocument: documentWith({
             assertionMethod: [foreignAssertionMethod],
@@ -433,6 +505,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
   it("keeps caller and malformed local method identifiers fail-closed", async () => {
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver(),
         did,
         verificationMethodId: "did:example:external#issuer-key",
@@ -442,6 +515,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
 
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver({
           didDocument: documentWith({
             verificationMethod: [
@@ -461,6 +535,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
 
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver({
           didDocument: documentWith({
             assertionMethod: [
@@ -479,6 +554,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
   it("rejects malformed native coordinates and non-fragment method ids", async () => {
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver({
           didDocument: documentWithMethod({
             publicKeyJwk: { ...publicKeyJwk, x: "AA" },
@@ -492,6 +568,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
 
     await expect(
       resolveMidnightDIDMethodBinding({
+        expectedNetwork: MidnightNetwork.Testnet,
         resolver: resolver(),
         did,
         verificationMethodId: `${did}/keys/issuer-key`,
@@ -505,6 +582,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
     async (versionId) => {
       await expect(
         resolveMidnightDIDMethodBinding({
+          expectedNetwork: MidnightNetwork.Testnet,
           resolver: resolver({ didDocumentMetadata: { versionId } }),
           did,
           verificationMethodId: "#issuer-key",
@@ -518,6 +596,7 @@ describe("resolveMidnightDIDMethodBinding", () => {
 describe("binding composition helpers", () => {
   it("creates holder and issuer authorization inputs from one binding", async () => {
     const authentication = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver: resolver(),
       did,
       verificationMethodId: "#issuer-key",
@@ -538,6 +617,7 @@ describe("binding composition helpers", () => {
     ).toBe(0x11);
 
     const assertion = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver: resolver(),
       did,
       verificationMethodId: "#issuer-key",
@@ -560,6 +640,7 @@ describe("binding composition helpers", () => {
 
   it("rejects a relationship that does not satisfy the requested role", async () => {
     const authentication = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver: resolver(),
       did,
       verificationMethodId: "#issuer-key",
@@ -577,6 +658,7 @@ describe("binding composition helpers", () => {
     ).toThrow("requires assertionMethod");
 
     const assertion = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver: resolver(),
       did,
       verificationMethodId: "#issuer-key",
@@ -599,6 +681,7 @@ describe("binding composition helpers", () => {
 
   it("rejects decision sequences outside the positive uint64 range", async () => {
     const assertion = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver: resolver(),
       did,
       verificationMethodId: "#issuer-key",
