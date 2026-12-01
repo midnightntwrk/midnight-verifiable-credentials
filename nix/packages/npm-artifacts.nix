@@ -26,7 +26,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pnpmInstallFlags;
     inherit src;
     pnpm = pnpm_11;
-    hash = "sha256-695nLPIKfMCkRJYZqT2qCN/Rv3zAgggcZ2AxlACiG6o=";
+    hash = "sha256-/7JXJGpzS9iT8R4TAgTYC9/ax8WpmxF0y1WytClzaI8=";
     fetcherVersion = 4;
   };
 

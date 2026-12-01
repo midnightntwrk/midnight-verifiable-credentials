@@ -1,20 +1,20 @@
 import {
+  type Proof,
+  pureCircuits as credentialPureCircuits,
+} from "@midnightntwrk/credential-compact";
+import {
   createMidnightDIDDocument,
   createMidnightDIDString,
   LedgerToDomain,
   type MidnightDIDResolverInterface,
   MidnightNetwork,
   parseContractAddress,
-} from "@midnight-ntwrk/midnight-did";
-import { VerificationMethodType } from "@midnight-ntwrk/midnight-did-domain";
+} from "@midnightntwrk/midnight-did";
+import { VerificationMethodType } from "@midnightntwrk/midnight-did-domain";
 import {
   deriveJubjubPublicKey,
   seedBytesToJubjubSecretScalar,
-} from "@midnight-ntwrk/midnight-did-jubjub-schnorr";
-import {
-  type Proof,
-  pureCircuits as credentialPureCircuits,
-} from "@midnightntwrk/credential-compact";
+} from "@midnightntwrk/midnight-did-jubjub-schnorr";
 import { describe, expect, it } from "vitest";
 
 import {

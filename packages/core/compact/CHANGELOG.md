@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Align public Ledger 9 support metadata with the published DID RC3 Schnorr
+  dependency at `@midnightntwrk/ledger-v9@1.0.2`; the Compact compiler,
+  backend, runtime and circuit semantics remain on the selected profile.
+
 - Preserve Field proof/challenge representation with explicit Jubjub scalar
   conversions required by compiler0.36. Conformance crypto known answers stay
   unchanged; off-curve decoder diagnostics change in runtime0.21. Strict

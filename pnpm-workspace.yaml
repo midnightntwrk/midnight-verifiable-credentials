@@ -19,6 +19,8 @@ overrides:
   brace-expansion@1: 5.0.12
   brace-expansion@2: 5.0.12
   brace-expansion@5: 5.0.12
+  # GHSA-ghv9-86vm-4v8m: eslint accepts 7.1.0 within its ^7.0.6 range.
+  cross-spawn@7: 7.1.0
   js-yaml: 4.3.2
   postcss: 8.5.23
   # Patch-only high-advisory remediation; no intake-policy exception.
@@ -31,12 +33,15 @@ minimumReleaseAgeExcludePrune: false
 minimumReleaseAgeIgnoreMissingTime: false
 minimumReleaseAgeStrict: true
 minimumReleaseAgeExclude:
-  # Issue 754 maintainer-approved RC1 intake; remove 2026-11-22 UTC.
-  # https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/754#issuecomment-6912714331
-  - "@midnight-ntwrk/midnight-did@1.0.0-rc1"
-  - "@midnight-ntwrk/midnight-did-contract@1.0.0-rc1"
-  - "@midnight-ntwrk/midnight-did-domain@1.0.0-rc1"
-  - "@midnight-ntwrk/midnight-did-jubjub-schnorr@1.0.0-rc1"
+  # GHSA-ghv9-86vm-4v8m security fix; published 2026-11-28 18:48 UTC.
+  # Remove after 2026-12-05 18:49 UTC, once the seven-day cooldown passes.
+  - "cross-spawn@7.1.0"
+  # DID RC3 exact intake; remove after 2026-12-08 09:57 UTC.
+  # Published 2026-12-01 09:49–09:56 UTC; review this temporary exception in the PR.
+  - "@midnightntwrk/midnight-did@1.0.0-rc3"
+  - "@midnightntwrk/midnight-did-contract@1.0.0-rc3"
+  - "@midnightntwrk/midnight-did-domain@1.0.0-rc3"
+  - "@midnightntwrk/midnight-did-jubjub-schnorr@1.0.0-rc3"
   # Remove after 2026-10-03; develop already locked this before the cooldown.
   - "@types/node@26.6.3"
   # Remove after 2026-10-05, once this release train is at least seven days old.

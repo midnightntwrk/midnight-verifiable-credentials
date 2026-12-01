@@ -68,8 +68,8 @@ export const assertInstalledCohort = (packageJson, graph) => {
   const profile = declaredBuildProfile(packageJson);
   const wanted = new Map([[profile.runtime.name, profile.runtime.version]]);
   const didPackages = [
-    "@midnight-ntwrk/midnight-did-domain",
-    "@midnight-ntwrk/midnight-did-jubjub-schnorr",
+    "@midnightntwrk/midnight-did-domain",
+    "@midnightntwrk/midnight-did-jubjub-schnorr",
   ];
   if (
     didPackages.some((name) => packageJson.dependencies?.[name] !== undefined)
