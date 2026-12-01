@@ -22,7 +22,7 @@ This documentation site is built entirely from this repository. The
 ## DID compatibility baseline
 
 The selected issue-754 migration aligns the optional binding with exact public
-`midnight-did` domain/Schnorr `1.0.0-rc1` packages and uses DID RC1 only as a
+`midnight-did` domain/Schnorr `1.0.0-rc3` packages and uses DID RC3 as a
 development compatibility dependency. Strict selected-runtime consumers and
 bounded native signer proofs pass; see the [migration guide](/development/ledger9-migration).
 The core remains independent of DID packages. An application owns resolver

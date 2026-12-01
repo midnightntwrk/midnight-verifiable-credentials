@@ -12,10 +12,10 @@ deployment, proof artifacts, or encoding.
 
 ```bash
 # Pin the published prerelease.
-pnpm add -E @midnightntwrk/credential-model@1.0.0-rc2
+pnpm add -E @midnightntwrk/credential-model@1.0.0-rc3
 ```
 
-The new scope published `1.0.0-rc2` under the `rc` tag on 2026-11-27. The RC
+The new scope published `1.0.0-rc3` under the `rc` tag on 2026-12-01. The RC
 is a prerelease; pin exact versions
 for reproducible builds. Inspect registry tags before selecting a stable or
 release-candidate version:
