@@ -52,17 +52,17 @@ packages and must not import this repository's source or generated internals.
 ## Release channels
 
 The source package graph uses the `1.0.0` release base. The new npm scope has
-`1.0.0-rc2` under both `rc` and `latest` tags; `latest` currently points to a
-prerelease, not a stable release (registry verified 2026-11-30). Install exact
-prerelease versions:
+`1.0.0-rc3` under `rc`, while `latest` remains `1.0.0-rc2`; neither tag points
+to a stable release (registry verified 2026-12-01). Install exact prerelease
+versions:
 
 ```bash
 pnpm add -E \
-  @midnightntwrk/credential-model@1.0.0-rc2 \
-  @midnightntwrk/credential-compact@1.0.0-rc2
+  @midnightntwrk/credential-model@1.0.0-rc3 \
+  @midnightntwrk/credential-compact@1.0.0-rc3
 ```
 
-Add `@midnightntwrk/credential-did-midnight@1.0.0-rc2` only when the schema
+Add `@midnightntwrk/credential-did-midnight@1.0.0-rc3` only when the schema
 implementation or consumer uses Midnight DID methods. This is a prerelease.
 See the [quickstart](https://midnightntwrk.github.io/midnight-verifiable-credentials/guide/quickstart)
 for guarded stable and RC installation.

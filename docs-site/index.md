@@ -26,8 +26,8 @@ belong in independently versioned consumer repositories.
 The packages are intentionally small, composable building blocks. None defines
 an issuance or presentation protocol.
 
-The new npm scope has `1.0.0-rc2` under the `rc` tag; `latest` remains a
-bootstrap placeholder (registry verified 2026-11-27). The
+The new npm scope has `1.0.0-rc3` under the `rc` tag; `latest` remains
+`1.0.0-rc2` (registry verified 2026-12-01). The
 [quickstart](/guide/quickstart) explains pinned prerelease installation.
 
 ## Trust Boundary
