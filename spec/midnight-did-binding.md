@@ -25,6 +25,7 @@ The live-resolution path MUST reject:
 - an unresolved or deactivated DID;
 - a DID document whose subject differs from the requested DID;
 - an off-chain Midnight DID, because it has no Compact contract address;
+- a DID whose network differs from the caller's required `expectedNetwork`;
 - a verification method not controlled by the DID subject;
 - a method absent from the requested verification relationship;
 - a non-`JsonWebKey` method;
@@ -40,6 +41,27 @@ Holder binding requires `authentication`. Verifier authorization requires
 
 `VerificationMethodRef.controllerAddress` MUST contain the exact 32-byte
 contract address encoded by the DID subject.
+
+The caller MUST supply `expectedNetwork` to
+`resolveMidnightDIDMethodBinding`. The adapter MUST compare it with the network
+parsed from the DID before accepting the resolved document. The adapter MUST
+commit the parsed network as `networkCode: Uint<8>` in the Compact binding,
+using this fixed mapping:
+
+| Midnight DID network | `networkCode` |
+| --- | ---: |
+| `Undeployed` | 0 |
+| `DevNet` | 1 |
+| `Testnet` | 2 |
+| `Mainnet` | 3 |
+| `Preview` | 4 |
+| `Preprod` | 5 |
+
+`Offchain` has no code and remains unsupported. A future or unknown network
+MUST fail closed until the mapping is explicitly extended. Consumers MUST NOT
+derive the code from locale, display names, or resolver configuration. The
+code is part of every method-binding root; a pinned root from an earlier
+version lacks this commitment and MUST be recomputed and reauthorized.
 
 The verification method MUST be a fragment of that subject. After applying the
 Midnight DID package's subject-binding and reference normalization rules,
@@ -63,7 +85,7 @@ DID-document snapshots MUST NOT be supplied directly to the 0.7 binding.
 Consumers MUST either re-resolve the DID through a 0.7-compatible resolver or
 perform an explicit migration whose authenticated provenance establishes the
 snapshot's DID, verification method, relationship, positive observed
-`versionId`, and 0.6 encoding profile. That migration MUST decode the known 0.6
+`versionId`, network, and 0.6 encoding profile. That migration MUST decode the known 0.6
 little-endian coordinates and re-encode the same native point in the canonical
 0.7 profile while preserving the authenticated binding fields. The binding
 MUST NOT guess the profile by trying both byte orders. Resolver `versionId`
@@ -98,16 +120,16 @@ a timestamp.
 ## Compact extension
 
 `MidnightDIDMethodBinding` contains the canonical verification-method
-reference, native Jubjub key, observed DID state version, and verification
-relationship. Its root is the canonical Compact persistent hash of the complete
-structure.
+reference, fixed network code, native Jubjub key, observed DID state version,
+and verification relationship. Its root is the canonical Compact persistent
+hash of the complete structure.
 
 Each extension operation owns a different part of that binding:
 
 | Operation | Checks | Does not establish |
 | --- | --- | --- |
-| `assertValidMidnightDIDMethodBinding` | non-empty method reference, usable native Jubjub key, and positive state version | current DID state, a role-specific relationship, or proof of possession |
-| `midnightDIDMethodBindingRoot` | validates and commits the complete method reference, key, state version, and relationship | who accepted or pinned that root |
+| `assertValidMidnightDIDMethodBinding` | non-empty method reference, supported network code, usable native Jubjub key, and positive state version | current DID state, a role-specific relationship, or proof of possession |
+| `midnightDIDMethodBindingRoot` | validates and commits the complete method reference, network, key, state version, and relationship | who accepted or pinned that root |
 | `assertMidnightDIDProofMatchesMethod` | proof signer reference and key equal the supplied method binding | signature validity, an independently accepted state version, or relationship policy |
 | `assertMidnightDIDHolderBinding` | authentication relationship, holder reference, proof reference, and proof key equal the supplied method binding | signature validity or independent acceptance of the supplied state version |
 | `assertMidnightDIDSignerAuthorization` | descriptor method reference, key, state version, and relationship equal the supplied method binding | the authority signature or governance policy that authorized the descriptor |

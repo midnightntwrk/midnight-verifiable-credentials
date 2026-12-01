@@ -17,6 +17,7 @@ const reference = {
 const publicKey = ecMulGenerator(7n);
 const methodBinding = {
   verificationMethodRef: reference,
+  networkCode: 2n,
   publicKey,
   didStateVersion: 12n,
   verificationRelationship: VerificationRelationship.authentication,
