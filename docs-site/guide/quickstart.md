@@ -6,36 +6,36 @@
 - A pnpm version compatible with the consumer workspace; repository
   contributors use pnpm 11.25.0
 - Selected Ledger9 migration: Compact `0.36.0` / runtime `0.21.0`, measured
-  backend `zkir-3.2.0-rc.2`; DID domain/Schnorr dependencies exact `1.0.0-rc1`.
+  backend `zkir-3.2.0-rc.2`; DID domain/Schnorr dependencies exact `1.0.0-rc3`.
   Strict consumers and bounded native signer proofs pass; read the
   [migration guide](/development/ledger9-migration) before adopting it.
   Do not mix older generated keys/artifacts or interpret compiler backend
-  identity as the public `@midnightntwrk/ledger-v9@1.0.0` npm version.
+  identity as the public `@midnightntwrk/ledger-v9@1.0.2` npm version.
 
 ## Install
 
 This source tree uses the `1.0.0` release base. The examples pin the published
-`1.0.0-rc2` prerelease. Install only the boundaries the consumer needs:
+`1.0.0-rc3` prerelease. Install only the boundaries the consumer needs:
 
 ```bash
 # Metadata only
-pnpm add -E @midnightntwrk/credential-model@1.0.0-rc2
+pnpm add -E @midnightntwrk/credential-model@1.0.0-rc3
 
 # Metadata plus schema-neutral Compact primitives
 pnpm add -E \
-  @midnightntwrk/credential-model@1.0.0-rc2 \
-  @midnightntwrk/credential-compact@1.0.0-rc2
+  @midnightntwrk/credential-model@1.0.0-rc3 \
+  @midnightntwrk/credential-compact@1.0.0-rc3
 
 # Add only for did:midnight method binding
-pnpm add -E @midnightntwrk/credential-did-midnight@1.0.0-rc2
+pnpm add -E @midnightntwrk/credential-did-midnight@1.0.0-rc3
 ```
 
 The packages do not provide a concrete credential implementation, wallet flow, exchange
 protocol, DID resolver, status authority, or issuer trust policy. A consumer
 repository owns those choices.
 
-On 2026-11-30, both `rc` and `latest` point to `1.0.0-rc2`; no stable release
-exists under this scope yet.
+On 2026-12-01, `rc` points to `1.0.0-rc3` and `latest` remains
+`1.0.0-rc2`; no stable release exists under this scope yet.
 
 For release-sensitive automation, this guarded function demonstrates installing
 a published stable graph. It verifies every immutable version before recording
@@ -111,7 +111,7 @@ install_rc_graph() (
 
 Use those install commands only when the reported `rc` versions are the exact
 prerelease graph you intend to evaluate. After recording that version, invoke
-the function explicitly, for example `install_rc_graph 1.0.0-rc2`. Keep all
+the function explicitly, for example `install_rc_graph 1.0.0-rc3`. Keep all
 three packages on that same exact version. Prerelease adoption should not
 happen implicitly.
 

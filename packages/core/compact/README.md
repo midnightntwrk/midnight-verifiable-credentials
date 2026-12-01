@@ -12,10 +12,10 @@ credential schema implementation, proof artifact, or registry authority.
 
 ```bash
 # Pin the published prerelease.
-pnpm add -E @midnightntwrk/credential-compact@1.0.0-rc2
+pnpm add -E @midnightntwrk/credential-compact@1.0.0-rc3
 ```
 
-The new scope published `1.0.0-rc2` under the `rc` tag on 2026-11-27. Keep every package in the VC graph on
+The new scope published `1.0.0-rc3` under the `rc` tag on 2026-12-01. Keep every package in the VC graph on
 the same version. The RC is a prerelease. Inspect registry tags before selecting
 a stable or release-candidate version:
 

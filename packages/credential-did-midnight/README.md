@@ -13,10 +13,10 @@ See [`CHANGELOG.md`](./CHANGELOG.md) for package release history.
 
 ```bash
 # Pin the published prerelease.
-pnpm add -E @midnightntwrk/credential-did-midnight@1.0.0-rc2
+pnpm add -E @midnightntwrk/credential-did-midnight@1.0.0-rc3
 ```
 
-The new scope published `1.0.0-rc2` under the `rc` tag on 2026-11-27. It installs the matching Compact core
+The new scope published `1.0.0-rc3` under the `rc` tag on 2026-12-01. It installs the matching Compact core
 dependency; keep the model and Compact packages on that same version. The RC is
 a prerelease. Inspect the moving registry tags before selecting a stable or
 release-candidate graph.

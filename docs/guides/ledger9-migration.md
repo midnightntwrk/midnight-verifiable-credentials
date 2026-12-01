@@ -1,9 +1,10 @@
 # Ledger9 migration profile
 
-This is the selected source migration profile for [issue 754](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/754),
-not a claim that an immutable VC release with this profile is published or that
-all compatibility gates have passed. The credential-schema API remains intact.
-Release numbering and publication require separate release approval.
+This is the selected migration profile for [issue 754](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/754),
+published in the VC `1.0.0-rc3` package cohort. That prerelease does not
+establish live deployment compatibility or stable support. The
+credential-schema API remains intact; stable publication requires separate
+release approval.
 
 ## Exact identities
 
@@ -83,6 +84,10 @@ The upstream [RC3 ZK archive](https://github.com/midnightntwrk/midnight-did/rele
 has SHA-256 `71c95e61341291bf72ecef95a6ec028337620b4e12f1d62b74122c76031ece35`;
 its release includes a signed manifest and SLSA provenance. The VC packages
 consume published npm tarballs and rebuild their own Compact artifacts.
+
+The [VC RC3 publication](https://github.com/midnightntwrk/midnight-verifiable-credentials/actions/runs/46643949728)
+used source `3e21a4fb63b0eb5e9cce58d94b877e1177074fdd`; its three npm
+tarballs matched the workflow evidence archive and verified provenance.
 
 Canonical 32-byte big-endian Jubjub JWKs remain the mapping profile. Do not
 reintroduce little-endian autodetection, use state versions as codec markers,
@@ -214,7 +219,7 @@ integrity and audit controls; any exception requires explicit maintainer
 approval. Retain strict TypeScript declaration checks. Upstream use of
 `skipLibCheck` is not permission to relax the VC consumer contract.
 
-Before declaring the profile supported, resolve/freeze the exact registry graph,
+Before declaring the profile stable, resolve/freeze the exact registry graph,
 refresh the Nix pnpm dependency hash, rebuild package-owned artifacts, and pass
 build, conformance/negative vectors, clean packed consumers/installed graph,
 full light and docs gates. Review every changed root, challenge, signature and
