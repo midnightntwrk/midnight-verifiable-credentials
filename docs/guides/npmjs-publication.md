@@ -117,13 +117,15 @@ supported package manifests. The new scope has published `1.0.0-rc2`; use an
 unused higher RC index for the next publication.
 
 Use the existing undotted `-rcN` spelling, matching the
-[published Midnight DID RC2](https://github.com/midnightntwrk/midnight-did/releases/tag/v1.0.0-rc2)
+[published Midnight DID RC3](https://github.com/midnightntwrk/midnight-did/releases/tag/v1.0.0-rc3)
 and this repository's earlier npm RCs. Both `-rc1` and `-rc.1` are valid
 [SemVer prereleases](https://semver.org/spec/v2.0.0.html#spec-item-9), but they
 are distinct versions. Do not mix suffixes within this release sequence. The
-DID binding still pins old-scope DID RC1; advance its direct and development
-dependencies only after verifying the exact new-scope DID RC3 registry payload,
-tags, and matching artifacts. A separately authorized Git tag for the next VC
+DID binding pins exact new-scope DID RC3 direct and development dependencies,
+with Ledger 9 `1.0.2`. Confirm their `rc` tags, tarball integrity and matching
+release artifacts before dispatch. The exact DID RC3 release-age exceptions in
+`pnpm-workspace.yaml` require maintainer review and removal after
+2026-12-08 09:57 UTC. A separately authorized Git tag for the next VC
 candidate would be `v1.0.0-rc3`; the npm version has no `v` prefix.
 
 Keep committed manifests at the stable base, not the suffixed version. Check

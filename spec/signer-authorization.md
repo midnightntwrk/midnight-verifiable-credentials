@@ -75,7 +75,7 @@ Jubjub prime-subgroup points and MUST NOT be the identity point.
 
 ### Midnight DID method references
 
-The selected Ledger9 migration uses exact published `midnight-did` `1.0.0-rc1`
+The selected Ledger9 migration uses exact published `midnight-did` `1.0.0-rc3`
 packages as its adapter compatibility baseline, retaining canonical 0.7
 big-endian Jubjub coordinates. Strict consumers and bounded native signer
 proof tests pass with the documented limits in the

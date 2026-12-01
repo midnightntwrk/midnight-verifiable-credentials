@@ -51,7 +51,7 @@ for (const packagePath of packages) {
     assert.equal(profile.backend, "zkir-3.2.0-rc.2");
     assert.deepEqual(profile.supportedLedger, {
       name: "@midnightntwrk/ledger-v9",
-      version: "1.0.0",
+      version: "1.0.2",
     });
     assertBuildProfile(packageJson, profile, "0.21.0");
     for (const change of [
@@ -66,7 +66,7 @@ for (const packagePath of packages) {
       {
         supportedLedger: {
           name: "@midnight-ntwrk/ledger-v9",
-          version: "1.0.0",
+          version: "1.0.2",
         },
       },
       {
@@ -113,12 +113,12 @@ for (const packagePath of packages) {
       // An unrelated SDK-internal old Ledger is not a public-cohort mismatch.
       "@midnight-ntwrk/ledger-v8": { version: "8.1.0" },
     };
-    if (packageJson.dependencies["@midnight-ntwrk/midnight-did-domain"]) {
-      dependencies["@midnight-ntwrk/midnight-did-domain"] = {
-        version: "1.0.0-rc1",
+    if (packageJson.dependencies["@midnightntwrk/midnight-did-domain"]) {
+      dependencies["@midnightntwrk/midnight-did-domain"] = {
+        version: "1.0.0-rc3",
       };
-      dependencies["@midnight-ntwrk/midnight-did-jubjub-schnorr"] = {
-        version: "1.0.0-rc1",
+      dependencies["@midnightntwrk/midnight-did-jubjub-schnorr"] = {
+        version: "1.0.0-rc3",
         dependencies: {
           [profile.supportedLedger.name]: {
             version: profile.supportedLedger.version,
@@ -136,9 +136,9 @@ for (const packagePath of packages) {
       /Installed cohort drift/u,
     );
     assert.throws(() => assertInstalledCohort(packageJson, []), /missing/u);
-    if (dependencies["@midnight-ntwrk/midnight-did-domain"]) {
+    if (dependencies["@midnightntwrk/midnight-did-domain"]) {
       const stale = structuredClone(graph);
-      stale[0].dependencies["@midnight-ntwrk/midnight-did-domain"].version =
+      stale[0].dependencies["@midnightntwrk/midnight-did-domain"].version =
         "0.7.0";
       assert.throws(
         () => assertInstalledCohort(packageJson, stale),
@@ -146,7 +146,7 @@ for (const packagePath of packages) {
       );
       const missingLedger = structuredClone(graph);
       delete missingLedger[0].dependencies[
-        "@midnight-ntwrk/midnight-did-jubjub-schnorr"
+        "@midnightntwrk/midnight-did-jubjub-schnorr"
       ].dependencies[profile.supportedLedger.name];
       assert.throws(
         () => assertInstalledCohort(packageJson, missingLedger),
