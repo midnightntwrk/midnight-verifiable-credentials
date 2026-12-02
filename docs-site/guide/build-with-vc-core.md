@@ -22,8 +22,8 @@ authenticated evidence to achieve the goal. “Outside core” means this
 repository does not ship the named operation or service.
 The [conformance inventory](/conformance/) documents individual operations;
 it is not evidence of a deployed credential application.
-On a narrow screen, scroll the tables and diagrams sideways to see every
-column or actor.
+Scroll tables and diagrams sideways when a column or actor is outside the
+visible area.
 
 | Developer goal | Scope today | What VC Core provides | What the consumer still needs | Current evidence and limit |
 | --- | --- | --- | --- | --- |
@@ -56,20 +56,20 @@ consumer-owned.
 
 ```mermaid
 sequenceDiagram
+    accTitle: Age-eligibility credential journey
+    accDescr: The issuer constructs and signs a credential, the holder constructs a presentation and consumer-owned age proof, and the verifier uses core checks before applying its own trust and policy checks.
     actor Issuer as Issuer app
-    participant Core as VC Core library
     actor Holder as Holder app
     actor Verifier as Verifier app
-    Issuer->>Core: Build VC and issuer proof
-    Core-->>Issuer: Bound VC
+    participant Core as VC Core library
+    Issuer->>Issuer: Construct and sign VC using core primitives
     Issuer-->>Holder: VC and private opening
     Verifier->>Holder: Challenge and age threshold
-    Holder->>Core: Compose VP and holder proof
-    Core-->>Holder: Bound VP
+    Holder->>Holder: Build VP, holder proof, and age proof
     Holder-->>Verifier: VP and consumer age proof
     Verifier->>Core: Check roots and proofs
     Core-->>Verifier: Proof results
-    Verifier->>Verifier: Trust, status, time, policy
+    Verifier->>Verifier: Check trust, status, time, policy
 ```
 
 | Step | Core contribution | Required consumer work |
@@ -108,7 +108,10 @@ evidence is **indeterminate** until the verifier can establish it.
 
 ```mermaid
 flowchart TD
-    Checks["Core proof, trust, claims, time, status, policy"] --> Decision{Outcome of all required checks}
+    accTitle: Verification decision outcomes
+    accDescr: The verifier runs core body and proof checks, then consumer-owned trust, claim, time, status, and application policy checks. All required checks passing means accept, a proven invalid condition means reject, and unavailable required evidence means indeterminate.
+    Core[Core body and proof relations] --> Consumer[Consumer trust, claims, time, status, policy]
+    Consumer --> Decision{Outcome of all required checks}
     Decision -- Pass --> Accept[Accept]
     Decision -- Proven invalid --> Reject[Reject]
     Decision -- Required evidence unavailable --> Indeterminate[Indeterminate]
