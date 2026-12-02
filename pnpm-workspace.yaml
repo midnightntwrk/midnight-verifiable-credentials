@@ -19,7 +19,11 @@ overrides:
   brace-expansion@1: 5.0.12
   brace-expansion@2: 5.0.12
   brace-expansion@5: 5.0.12
+  # GHSA-ghv9-86vm-4v8m: eslint accepts patched 7.1.0 within ^7.0.6.
+  cross-spawn@7: 7.1.0
   js-yaml: 4.3.2
+  # GHSA-g3hv-75wg-m249: older ESLint tooling pulls vulnerable minimatch 10.
+  minimatch: 11.0.9
   postcss: 8.5.23
   source-map-js: 1.2.2
   vite: 7.3.7
@@ -31,6 +35,8 @@ minimumReleaseAgeExcludePrune: false
 minimumReleaseAgeIgnoreMissingTime: false
 minimumReleaseAgeStrict: true
 minimumReleaseAgeExclude:
+  # Critical cross-spawn fix; remove after 2026-12-05 18:49 UTC.
+  - "cross-spawn@7.1.0"
   # Remove after 2026-10-03; develop already locked this before the cooldown.
   - "@types/node@26.6.3"
   # Remove after 2026-10-05, once this release train is at least seven days old.
