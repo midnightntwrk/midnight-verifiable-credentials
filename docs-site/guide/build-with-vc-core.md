@@ -22,8 +22,8 @@ authenticated evidence to achieve the goal. “Outside core” means this
 repository does not ship the named operation or service.
 The [conformance inventory](/conformance/) documents individual operations;
 it is not evidence of a deployed credential application.
-On a narrow screen, scroll the tables sideways to see the consumer work and
-evidence columns.
+On a narrow screen, scroll the tables and diagrams sideways to see every
+column or actor.
 
 | Developer goal | Scope today | What VC Core provides | What the consumer still needs | Current evidence and limit |
 | --- | --- | --- | --- | --- |
@@ -49,6 +49,28 @@ runnable age credential or a claim that the current packages enforce that
 privacy outcome by themselves. A concrete implementation and its tests belong
 in an independently versioned consumer repository; [#538](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/538)
 tracks that external evidence.
+
+This sequence shows where the reusable package operations stop and where the
+issuer, holder, and verifier applications take over. The age predicate proof is
+consumer-owned.
+
+```mermaid
+sequenceDiagram
+    actor Issuer as Issuer app
+    participant Core as VC Core library
+    actor Holder as Holder app
+    actor Verifier as Verifier app
+    Issuer->>Core: Build VC and issuer proof
+    Core-->>Issuer: Bound VC
+    Issuer-->>Holder: VC and private opening
+    Verifier->>Holder: Challenge and age threshold
+    Holder->>Core: Compose VP and holder proof
+    Core-->>Holder: Bound VP
+    Holder-->>Verifier: VP and consumer age proof
+    Verifier->>Core: Check roots and proofs
+    Core-->>Verifier: Proof results
+    Verifier->>Verifier: Trust, status, time, policy
+```
 
 | Step | Core contribution | Required consumer work |
 | --- | --- | --- |
@@ -79,6 +101,18 @@ policy succeeds. The table separates what a successful core operation
 establishes from the additional decision the verifier must make. The
 [proof specification](/spec/proof-semantics) and
 [security considerations](/spec/security-considerations) remain authoritative.
+
+The outcome is a verifier decision, not a return value promised by one core
+function. A failed required check is **reject**; missing required authority or
+evidence is **indeterminate** until the verifier can establish it.
+
+```mermaid
+flowchart TD
+    Checks["Core proof, trust, claims, time, status, policy"] --> Decision{Outcome of all required checks}
+    Decision -- Pass --> Accept[Accept]
+    Decision -- Proven invalid --> Reject[Reject]
+    Decision -- Required evidence unavailable --> Indeterminate[Indeterminate]
+```
 
 | Check | What success establishes | What success does not establish |
 | --- | --- | --- |

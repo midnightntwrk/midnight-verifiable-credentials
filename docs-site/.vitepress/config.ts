@@ -1,4 +1,5 @@
 import { defineConfig } from "vitepress";
+import { withMermaid } from "vitepress-plugin-mermaid";
 
 const repoName =
   process.env.GITHUB_REPOSITORY?.split("/")[1] ??
@@ -6,15 +7,19 @@ const repoName =
 const base =
   process.env.DOCS_BASE ?? (process.env.GITHUB_ACTIONS ? `/${repoName}/` : "/");
 
-export default defineConfig({
+export default withMermaid(defineConfig({
   base,
   title: "Midnight Verifiable Credentials",
   description:
     "Protocol-independent VC and VP specification, conformance data, and reusable Midnight packages.",
   cleanUrls: true,
   appearance: false,
+  mermaid: { theme: "dark" },
   markdown: {
     theme: "github-dark",
+  },
+  vite: {
+    optimizeDeps: { include: ["mermaid"] },
   },
   themeConfig: {
     siteTitle: "Midnight VC",
@@ -142,4 +147,4 @@ export default defineConfig({
       copyright: "Apache-2.0",
     },
   },
-});
+}));
