@@ -4,8 +4,8 @@ All notable changes to this package are documented in this file.
 
 ## Unreleased
 
-- Advance the package manifest to the `1.0.0` release base for the planned
-  `1.0.0-rc1` candidate; no version is published by this preparation.
+- Keep the package manifest at the `1.0.0` stable release base pending the
+  protected npm publication workflow.
 - BREAKING: replace the nested `CredentialFamilyDefinition` and
   `CredentialSchemaDescriptor` model with one flat
   `CredentialSchemaDefinition`.

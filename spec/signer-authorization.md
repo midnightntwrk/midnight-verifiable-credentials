@@ -75,10 +75,11 @@ Jubjub prime-subgroup points and MUST NOT be the identity point.
 
 ### Midnight DID method references
 
-The selected Ledger9 migration uses exact published `midnight-did` `1.0.0-rc3`
-packages as its adapter compatibility baseline, retaining canonical 0.7
-big-endian Jubjub coordinates. Strict consumers and bounded native signer
-proof tests pass with the documented limits in the
+The published VC RC3 selected DID RC3, while current source pins the exact
+published DID 1.0.0 stable cohort. Both retain canonical 0.7 big-endian Jubjub
+coordinates. Strict packed consumers pass on the stable source graph. The earlier
+bounded native signer proof evidence covers the compiler/runtime profile
+separately and has not been rerun with DID 1.0.0 stable; see the documented limits in the
 [migration gates](../docs/guides/ledger9-migration.md). The optional
 `@midnightntwrk/credential-did-midnight` package owns the deterministic mapping
 and structural Compact binding. Consumers still own resolver configuration,

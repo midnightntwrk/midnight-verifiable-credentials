@@ -15,9 +15,10 @@ semantics without defining a second signature scheme or challenge domain.
 
 Except for the authenticated historical-snapshot migration defined under
 [Canonical mapping](#canonical-mapping), an implementation MUST resolve an
-on-chain `did:midnight` through a resolver compatible with
-`@midnightntwrk/midnight-did` `1.0.0-rc3` for the selected Ledger9 migration
-profile. The canonical coordinate profile is retained from 0.7. Full consumer
+on-chain `did:midnight` through a resolver compatible with the published DID
+cohort selected by that VC release. The published VC RC3 used DID RC3; current
+source pins DID 1.0.0 stable for the selected Ledger9 migration profile. The canonical
+coordinate profile is retained from 0.7. Full consumer
 compatibility remains subject to the
 [migration validation gates](../docs/guides/ledger9-migration.md).
 The live-resolution path MUST reject:
