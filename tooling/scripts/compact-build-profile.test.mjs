@@ -115,10 +115,10 @@ for (const packagePath of packages) {
     };
     if (packageJson.dependencies["@midnightntwrk/midnight-did-domain"]) {
       dependencies["@midnightntwrk/midnight-did-domain"] = {
-        version: "1.0.0-rc3",
+        version: packageJson.dependencies["@midnightntwrk/midnight-did-domain"],
       };
       dependencies["@midnightntwrk/midnight-did-jubjub-schnorr"] = {
-        version: "1.0.0-rc3",
+        version: packageJson.dependencies["@midnightntwrk/midnight-did-jubjub-schnorr"],
         dependencies: {
           [profile.supportedLedger.name]: {
             version: profile.supportedLedger.version,
