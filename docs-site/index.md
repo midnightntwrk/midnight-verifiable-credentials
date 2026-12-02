@@ -12,6 +12,7 @@ belong in independently versioned consumer repositories.
 
 - [Read the core specification](/spec/)
 - [Install and compose the packages](/guide/quickstart)
+- [See capabilities and a complete developer journey](/guide/build-with-vc-core)
 - [Inspect conformance evidence](/conformance/)
 - [Understand the core-only boundary](/architecture/core-only)
 
