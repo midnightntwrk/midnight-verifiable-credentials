@@ -1,7 +1,8 @@
 # Ledger9 migration profile
 
 This is the selected migration profile for [issue 754](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/754),
-published in the VC `1.0.0-rc3` package cohort. That prerelease does not
+published in the VC `1.0.0-rc3` package cohort; current source tests the DID
+RC4 dependency cohort for a later VC candidate. That published prerelease does not
 establish live deployment compatibility or stable support. The
 credential-schema API remains intact; stable publication requires separate
 release approval.
@@ -15,8 +16,8 @@ release approval.
 | Backend dependency, measured with `compact compile --ledger-version` | `zkir-3.2.0-rc.2` |
 | Generated ZKIR format | 3.1, per the compiler release notes |
 | Compact runtime, both packages | `@midnight-ntwrk/compact-runtime@0.21.0` |
-| DID domain / Schnorr direct dependencies | `@midnightntwrk/midnight-did-domain@1.0.0-rc3`, `@midnightntwrk/midnight-did-jubjub-schnorr@1.0.0-rc3` |
-| DID development dependency / transitive contract | `@midnightntwrk/midnight-did@1.0.0-rc3`, `@midnightntwrk/midnight-did-contract@1.0.0-rc3` |
+| DID domain / Schnorr direct dependencies in current source | `@midnightntwrk/midnight-did-domain@1.0.0-rc4`, `@midnightntwrk/midnight-did-jubjub-schnorr@1.0.0-rc4` |
+| DID development dependency / transitive contract in current source | `@midnightntwrk/midnight-did@1.0.0-rc4`, `@midnightntwrk/midnight-did-contract@1.0.0-rc4` |
 | Public Ledger operation cohort (Schnorr dependency) | `@midnightntwrk/ledger-v9@1.0.2` (scope has no hyphen) |
 | Contributor environment | Node.js 24, pnpm 11.25.0; Compact devtool 0.5.1 |
 
@@ -28,8 +29,8 @@ prove that the package is installed or compatible. Internal older Ledger/SDK
 packages can be intentional; inspect actual resolved edges and nominal/WASM
 object boundaries, rather than banning every older package name.
 
-The next binding revision requires an explicit expected DID network and commits
-its fixed code into the method root. Existing RC3 pinned roots omit that code;
+The current source binding requires an explicit expected DID network and commits
+its fixed code into the method root. Published VC RC3 pinned roots omit that code;
 consumers must recompute and reauthorize roots when adopting the new revision.
 This changes VC binding keys and composition artifacts independently of the
 upstream DID verifier-key rotation.
@@ -91,6 +92,15 @@ has SHA-256 `71c95e61341291bf72ecef95a6ec028337620b4e12f1d62b74122c76031ece35`;
 its release includes a signed manifest and SLSA provenance. The VC packages
 consume published npm tarballs and rebuild their own Compact artifacts.
 
+Current source is being validated against published [DID RC4](https://github.com/midnightntwrk/midnight-did/releases/tag/v1.0.0-rc4)
+from `4fb86d6305c38845c22b9cc1e2eff4c8bb011d9a`. The five-package DID
+cohort includes the API package, although this bounded VC adapter does not
+depend on it. Applications using the full DID stack must pair RC4 packages
+with `ghcr.io/midnightntwrk/midnight-did-zk-artifacts:1.0.0-rc4` or the matching
+[RC4 archive](https://github.com/midnightntwrk/midnight-did/releases/download/v1.0.0-rc4/midnight-did-zk-artifacts-1.0.0-rc4.tar.gz)
+(SHA-256 `639a0de0d2bfc0e3df73c5bd590f66aa9fd295ab6b94bd696f81cc80b188303a`).
+VC builds its own Compact artifacts; it does not import that DID archive.
+
 The [VC RC3 publication](https://github.com/midnightntwrk/midnight-verifiable-credentials/actions/runs/46643949728)
 used source `3e21a4fb63b0eb5e9cce58d94b877e1177074fdd`; its three npm
 tarballs matched the workflow evidence archive and verified provenance.
@@ -100,8 +110,8 @@ reintroduce little-endian autodetection, use state versions as codec markers,
 or substitute DID payload-signing challenges for VC issuance/presentation
 challenges. Snapshot acceptance, signer authority, status, trusted time and
 freshness remain external. Ledger9 capability does not turn these equality
-circuits into live DID calls. Network-binding hardening remains separate
-[issue 696](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/696).
+circuits into live DID calls. Current source includes network binding from
+[PR 780](https://github.com/midnightntwrk/midnight-verifiable-credentials/pull/780).
 
 ## Cryptographic compatibility and bounded proof validation
 
@@ -237,6 +247,6 @@ Node-only metadata regressions use synthetic fixtures, not the selected runtime.
 Pure-circuit execution does not prove a deployed contract. Consumer compilation
 with `--skip-zk` is composition evidence, not proving evidence. The composed
 DID VC/VP fixture injects synthetic DID documents and does not establish live
-RC3 provider resolution or deployment. Any live support claim needs separately
+RC4 provider resolution or deployment. Any live support claim needs separately
 identified, immutable upstream/downstream integration evidence and a supported
 network. The bounded local gates above do not establish live deployment support.

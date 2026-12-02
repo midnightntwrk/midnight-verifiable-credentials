@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Validate the published Midnight DID `1.0.0-rc4` domain, Schnorr, resolver,
+  and transitive contract cohort. The VC RC3 package remains published with
+  RC3 pins; this source change prepares a later candidate.
+
 - BREAKING: require an expected Midnight DID network at resolution and commit
   a fixed network code to each method binding and root. Recompute and
   reauthorize previously pinned roots; same-address methods on different
