@@ -80,18 +80,18 @@ importers:
         specifier: workspace:*
         version: link:../core/compact
       '@midnightntwrk/midnight-did-domain':
-        specifier: 1.0.0-rc3
-        version: 1.0.0-rc3
+        specifier: 1.0.0-rc4
+        version: 1.0.0-rc4
       '@midnightntwrk/midnight-did-jubjub-schnorr':
-        specifier: 1.0.0-rc3
-        version: 1.0.0-rc3
+        specifier: 1.0.0-rc4
+        version: 1.0.0-rc4
       '@noble/hashes':
         specifier: ^2.2.0
         version: 2.4.0
     devDependencies:
       '@midnightntwrk/midnight-did':
-        specifier: 1.0.0-rc3
-        version: 1.0.0-rc3
+        specifier: 1.0.0-rc4
+        version: 1.0.0-rc4
 
 packages:
 
@@ -469,20 +469,20 @@ packages:
   '@midnightntwrk/ledger-v9@1.0.2':
     resolution: {integrity: sha512-rj4SBGSwFtNbVTi9GG+V7XV4FB5rm0pFiSAmQFamcubNHRChfSNzhCNbrDlOyoa3XLCrwldtcA9kU0Wd7D8JCg==}
 
-  '@midnightntwrk/midnight-did-contract@1.0.0-rc3':
-    resolution: {integrity: sha512-ndZ76lAEOA6EAGHR/aGEiIsbWMjIeGBv6gvcX1dpaDj7Vj6L9UrwZ5VQBrvpM18Z1vqLIgRh7kIsT57IZZlyag==}
+  '@midnightntwrk/midnight-did-contract@1.0.0-rc4':
+    resolution: {integrity: sha512-fU1dVxlsREQZKu14lXeisVzmdgIxTfoW/Mp2rg85+q74EEIjmkl0qGAqy6n0Acn/HjBQZtgVQC4LaqFplB+mpw==}
     engines: {node: '>=24', pnpm: '>=10'}
 
-  '@midnightntwrk/midnight-did-domain@1.0.0-rc3':
-    resolution: {integrity: sha512-LfjZZ2+FZm6Hkk1yiBkZ2xZiXNThElLU+XRUEbRv4IVMHEyWp78zN6/uuZAdB6kWHqYrqVbY1Fgd9yvIMqZxFg==}
+  '@midnightntwrk/midnight-did-domain@1.0.0-rc4':
+    resolution: {integrity: sha512-8HEqBPXu08Ne+n4yhgVAGP4DsNcHWABqTDIDf0W0/+SY9ZdlkTKqDzpyGtX99xtRedFWbGp3TV0lPoB5swRztQ==}
     engines: {node: '>=24', pnpm: '>=10'}
 
-  '@midnightntwrk/midnight-did-jubjub-schnorr@1.0.0-rc3':
-    resolution: {integrity: sha512-GKHTxVMS5gE4v4TrDEqPYLGffFmZSmst5Owo53R8rJ+v+j53OA88kDhbdWa2u4l5XdRLvyq+9lymmjhc99EAuw==}
+  '@midnightntwrk/midnight-did-jubjub-schnorr@1.0.0-rc4':
+    resolution: {integrity: sha512-sSt7TWqZXA+SXAiB5RsSLZAp+ijyT4z8kgajQ5/G40A0W0nLdT5zqByGeIl5p/gwcFw3rBl0uem7aSAbODurHQ==}
     engines: {node: '>=24', pnpm: '>=10'}
 
-  '@midnightntwrk/midnight-did@1.0.0-rc3':
-    resolution: {integrity: sha512-rbiihFVhPGXH4B4tT5EhVUO9ncJeXTtzfUVSQynql+pJXmSlXyQ/b5m7on4x+7UNFC5HqoiiBl5LyLZQ/Jecxw==}
+  '@midnightntwrk/midnight-did@1.0.0-rc4':
+    resolution: {integrity: sha512-KNOyvgwDVduCArK/NVUNPJyG3jYUNuiI0iOZ+hE4LyMNPlTgTFwQS2sKOnlXdlpHeI2nzjivyEQjr/jgNxIVwQ==}
     engines: {node: '>=24', pnpm: '>=10'}
 
   '@midnightntwrk/onchain-runtime-v4@4.0.1':
@@ -1949,27 +1949,29 @@ snapshots:
 
   '@midnightntwrk/ledger-v9@1.0.2': {}
 
-  '@midnightntwrk/midnight-did-contract@1.0.0-rc3':
+  '@midnightntwrk/midnight-did-contract@1.0.0-rc4':
     dependencies:
       '@midnight-ntwrk/compact-runtime': 0.21.0
-      '@midnightntwrk/midnight-did-jubjub-schnorr': 1.0.0-rc3
+      '@midnightntwrk/midnight-did-jubjub-schnorr': 1.0.0-rc4
 
-  '@midnightntwrk/midnight-did-domain@1.0.0-rc3':
+  '@midnightntwrk/midnight-did-domain@1.0.0-rc4':
     dependencies:
       '@midnight-ntwrk/compact-runtime': 0.21.0
+      '@midnightntwrk/midnight-did-jubjub-schnorr': 1.0.0-rc4
       '@noble/hashes': 2.4.0
       zod: 4.6.7
 
-  '@midnightntwrk/midnight-did-jubjub-schnorr@1.0.0-rc3':
+  '@midnightntwrk/midnight-did-jubjub-schnorr@1.0.0-rc4':
     dependencies:
       '@midnight-ntwrk/compact-runtime': 0.21.0
       '@midnightntwrk/ledger-v9': 1.0.2
       '@noble/hashes': 2.4.0
 
-  '@midnightntwrk/midnight-did@1.0.0-rc3':
+  '@midnightntwrk/midnight-did@1.0.0-rc4':
     dependencies:
-      '@midnightntwrk/midnight-did-contract': 1.0.0-rc3
-      '@midnightntwrk/midnight-did-domain': 1.0.0-rc3
+      '@midnightntwrk/midnight-did-contract': 1.0.0-rc4
+      '@midnightntwrk/midnight-did-domain': 1.0.0-rc4
+      '@midnightntwrk/midnight-did-jubjub-schnorr': 1.0.0-rc4
       zod: 4.6.7
 
   '@midnightntwrk/onchain-runtime-v4@4.0.1': {}

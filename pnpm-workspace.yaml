@@ -36,12 +36,12 @@ minimumReleaseAgeExclude:
   # GHSA-ghv9-86vm-4v8m security fix; published 2026-11-28 18:48 UTC.
   # Remove after 2026-12-05 18:49 UTC, once the seven-day cooldown passes.
   - "cross-spawn@7.1.0"
-  # DID RC3 exact intake; remove after 2026-12-08 09:57 UTC.
-  # Published 2026-12-01 09:49–09:56 UTC; review this temporary exception in the PR.
-  - "@midnightntwrk/midnight-did@1.0.0-rc3"
-  - "@midnightntwrk/midnight-did-contract@1.0.0-rc3"
-  - "@midnightntwrk/midnight-did-domain@1.0.0-rc3"
-  - "@midnightntwrk/midnight-did-jubjub-schnorr@1.0.0-rc3"
+  # DID RC4 exact intake; remove after 2026-12-09 09:50 UTC.
+  # Published 2026-12-02 09:49 UTC; review this temporary exception in the PR.
+  - "@midnightntwrk/midnight-did@1.0.0-rc4"
+  - "@midnightntwrk/midnight-did-contract@1.0.0-rc4"
+  - "@midnightntwrk/midnight-did-domain@1.0.0-rc4"
+  - "@midnightntwrk/midnight-did-jubjub-schnorr@1.0.0-rc4"
   # Remove after 2026-10-03; develop already locked this before the cooldown.
   - "@types/node@26.6.3"
   # Remove after 2026-10-05, once this release train is at least seven days old.
