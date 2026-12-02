@@ -34,6 +34,17 @@ const compactRelationships = {
   VerificationRelationship
 >;
 
+// Stable binding codes. Keep these aligned with the normative mapping in
+// spec/midnight-did-binding.md; Offchain has no contract address or code.
+const networkCodes = {
+  [MidnightNetwork.Undeployed]: 0n,
+  [MidnightNetwork.DevNet]: 1n,
+  [MidnightNetwork.Testnet]: 2n,
+  [MidnightNetwork.Mainnet]: 3n,
+  [MidnightNetwork.Preview]: 4n,
+  [MidnightNetwork.Preprod]: 5n,
+} as const;
+
 const hexToBytes32 = (value: string): Uint8Array => {
   if (!/^[0-9a-f]{64}$/u.test(value)) {
     throw new Error(
@@ -144,6 +155,7 @@ const cloneMethodBinding = (
   verificationMethodRef: cloneVerificationMethodRef(
     binding.verificationMethodRef,
   ),
+  networkCode: binding.networkCode,
   publicKey: { ...binding.publicKey },
   didStateVersion: binding.didStateVersion,
   verificationRelationship: binding.verificationRelationship,
@@ -163,6 +175,7 @@ export const midnightDIDMethodId = (
 export const resolveMidnightDIDMethodBinding = async ({
   resolver,
   did,
+  expectedNetwork,
   verificationMethodId,
   relationship,
 }: ResolveMidnightDIDMethodBindingOptions): Promise<MidnightDIDMethodBinding> => {
@@ -171,6 +184,13 @@ export const resolveMidnightDIDMethodBinding = async ({
     throw new Error(
       "Offchain Midnight DIDs cannot supply a Compact contract controller address",
     );
+  }
+  if (parsed.network !== expectedNetwork) {
+    throw new Error("Midnight DID network does not match expected network");
+  }
+  const networkCode = networkCodes[parsed.network];
+  if (networkCode === undefined) {
+    throw new Error("Unsupported Midnight DID network");
   }
 
   const result = await resolver.resolveResult(did);
@@ -241,6 +261,7 @@ export const resolveMidnightDIDMethodBinding = async ({
       controllerAddress: { bytes: hexToBytes32(String(parsed.id)) },
       methodId: midnightDIDMethodId(fragment),
     },
+    networkCode,
     publicKey: {
       x: decodeJubjubJwkCoordinate(method.publicKeyJwk.x, "Jubjub x"),
       y: decodeJubjubJwkCoordinate(method.publicKeyJwk.y, "Jubjub y"),

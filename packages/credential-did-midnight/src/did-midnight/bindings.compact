@@ -1,5 +1,6 @@
 export struct MidnightDIDMethodBinding {
   verificationMethodRef: VerificationMethodRef,
+  networkCode: Uint<8>,
   publicKey: JubjubPoint,
   didStateVersion: Uint<64>,
   verificationRelationship: VerificationRelationship,
@@ -14,6 +15,7 @@ export pure circuit assertValidMidnightDIDMethodBinding(
   binding: MidnightDIDMethodBinding
 ): [] {
   assertValidVerificationMethodRef(binding.verificationMethodRef);
+  assert(binding.networkCode <= 5, "Unsupported Midnight DID network code");
   assertUsableJubjubPoint(binding.publicKey);
   assert(
     binding.didStateVersion > 0,

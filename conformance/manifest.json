@@ -26,7 +26,7 @@
   "extensionCircuitInventories": [
     {
       "path": "conformance/credential-did-midnight-circuits.json",
-      "sha256": "9b59380c86a5a9f16b47941045e24f155d55bea534a67b060f0dcaea8c5d49dd"
+      "sha256": "c9d185a45934b09caa28bc10ae870d483cfe4d423abffa7ba19e4dfa9d9f47cc"
     }
   ],
   "operations": [
@@ -212,7 +212,7 @@
     },
     {
       "path": "conformance/vectors/midnight-did-binding.json",
-      "sha256": "3e75d458dc1fe387e48ec3df1b79a8ab163358fc2da2fb7d169f12ac0fc899ae"
+      "sha256": "5c9e5a5c334b5247f0dfd7c0a4d6333b71c2b0b9fb2724422374c44fa603b0a4"
     },
     {
       "path": "conformance/vectors/presentation-proof.json",

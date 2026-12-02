@@ -13,9 +13,7 @@ import {
 const root = resolve(import.meta.dirname, "../..");
 const readJson = (path) =>
   JSON.parse(readFileSync(resolve(root, path), "utf8"));
-const inventory = readJson(
-  "conformance/credential-did-midnight-circuits.json",
-);
+const inventory = readJson("conformance/credential-did-midnight-circuits.json");
 const coreInventory = readJson("conformance/compact-circuits.json");
 const vectors = readJson("conformance/vectors/midnight-did-binding.json");
 const circuitIdBySymbol = new Map(
@@ -34,6 +32,7 @@ const operationByMutation = new Map([
   ["identity-key", "validate"],
   ["off-curve-key", "validate"],
   ["torsion-key", "validate"],
+  ["unsupported-network", "validate"],
   ["zero-state-version", "validate"],
   ["proof-controller", "proof"],
   ["proof-method", "proof"],
@@ -49,6 +48,7 @@ const rootSubstitutionMutations = new Set([
   "root-controller",
   "root-method",
   "root-key",
+  "root-network",
   "root-state-version",
   "root-relationship",
 ]);
@@ -63,7 +63,11 @@ const sourceOwner = (absoluteSource) => {
     const sourceRelative = relative(path, absoluteSource);
     return sourceRelative !== ".." && !sourceRelative.startsWith("../");
   });
-  assert.equal(owners.length, 1, `${absoluteSource} has no unique source owner`);
+  assert.equal(
+    owners.length,
+    1,
+    `${absoluteSource} has no unique source owner`,
+  );
   return owners[0];
 };
 const resolveInclude = (absoluteSource, include) => {
@@ -207,6 +211,7 @@ const makeBinding = () => ({
     },
     methodId: fromHex(vectors.fixture.methodIdHex),
   },
+  networkCode: BigInt(vectors.fixture.networkCode),
   publicKey: point(vectors.fixture.publicKey),
   didStateVersion: BigInt(vectors.fixture.didStateVersion),
   verificationRelationship: vectors.fixture.verificationRelationship,
@@ -262,6 +267,9 @@ const invoke = (vector) => {
         y: 52435875175126190479447740508185965837690552500527637822603658699938581184512n,
       };
       break;
+    case "unsupported-network":
+      binding.networkCode = 6n;
+      break;
     case "root-controller":
       binding.verificationMethodRef.controllerAddress = { bytes: bytes(3) };
       break;
@@ -270,6 +278,9 @@ const invoke = (vector) => {
       break;
     case "root-key":
       binding.publicKey = point(vectors.fixture.alternatePublicKey);
+      break;
+    case "root-network":
+      binding.networkCode = 3n;
       break;
     case "root-state-version":
       binding.didStateVersion += 1n;
@@ -335,10 +346,7 @@ const invoke = (vector) => {
     case "holder":
       return circuits.assertMidnightDIDHolderBinding(holder, proof);
     case "authorization":
-      return circuits.assertMidnightDIDSignerAuthorization(
-        binding,
-        descriptor,
-      );
+      return circuits.assertMidnightDIDSignerAuthorization(binding, descriptor);
     default:
       assert.fail(`Unknown Midnight DID operation: ${vector.operation}`);
   }
@@ -392,9 +400,7 @@ test("classifies both published Midnight DID Compact entrypoints", () => {
     [...packageEntrypoints].sort(byExport),
   );
 
-  const extensionCircuitKeys = inventory.circuits
-    .map(compactCircuitKey)
-    .sort();
+  const extensionCircuitKeys = inventory.circuits.map(compactCircuitKey).sort();
   const standaloneCircuitKeys = [
     ...coreInventory.circuits,
     ...inventory.circuits,

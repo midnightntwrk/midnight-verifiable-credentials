@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Validate the published Midnight DID `1.0.0-rc4` domain, Schnorr, resolver,
+  and transitive contract cohort. The VC RC3 package remains published with
+  RC3 pins; this source change prepares a later candidate.
+
+- BREAKING: require an expected Midnight DID network at resolution and commit
+  a fixed network code to each method binding and root. Recompute and
+  reauthorize previously pinned roots; same-address methods on different
+  networks no longer share a trust root.
+
 - Pin the published new-scope Midnight DID `1.0.0-rc3` domain and Schnorr
   packages and the development-only DID resolver. Align the public Ledger 9
   support metadata to `@midnightntwrk/ledger-v9@1.0.2`. Rebuild and recheck

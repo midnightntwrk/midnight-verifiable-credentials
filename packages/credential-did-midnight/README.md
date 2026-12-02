@@ -23,17 +23,18 @@ release-candidate graph.
 
 The TypeScript adapter resolves an on-chain `did:midnight` document through an
 injected structural `MidnightDIDResolutionSource`. The published
-`@midnightntwrk/midnight-did` RC3 resolver retains that interface, but the
+`@midnightntwrk/midnight-did` RC4 resolver retains that interface, but the
 full resolver implementation is not a runtime dependency of this package. The
 adapter binds a subject-owned native Jubjub verification method to the core
-`VerificationMethodRef`, the observed DID state version, and one supported
+`VerificationMethodRef`, an explicit expected network, the observed DID state version, and one supported
 verification relationship. Bounded software helpers can sign credential and
 presentation proofs with that method. The package does not store keys, deploy
 or mutate a DID, select a trust policy, or call another contract.
 
-The selected migration profile is Midnight DID `1.0.0-rc3`, retaining the
-canonical 0.7 coordinate codec. Strict RC3 consumers and bounded native signer
-proof validation pass; see the
+The selected source profile is Midnight DID `1.0.0-rc4`, retaining the
+canonical 0.7 coordinate codec. Strict packed RC4 consumers pass. The bounded
+native signer proof evidence covers the compiler/runtime profile separately and
+has not been rerun with RC4; see the
 [Ledger9 migration guide](../../docs/guides/ledger9-migration.md).
 Jubjub JWK coordinates
 are canonical unpadded base64url of exactly 32 unsigned big-endian bytes and
@@ -58,7 +59,7 @@ required verification relationship. This validates the current DID document
 and captures its observed resolver `versionId` in the binding.
 
 When re-resolution is unavailable, an external migration must authenticate the
-snapshot's DID, method, relationship, positive observed `versionId`, and 0.6
+snapshot's DID, network, method, relationship, positive observed `versionId`, and 0.6
 encoding profile. It must decode the known little-endian coordinates and
 re-encode the same native point as canonical 0.7 JWK coordinates while
 preserving the authenticated binding fields. The provenance must also
@@ -70,6 +71,11 @@ state. Expose the migrated document through a snapshot-backed
 subject, subject-owned method, relationship membership, native Jubjub profile,
 canonical method ID, and positive `uint64` state version. This package does not
 authenticate or migrate the snapshot itself.
+
+`expectedNetwork` is mandatory at resolution. The fixed network code is
+committed into `MidnightDIDMethodBinding` and its root, so otherwise identical
+testnet and mainnet methods have different roots. Consumers with previously
+pinned binding roots must recompute and reauthorize them before upgrading.
 
 An offline snapshot cannot prove current DID activation or method state. Never
 try both byte orders or use `versionId` as an encoding marker. Discard or
@@ -88,10 +94,12 @@ import {
   AuthorizationState,
   SignerRole,
 } from "@midnightntwrk/credential-compact";
+import { MidnightNetwork } from "@midnightntwrk/midnight-did-domain";
 
 const method = await resolveMidnightDIDMethodBinding({
   resolver,
   did,
+  expectedNetwork: MidnightNetwork.Testnet,
   verificationMethodId: "#issuer-key",
   relationship: "assertionMethod",
 });
@@ -238,11 +246,11 @@ establish live provider or deployment support.
 ## Compatibility and support
 
 - The TypeScript surface is ESM-only and supports Node.js 24 or newer.
-- The selected adapter profile is Midnight DID `1.0.0-rc3`, with canonical
+- The selected source adapter profile is Midnight DID `1.0.0-rc4`, with canonical
   0.7-compatible coordinates; it is not compatible with raw
   0.6 little-endian DID-document snapshots.
 - Both Compact packages select compiler `0.36.0` / runtime `0.21.0` together.
-  Use exact published DID domain/Schnorr RC3 packages, never sibling sources.
+  Use exact published DID domain/Schnorr RC4 packages, never sibling sources.
   Ledger8 DIDs require explicit application migration/rebinding, not a
   transparent history-preserving upgrade. See the migration guide for limits.
 - During `0.x`, breaking API changes may ship in a minor release. Keep exact

@@ -18,8 +18,7 @@ const { pureCircuits } = await import(
   pathToFileURL(path.join(compiledOutput, "contract/index.js")).href
 );
 
-const bytes = (value) =>
-  Uint8Array.from({ length: 32 }, () => value);
+const bytes = (value) => Uint8Array.from({ length: 32 }, () => value);
 const digest = (value) =>
   Uint8Array.from(createHash("sha256").update(value, "utf8").digest());
 const encodeCoordinate = (value) =>
@@ -32,10 +31,9 @@ const expectReject = (id, expectedMessage, invoke) => {
     invoke();
   } catch (error) {
     if (String(error).includes(expectedMessage)) return;
-    throw new Error(
-      `${id} rejected for the wrong reason: ${String(error)}`,
-      { cause: error },
-    );
+    throw new Error(`${id} rejected for the wrong reason: ${String(error)}`, {
+      cause: error,
+    });
   }
   throw new Error(`${id} was accepted`);
 };
@@ -105,6 +103,7 @@ const resolveActor = async (actor, relationship) => {
   return resolveMidnightDIDMethodBinding({
     resolver,
     did,
+    expectedNetwork: "Testnet",
     verificationMethodId: actor.fragment,
     relationship,
   });
@@ -124,10 +123,7 @@ const schemaDefinition = defineCredentialSchema({
   id: "urn:example:synthetic-assurance",
   version: "1.0.0",
   name: "Synthetic assurance credential",
-  credentialTypes: [
-    "VerifiableCredential",
-    "SyntheticAssuranceCredential",
-  ],
+  credentialTypes: ["VerifiableCredential", "SyntheticAssuranceCredential"],
   claims: [
     {
       id: "subjectId",
@@ -317,10 +313,8 @@ expectReject("key-substitution", "Jubjub points do not match", () =>
 const changedRelationship = clone(issuerMethod);
 changedRelationship.verificationRelationship =
   holderMethod.verificationRelationship;
-expectReject(
-  "relationship-substitution",
-  "requires assertionMethod",
-  () => verify(credential, issuerProof, changedRelationship),
+expectReject("relationship-substitution", "requires assertionMethod", () =>
+  verify(credential, issuerProof, changedRelationship),
 );
 
 const wrongContextProof = signMidnightDIDPresentationProof({
