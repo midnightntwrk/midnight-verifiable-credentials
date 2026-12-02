@@ -15,25 +15,26 @@ composing it. The release-specific facts here must be checked again when
 
 ## What the packages provide
 
-“Core primitive” means an operation or structure implemented and covered by
-this repository. “Consumer composition” means the developer must supply code,
-policy, or authenticated evidence around those primitives. “Outside core”
-means this repository does not ship that capability as a complete service.
+“Supported primitive” means an operation or structure implemented and covered
+by this repository, not a complete application workflow. “Partial” means the
+core supplies building blocks, but the developer must supply code, policy, or
+authenticated evidence to achieve the goal. “Outside core” means this
+repository does not ship the named operation or service.
 The [conformance inventory](/conformance/) documents individual operations;
 it is not evidence of a deployed credential application.
 On a narrow screen, scroll the tables sideways to see the consumer work and
 evidence columns.
 
-| Developer goal | What VC Core provides | What the consumer still needs | Current evidence and limit |
-| --- | --- | --- | --- |
-| Issue a credential | Canonical credential body, schema reference, claim root, and context-separated issuer proof primitives. Optional signer-authorization checks. | A concrete schema and claim encoding, issuer key management, authorization policy, delivery to the holder, and storage. | Core vectors and a [synthetic packed composition](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/667); no issuance service or protocol. |
-| Verify a credential or presentation | Body-root and proof checks, generic VC-to-VP relations, and explicit-holder presentation composition. | Accepted issuer and holder keys, schema-specific claim checks, request freshness, status evidence, trusted time, and application policy. | Core vectors and synthetic composition. A valid proof is only one input to an acceptance decision. |
-| Selectively disclose a claim | Disclosure-mode metadata and typed claim/commitment slots. | Schema-specific split, commitment opening, disclosure relation, and a check that private fields never enter public claims. | **Partial:** metadata does not enforce the public/private split; see [#674](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/674). |
-| Prove a predicate, such as age at least 18 | Generic claim-root and presentation binding primitives. | A schema-specific predicate circuit, accepted inputs, authenticated comparison time, and negative tests. | No generic age or predicate circuit is shipped here. |
-| Bind a holder | [Explicit-holder binding](/spec/holder-binding) and a composed presentation proof that matches the accepted key. | An independently authenticated holder key and a policy for rotation or loss. | Positive and substitution vectors; hidden or unlinkable holder profiles are outside core. |
-| Check revocation or status | Signed [status-binding](/spec/status) structure and structural validation. | Live status evidence, authenticated authority/root, freshness, outage handling, and a policy for status-free credentials. | Binding vectors only. No live status verifier is shipped; see [#746](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/746). |
-| Bind a Midnight DID method | Optional [DID-to-core binding](/spec/midnight-did-binding), including an expected network and method root. | A trusted resolver or snapshot source, accepted DID state and relationship, and key-rotation policy. | Adapter and conformance tests; no live DID resolution is established by the core fixture. |
-| Protect privacy | Commitments and context binding can support data minimization when composed correctly. | Secret openings, schema disclosure enforcement, storage and logging controls, unlinkability analysis, and consent policy. | No automatic privacy guarantee; public claims, metadata, handles, and repeated proofs can correlate users. Read [privacy considerations](/spec/privacy-considerations). |
+| Developer goal | Scope today | What VC Core provides | What the consumer still needs | Current evidence and limit |
+| --- | --- | --- | --- | --- |
+| Issue a credential | Partial | [Credential body and issuer proof](/spec/data-model) primitives; optional [signer-authorization checks](/spec/signer-authorization). | A concrete schema and claim encoding, issuer key management, authorization policy, delivery to the holder, and storage. | Core vectors and a [synthetic packed composition](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/667); no issuance service or protocol. |
+| Verify a credential or presentation | Partial | [Body-root and proof checks](/spec/proof-semantics), generic VC-to-VP relations, and explicit-holder presentation composition. | Accepted issuer and holder keys, schema-specific claim checks, request freshness, status evidence, trusted time, and application policy. | Core vectors and synthetic composition. A valid proof is only one input to an acceptance decision. |
+| Selectively disclose a claim | Partial | [Disclosure-mode metadata](/spec/data-model) and typed claim/commitment slots. | Schema-specific split, commitment opening, disclosure relation, and a check that private fields never enter public claims. | Metadata does not enforce the public/private split; see [#674](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/674). |
+| Prove a predicate, such as age at least 18 | Outside core | Generic [claim-root and presentation binding](/spec/proof-semantics) primitives can support a consumer circuit. | A schema-specific predicate circuit, accepted inputs, authenticated comparison time, and negative tests. | No generic age or predicate circuit is shipped here. |
+| Bind a holder | Supported primitive | [Explicit-holder binding](/spec/holder-binding) and a composed presentation proof that matches the accepted key. | An independently authenticated holder key and a policy for rotation or loss. | Positive and substitution vectors; hidden or unlinkable holder profiles are outside core. |
+| Check revocation or status | Partial | Signed [status-binding](/spec/status) structure and structural validation. | Live status evidence, authenticated authority/root, freshness, outage handling, and a policy for status-free credentials. | Binding vectors only. No live status verifier is shipped; see [#746](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/746). |
+| Bind a Midnight DID method | Supported primitive | Optional [DID-to-core binding](/spec/midnight-did-binding), including an expected network and method root. | A trusted resolver or snapshot source, accepted DID state and relationship, and key-rotation policy. | Adapter and conformance tests; no live DID resolution is established by the core fixture. |
+| Protect privacy | Partial | [Commitments and context binding](/spec/privacy-considerations) can support data minimization when composed correctly. | Secret openings, schema disclosure enforcement, storage and logging controls, unlinkability analysis, and consent policy. | No automatic privacy guarantee; public claims, metadata, handles, and repeated proofs can correlate users. |
 
 The model package validates schema **metadata**, not claim values or their
 placement in a public credential body. The Compact package is schema-neutral.
