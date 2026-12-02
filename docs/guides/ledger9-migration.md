@@ -246,6 +246,6 @@ Node-only metadata regressions use synthetic fixtures, not the selected runtime.
 Pure-circuit execution does not prove a deployed contract. Consumer compilation
 with `--skip-zk` is composition evidence, not proving evidence. The composed
 DID VC/VP fixture injects synthetic DID documents and does not establish live
-RC4 provider resolution or deployment. Any live support claim needs separately
+provider resolution or deployment. Any live support claim needs separately
 identified, immutable upstream/downstream integration evidence and a supported
 network. The bounded local gates above do not establish live deployment support.
