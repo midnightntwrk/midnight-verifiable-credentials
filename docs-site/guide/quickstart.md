@@ -5,33 +5,41 @@
 - Node.js 24 or newer
 - A pnpm version compatible with the consumer workspace; repository
   contributors use pnpm 11.25.0
-- Compact `0.31.1` when consuming the Compact package
+- Selected Ledger9 migration: Compact `0.36.0` / runtime `0.21.0`, measured
+  backend `zkir-3.2.0-rc.2`; DID domain/Schnorr dependencies exact `1.0.0-rc3`.
+  Strict consumers and bounded native signer proofs pass; read the
+  [migration guide](/development/ledger9-migration) before adopting it.
+  Do not mix older generated keys/artifacts or interpret compiler backend
+  identity as the public `@midnightntwrk/ledger-v9@1.0.2` npm version.
 
 ## Install
 
-Install only the boundaries the consumer needs. The current stable graph is
-`0.2.0`:
+This source tree uses the `1.0.0` release base. The examples pin the published
+`1.0.0-rc3` prerelease. Install only the boundaries the consumer needs:
 
 ```bash
 # Metadata only
-pnpm add -E @midnight-ntwrk/credential-model@0.2.0
+pnpm add -E @midnightntwrk/credential-model@1.0.0-rc3
 
-# Metadata plus family-neutral Compact primitives
+# Metadata plus schema-neutral Compact primitives
 pnpm add -E \
-  @midnight-ntwrk/credential-model@0.2.0 \
-  @midnight-ntwrk/credential-compact@0.2.0
+  @midnightntwrk/credential-model@1.0.0-rc3 \
+  @midnightntwrk/credential-compact@1.0.0-rc3
 
 # Add only for did:midnight method binding
-pnpm add -E @midnight-ntwrk/credential-did-midnight@0.2.0
+pnpm add -E @midnightntwrk/credential-did-midnight@1.0.0-rc3
 ```
 
-The packages do not provide a credential family, wallet flow, exchange
+The packages do not provide a concrete credential implementation, wallet flow, exchange
 protocol, DID resolver, status authority, or issuer trust policy. A consumer
 repository owns those choices.
 
-For release-sensitive automation that needs the complete graph, use this
-guarded function. It verifies that every immutable package version exists and
-records the approved version exactly:
+On 2026-12-01, `rc` points to `1.0.0-rc3` and `latest` remains
+`1.0.0-rc2`; no stable release exists under this scope yet.
+
+For release-sensitive automation, this guarded function demonstrates installing
+a published stable graph. It verifies every immutable version before recording
+it exactly; it does not publish or promote the planned candidate:
 
 ```bash
 install_stable_graph() (
@@ -39,9 +47,9 @@ install_stable_graph() (
   EXPECTED_STABLE="${1:?usage: install_stable_graph VERSION}"
   NPM_REGISTRY="${NPM_REGISTRY:-https://registry.npmjs.org/}"
   for package in \
-    @midnight-ntwrk/credential-model \
-    @midnight-ntwrk/credential-compact \
-    @midnight-ntwrk/credential-did-midnight; do
+    @midnightntwrk/credential-model \
+    @midnightntwrk/credential-compact \
+    @midnightntwrk/credential-did-midnight; do
     if ! actual_version="$(npm view --registry "$NPM_REGISTRY" \
       "${package}@${EXPECTED_STABLE}" version)"; then
       printf 'could not resolve %s@%s\n' \
@@ -55,23 +63,23 @@ install_stable_graph() (
     fi
   done
   pnpm add --registry "$NPM_REGISTRY" -E \
-    "@midnight-ntwrk/credential-model@${EXPECTED_STABLE}" \
-    "@midnight-ntwrk/credential-compact@${EXPECTED_STABLE}" \
-    "@midnight-ntwrk/credential-did-midnight@${EXPECTED_STABLE}"
+    "@midnightntwrk/credential-model@${EXPECTED_STABLE}" \
+    "@midnightntwrk/credential-compact@${EXPECTED_STABLE}" \
+    "@midnightntwrk/credential-did-midnight@${EXPECTED_STABLE}"
 )
 
-install_stable_graph 0.2.0
+# Invoke with an exact version once a stable release exists.
 ```
 
-Keep the package graph on one exact version for reproducible credential-family
+Keep the package graph on one exact version for reproducible consumer
 builds. The moving `rc` dist-tag may identify a prerelease older or newer than
 `latest`; inspect it before opting in:
 
 ```bash
 NPM_REGISTRY="${NPM_REGISTRY:-https://registry.npmjs.org/}"
-MODEL_RC="$(npm view --registry "$NPM_REGISTRY" @midnight-ntwrk/credential-model dist-tags.rc)"
-COMPACT_RC="$(npm view --registry "$NPM_REGISTRY" @midnight-ntwrk/credential-compact dist-tags.rc)"
-DID_RC="$(npm view --registry "$NPM_REGISTRY" @midnight-ntwrk/credential-did-midnight dist-tags.rc)"
+MODEL_RC="$(npm view --registry "$NPM_REGISTRY" @midnightntwrk/credential-model dist-tags.rc)"
+COMPACT_RC="$(npm view --registry "$NPM_REGISTRY" @midnightntwrk/credential-compact dist-tags.rc)"
+DID_RC="$(npm view --registry "$NPM_REGISTRY" @midnightntwrk/credential-did-midnight dist-tags.rc)"
 printf 'model=%s compact=%s did=%s\n' "$MODEL_RC" "$COMPACT_RC" "$DID_RC"
 ```
 
@@ -85,9 +93,9 @@ install_rc_graph() (
   set -euo pipefail
   EXPECTED_RC="${1:?usage: install_rc_graph VERSION}"
   NPM_REGISTRY="${NPM_REGISTRY:-https://registry.npmjs.org/}"
-  MODEL_RC="$(npm view --registry "$NPM_REGISTRY" @midnight-ntwrk/credential-model dist-tags.rc)"
-  COMPACT_RC="$(npm view --registry "$NPM_REGISTRY" @midnight-ntwrk/credential-compact dist-tags.rc)"
-  DID_RC="$(npm view --registry "$NPM_REGISTRY" @midnight-ntwrk/credential-did-midnight dist-tags.rc)"
+  MODEL_RC="$(npm view --registry "$NPM_REGISTRY" @midnightntwrk/credential-model dist-tags.rc)"
+  COMPACT_RC="$(npm view --registry "$NPM_REGISTRY" @midnightntwrk/credential-compact dist-tags.rc)"
+  DID_RC="$(npm view --registry "$NPM_REGISTRY" @midnightntwrk/credential-did-midnight dist-tags.rc)"
   if [[ "$MODEL_RC" != "$EXPECTED_RC" || \
     "$COMPACT_RC" != "$EXPECTED_RC" || "$DID_RC" != "$EXPECTED_RC" ]]; then
     printf 'refusing unapproved RC graph: expected=%s model=%s compact=%s did=%s\n' \
@@ -95,40 +103,37 @@ install_rc_graph() (
     exit 1
   fi
   pnpm add --registry "$NPM_REGISTRY" -E \
-    "@midnight-ntwrk/credential-model@${EXPECTED_RC}" \
-    "@midnight-ntwrk/credential-compact@${EXPECTED_RC}" \
-    "@midnight-ntwrk/credential-did-midnight@${EXPECTED_RC}"
+    "@midnightntwrk/credential-model@${EXPECTED_RC}" \
+    "@midnightntwrk/credential-compact@${EXPECTED_RC}" \
+    "@midnightntwrk/credential-did-midnight@${EXPECTED_RC}"
 )
 ```
 
 Use those install commands only when the reported `rc` versions are the exact
 prerelease graph you intend to evaluate. After recording that version, invoke
-the function explicitly, for example `install_rc_graph 0.3.0-rc1`.
-Prerelease adoption should not happen implicitly.
+the function explicitly, for example `install_rc_graph 1.0.0-rc3`. Keep all
+three packages on that same exact version. Prerelease adoption should not
+happen implicitly.
 
 ## Define Metadata
 
-`credential-model` validates protocol-neutral family and claim-schema metadata:
+`credential-model` validates protocol-neutral credential schema metadata:
 
 ```ts
-import { defineCredentialFamily } from "@midnight-ntwrk/credential-model";
+import { defineCredentialSchema } from "@midnightntwrk/credential-model";
 
-export const membershipFamily = defineCredentialFamily({
-  id: "example.membership",
-  version: "0.1.0",
-  schema: {
-    id: "urn:example:membership",
-    version: "1.0.0",
-    credentialTypes: ["VerifiableCredential", "MembershipCredential"],
-    claims: [
-      {
-        id: "memberId",
-        path: ["memberId"],
-        disclosure: "selective",
-        required: true,
-      },
-    ],
-  },
+export const membershipSchema = defineCredentialSchema({
+  id: "urn:example:membership",
+  version: "1.0.0",
+  credentialTypes: ["VerifiableCredential", "MembershipCredential"],
+  claims: [
+    {
+      id: "memberId",
+      path: ["memberId"],
+      disclosure: "selective",
+      required: true,
+    },
+  ],
 });
 ```
 
@@ -139,7 +144,7 @@ export const membershipFamily = defineCredentialFamily({
 | Entrypoint                         | Use                                                        |
 | ---------------------------------- | ---------------------------------------------------------- |
 | `./credentials.compact`            | Standalone use of the complete core surface                |
-| `./credentials/composable.compact` | Include shared declarations once before family composition |
+| `./credentials/composable.compact` | Include shared declarations once before schema composition |
 
 Use only package exports. Do not import repository `src`, generated `managed`,
 or `dist` internals.

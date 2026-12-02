@@ -1,71 +1,67 @@
-# @midnight-ntwrk/credential-model
+# @midnightntwrk/credential-model
 
 > Maturity: `core`
 > Package class: `dist`
 > Release stage: `supported`
 
 Protocol-neutral TypeScript metadata for describing and validating a credential
-family and its claim schema. The package does not describe runtime composition,
+schema and its claims. The package does not describe runtime composition,
 deployment, proof artifacts, or encoding.
 
 ## Install
 
 ```bash
-pnpm add -E @midnight-ntwrk/credential-model@0.2.0
+# Pin the published prerelease.
+pnpm add -E @midnightntwrk/credential-model@1.0.0-rc3
 ```
 
-`0.2.0` is the current stable release. The release line is pre-1.0, so keep the
-resolved version pinned when a credential-family repository requires
-reproducible builds. To evaluate the current 0.3 release candidate explicitly:
+The new scope published `1.0.0-rc3` under the `rc` tag on 2026-12-01. The RC
+is a prerelease; pin exact versions
+for reproducible builds. Inspect registry tags before selecting a stable or
+release-candidate version:
 
 ```bash
-pnpm add -E @midnight-ntwrk/credential-model@0.3.0-rc1
+npm view @midnightntwrk/credential-model dist-tags --json
 ```
 
-Before adopting an RC, confirm the moving tag still names that immutable
-version with
-`npm view @midnight-ntwrk/credential-model dist-tags --json`.
+Do not infer an immutable version from a moving dist-tag in release-sensitive
+automation.
 
 ## Public API
 
 The package exports:
 
-- credential-family, schema, and claim descriptors;
-- `defineCredentialFamily(...)`;
-- `assertCredentialFamilyDefinition(value: unknown)`, which narrows valid input
-  to `CredentialFamilyDefinition`;
+- credential schema and claim descriptors;
+- `defineCredentialSchema(...)`;
+- `assertCredentialSchemaDefinition(value: unknown)`, which narrows valid input
+  to `CredentialSchemaDefinition`;
 - `CredentialModelError` and the bounded validation error-code union.
 
 It has zero runtime dependencies.
 
-## Define a family
+## Define a schema
 
 ```ts
-import { defineCredentialFamily } from "@midnight-ntwrk/credential-model";
+import { defineCredentialSchema } from "@midnightntwrk/credential-model";
 
-export const employeeFamily = defineCredentialFamily({
-  id: "example.employee",
-  version: "0.1.0",
-  name: "Employee credential",
-  description: "Identifies an employee within an organization.",
-  schema: {
-    id: "urn:example:employee",
-    version: "1.0.0",
-    name: "Employee credential schema",
-    credentialTypes: ["VerifiableCredential", "EmployeeCredential"],
-    claims: [
-      {
-        id: "employeeId",
-        path: ["employeeId"],
-        disclosure: "selective",
-        required: true,
-      },
-    ],
-  },
+export const employeeSchema = defineCredentialSchema({
+  id: "urn:example:employee",
+  version: "1.0.0",
+  name: "Employee credential schema",
+  description: "Claims issued to an employee.",
+  credentialTypes: ["VerifiableCredential", "EmployeeCredential"],
+  claims: [
+    {
+      id: "employeeId",
+      path: ["employeeId"],
+      disclosure: "selective",
+      required: true,
+    },
+  ],
 });
 ```
 
-`defineCredentialFamily(...)` validates descriptor identifiers, semantic
+`defineCredentialSchema(...)` validates descriptor identifiers, semantic
 versions, optional display metadata, credential types, claim paths, disclosure
 modes, required flags, and unique claim IDs. Versions follow SemVer 2.0 syntax.
 The helper preserves the inferred type of source-authored definitions.
@@ -74,12 +70,12 @@ Use the assertion function for JSON, configuration, or other untyped input:
 
 ```ts
 import {
-  assertCredentialFamilyDefinition,
-  type CredentialFamilyDefinition,
-} from "@midnight-ntwrk/credential-model";
+  assertCredentialSchemaDefinition,
+  type CredentialSchemaDefinition,
+} from "@midnightntwrk/credential-model";
 
-export const parseFamily = (value: unknown): CredentialFamilyDefinition => {
-  assertCredentialFamilyDefinition(value);
+export const parseSchema = (value: unknown): CredentialSchemaDefinition => {
+  assertCredentialSchemaDefinition(value);
   return value;
 };
 ```
@@ -93,12 +89,12 @@ business constraints beyond the generic descriptor model.
 This package does not define codecs, credential or presentation payloads,
 capabilities, proof artifacts, package composition, providers, deployments,
 proof execution, status storage, DID resolution, exchange protocols, sessions,
-display rendering, or business decisions. Credential-family repositories and
+display rendering, or business decisions. Consumer repositories and
 applications own those concerns.
 
 Removed runtime and composition APIs have no compatibility shim. Consumers
 should keep concrete configuration and behavior in their owning repository and
-use this package only for generic family and claim-schema metadata.
+use this package only for generic schema and claim metadata.
 
 ## Compatibility and support
 

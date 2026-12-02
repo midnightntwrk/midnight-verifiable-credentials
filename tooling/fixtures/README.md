@@ -1,9 +1,9 @@
 # Release Consumer Fixtures
 
-## Ledger 8 signer authorization
+## Ledger9 signer authorization
 
-`signer-authorization-ledger8-consumer.compact` is compile-only evidence that a
-downstream contract can compose the packed `@midnight-ntwrk/credential-compact`
+`signer-authorization-ledger9-consumer.compact` is compile-only evidence that a
+downstream contract can compose the packed `@midnightntwrk/credential-compact`
 public entrypoint. It is not a deployable application or a Trust Registry.
 The fixture instantiates the generic VC module with empty claims, explicit
 holder binding, and no status binding so issuer authorization is derived from a
@@ -18,23 +18,29 @@ The fixture demonstrates two source profiles:
    local state. The authority may be local application governance or a Trust
    Registry synchronization key.
 
-The consumer stores decisions because Ledger 8 cannot synchronously call a DID
-or Trust Registry contract. It deliberately does not implement policy
-evaluation, relaying, authority rotation, trusted time, or a concrete VC family.
+The compiler0.36/runtime0.21 profile intentionally retains local decisions and
+relayed authority proofs; it does not adopt synchronous DID/Trust Registry calls
+just because Ledger9 provides that capability. The renamed fixture replaces
+the old Ledger8 name, not its snapshot trust model. The normal consumer gate
+uses `--skip-zk`: compilation is not proving or deployment evidence. It does not
+implement policy evaluation, relaying, authority rotation, trusted time, or a
+concrete VC schema.
 
 ## Composed DID-backed VC/VP flow
 
 `composed-did-vc-flow.compact` and the
 `credential-did-midnight-consumer` runtime driver are executable evidence for
 the packed public package graph. The fixture defines nonempty synthetic claims,
-validates their family descriptor through `@midnight-ntwrk/credential-model`,
-derives each Compact identifier as SHA-256 of `<id>@<version>`, resolves
-separate issuer and holder Midnight DID methods, signs credential and
-presentation bodies, and executes the core plus DID binding composition.
+validates its schema definition through `@midnightntwrk/credential-model`,
+derives the Compact package identifier from an explicit stable package name,
+derives the schema identifier from the validated stable schema ID, selects the
+Compact compatibility version separately, resolves issuer and holder Midnight
+DID methods, signs credential and presentation bodies, and executes the core
+plus DID binding composition.
 
 The driver requires exact rejection messages for credential-claim, disclosure,
 body-root, issuer, holder, verification-method, public-key, relationship,
-proof-context, and signature substitutions. It installs no repository source and runs outside the
-checkout. It deliberately contains no protocol, wallet, network service,
-product credential-family implementation, Trust Registry policy, or deployment
-code.
+proof-context, and signature substitutions. It installs no repository source
+and runs outside the checkout. It deliberately contains no protocol, wallet,
+network service, product credential implementation, Trust Registry policy, or
+deployment code.

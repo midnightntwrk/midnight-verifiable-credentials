@@ -8,14 +8,14 @@
     "pnpm": "11.25.0"
   },
   "dependencies": {
-    "@midnight-ntwrk/credential-compact": "file:./vendor/package.tgz"
+    "@midnightntwrk/credential-compact": "file:./vendor/package.tgz"
   },
   "devDependencies": {
     "@types/node": "^24.13.6",
     "typescript": "^5.8.3"
   },
   "scripts": {
-    "test:node": "node --input-type=module -e \"import('@midnight-ntwrk/credential-compact').then(({ pureCircuits }) => { if (typeof pureCircuits !== 'object') process.exit(1); })\"",
+    "test:node": "node --input-type=module -e \"import('@midnightntwrk/credential-compact').then(({ pureCircuits }) => { if (typeof pureCircuits !== 'object') process.exit(1); })\"",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   }
 }

@@ -4,6 +4,17 @@ All notable changes to this package are documented in this file.
 
 ## Unreleased
 
+- Advance the package manifest to the `1.0.0` release base for the planned
+  `1.0.0-rc1` candidate; no version is published by this preparation.
+- BREAKING: replace the nested `CredentialFamilyDefinition` and
+  `CredentialSchemaDescriptor` model with one flat
+  `CredentialSchemaDefinition`.
+- BREAKING: replace `defineCredentialFamily` and
+  `assertCredentialFamilyDefinition` with `defineCredentialSchema` and
+  `assertCredentialSchemaDefinition`.
+- Rename the model conformance operation and vector category to
+  `credential-schema-definition` and flatten validation error paths.
+
 ## 0.3.0 - 2026-10-01
 
 - Add normative credential-family validation vectors and execute them through

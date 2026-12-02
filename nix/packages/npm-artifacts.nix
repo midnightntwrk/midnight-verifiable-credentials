@@ -13,7 +13,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "midnight-vc-npm-artifacts";
-  version = "0.3.0";
+  version = "1.0.0";
 
   inherit src;
 
@@ -26,7 +26,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pnpmInstallFlags;
     inherit src;
     pnpm = pnpm_11;
-    hash = "sha256-/wBby2Tdob02WElZk8nyIzXiH3edqhb+59tEe+QBMyw=";
+    hash = "sha256-klQqoYzhXj9RLnD5oyr37NWm0S34xVhdtr6GW0gtAe4=";
     fetcherVersion = 4;
   };
 
@@ -62,7 +62,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   meta = with lib; {
     description = "Midnight verifiable credentials npm artifact tarballs";
-    homepage = "https://github.com/midnight-ntwrk/midnight-verifiable-credentials";
+    homepage = "https://github.com/midnightntwrk/midnight-verifiable-credentials";
     license = lib.licenses.asl20;
     platforms = compact-toolchain.meta.platforms;
   };

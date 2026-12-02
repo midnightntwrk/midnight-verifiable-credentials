@@ -26,7 +26,7 @@ supplied after transport-level validation. Callers that require typed
 canonicality MUST use `decodeCompactPayload` with the expected descriptor.
 
 The `bytes32-descriptor` conformance vectors use `CompactTypeBytes(32)` from
-the Compact runtime version pinned by `@midnight-ntwrk/credential-compact`.
+the Compact runtime version pinned by `@midnightntwrk/credential-compact`.
 For that descriptor, the canonical chunk ends at the final non-zero byte and
 an all-zero value uses an empty chunk. Zero-padded alternatives are invalid
 even when the descriptor can normalize them to the same 32-byte value.
@@ -39,5 +39,5 @@ vectors in
 are produced by generated Compact circuits and verified by TypeScript.
 
 This draft does not define a portable external encoding for arbitrary generic
-VC/VP types. Credential families own any encoding beyond the Compact value
+VC/VP types. Concrete credential schemas own any encoding beyond the Compact value
 framing defined here.

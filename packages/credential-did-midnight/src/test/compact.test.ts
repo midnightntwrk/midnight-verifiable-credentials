@@ -3,7 +3,7 @@ import {
   AuthorizationState,
   SignerRole,
   VerificationRelationship,
-} from "@midnight-ntwrk/credential-compact";
+} from "@midnightntwrk/credential-compact";
 import { describe, expect, it } from "vitest";
 
 import { pureCircuits } from "../managed/did-midnight/contract/index.js";
@@ -17,6 +17,7 @@ const reference = {
 const publicKey = ecMulGenerator(7n);
 const methodBinding = {
   verificationMethodRef: reference,
+  networkCode: 2n,
   publicKey,
   didStateVersion: 12n,
   verificationRelationship: VerificationRelationship.authentication,
