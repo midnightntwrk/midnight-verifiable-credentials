@@ -32,8 +32,9 @@ presentation proofs with that method. The package does not store keys, deploy
 or mutate a DID, select a trust policy, or call another contract.
 
 The selected source profile is Midnight DID `1.0.0-rc4`, retaining the
-canonical 0.7 coordinate codec. Strict RC4 consumers and bounded native signer
-proof validation pass; see the
+canonical 0.7 coordinate codec. Strict packed RC4 consumers pass. The bounded
+native signer proof evidence covers the compiler/runtime profile separately and
+has not been rerun with RC4; see the
 [Ledger9 migration guide](../../docs/guides/ledger9-migration.md).
 Jubjub JWK coordinates
 are canonical unpadded base64url of exactly 32 unsigned big-endian bytes and
