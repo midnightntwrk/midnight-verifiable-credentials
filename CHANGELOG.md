@@ -6,13 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - Pending publication
+
+This entry describes the prepared stable source. The date and release evidence
+will be added after the protected npm publication is verified.
+
 ### Changed
 
 - BREAKING: replace credential-family metadata with one flat credential schema
   definition and rename the public TypeScript validation API;
-- prepare the three `@midnightntwrk` packages at the `1.0.0` stable release
-  base; publication still requires promotion from `main` and the protected
-  npm workflow;
+- set the three supported `@midnightntwrk` package manifests to the `1.0.0`
+  stable release base;
 - select Compact `0.36.0`, runtime `0.21.0`, and published Midnight DID
   `1.0.0` stable dependencies; bind the expected DID network into method roots;
   BREAKING: packed build metadata uses schema 2 with explicit backend and public

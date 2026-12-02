@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.0.0 - Pending publication
+
 - Pin the domain, Schnorr, development resolver, and transitive contract
   dependencies to the published Midnight DID `1.0.0` cohort.
 
