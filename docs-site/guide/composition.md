@@ -3,6 +3,9 @@
 The repository provides low-level building blocks rather than a final VC
 protocol.
 
+For a capability-by-capability view and a complete annotated developer
+journey, read [Build with VC Core](/guide/build-with-vc-core).
+
 ## Core Responsibilities
 
 - canonical VC and VP bodies

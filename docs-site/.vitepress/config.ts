@@ -37,6 +37,7 @@ export default defineConfig({
           items: [
             { text: "Overview", link: "/guide/" },
             { text: "Quickstart", link: "/guide/quickstart" },
+            { text: "Build with VC Core", link: "/guide/build-with-vc-core" },
             { text: "Composition", link: "/guide/composition" },
           ],
         },

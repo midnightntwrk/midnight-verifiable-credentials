@@ -6,8 +6,11 @@
 - A pnpm version compatible with the consumer workspace; repository
   contributors use pnpm 11.25.0
 - Selected Ledger9 migration: Compact `0.36.0` / runtime `0.21.0`, measured
-  backend `zkir-3.2.0-rc.2`; DID domain/Schnorr dependencies exact `1.0.0-rc3`.
-  Strict consumers and bounded native signer proofs pass; read the
+  backend `zkir-3.2.0-rc.2`. Published VC RC3 contains DID RC3 dependencies;
+  current source pins DID RC4 for a later VC candidate. Strict packed
+  consumers pass against that RC4 source graph. The earlier bounded native
+  signer proof evidence covers the compiler/runtime profile separately and
+  has not been rerun with DID RC4. Read the
   [migration guide](/development/ledger9-migration) before adopting it.
   Do not mix older generated keys/artifacts or interpret compiler backend
   identity as the public `@midnightntwrk/ledger-v9@1.0.2` npm version.
@@ -33,6 +36,10 @@ pnpm add -E @midnightntwrk/credential-did-midnight@1.0.0-rc3
 The packages do not provide a concrete credential implementation, wallet flow, exchange
 protocol, DID resolver, status authority, or issuer trust policy. A consumer
 repository owns those choices.
+
+Use [Build with VC Core](/guide/build-with-vc-core) to see the shipped
+capabilities, the checks a verifier must add, and an annotated age-eligibility
+journey before choosing an application architecture.
 
 On 2026-12-01, `rc` points to `1.0.0-rc3` and `latest` remains
 `1.0.0-rc2`; no stable release exists under this scope yet.
@@ -136,6 +143,10 @@ export const membershipSchema = defineCredentialSchema({
   ],
 });
 ```
+
+This validates schema metadata only. It does not check the member ID value or
+ensure that a claim classified as selective is absent from public credential
+fields; the schema implementation must enforce that split.
 
 ## Select a Compact Entrypoint
 
