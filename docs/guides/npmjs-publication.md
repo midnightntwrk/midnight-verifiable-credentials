@@ -177,6 +177,14 @@ approved `1.0.0` manifest base and the published DID `1.0.0` cohort; the
 contains the run and registry evidence.
 The steps below describe how to prepare a future stable promotion.
 
+The immutable `1.0.0` npm bytes correspond to the signed `v1.0.0` source tag.
+Post-release package README corrections on `main` change packed bytes while
+the manifests still say `1.0.0`. Do not dispatch another `1.0.0` publish from
+this later `main`: the byte comparison must reject it. Verify the existing
+release read-only against its artifact and npm metadata instead. A future
+publication needs a coordinated new version; [issue #798](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/798)
+tracks the proposed `1.0.1` README correction.
+
 | VC source edge | Stable release pin |
 | --- | --- |
 | Adapter runtime: `@midnightntwrk/midnight-did-domain` | `1.0.0` |
