@@ -31,6 +31,13 @@ overrides:
   source-map-js: 1.2.2
   vite: 7.3.7
 
+# vitepress-plugin-mermaid 2.0.17 declares Mermaid 10/11 only. This exact
+# Mermaid 12.3.0 pairing rendered both accessible guide diagrams in the
+# production preview; keep the exception narrow until the plugin declares 12.
+peerDependencyRules:
+  allowedVersions:
+    "vitepress-plugin-mermaid@2.0.17>mermaid": "12.3.0"
+
 blockExoticSubdeps: true
 minimumReleaseAge: 10080
 minimumReleaseAgeExcludePrune: false
