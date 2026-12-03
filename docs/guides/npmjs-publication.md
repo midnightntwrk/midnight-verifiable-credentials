@@ -103,7 +103,7 @@ Published channels for the new scope (registry verified 2026-12-03):
 
 | Channel | Version | Meaning |
 | --- | --- | --- |
-| `latest` | `1.0.0` | First stable release; see the [release record](../releases/v1.0.0.md) |
+| `latest` | `1.0.0` | First stable release; see the [GitHub release](https://github.com/midnightntwrk/midnight-verifiable-credentials/releases/tag/v1.0.0) |
 | `rc` | `1.0.0-rc3` | Preserved evaluation release |
 
 Update this table and all guarded install examples only after registry
