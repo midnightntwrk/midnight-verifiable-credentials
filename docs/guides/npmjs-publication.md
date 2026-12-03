@@ -171,9 +171,19 @@ Automatic publication on pushes is intentionally disabled.
 
 ## Stable publication
 
-For stable publication, keep the root and supported package manifests at the
-approved `1.0.0` base. The current source uses the published DID `1.0.0`
-cohort. Review the stable intake and validate the binding before promotion.
+The first stable publication completed on 2026-12-03. Its source used the
+approved `1.0.0` manifest base and the published DID `1.0.0` cohort; the
+[GitHub release](https://github.com/midnightntwrk/midnight-verifiable-credentials/releases/tag/v1.0.0)
+contains the run and registry evidence.
+The steps below describe how to prepare a future stable promotion.
+
+The immutable `1.0.0` npm bytes correspond to the signed `v1.0.0` source tag.
+Post-release package README corrections on `main` change packed bytes while
+the manifests still say `1.0.0`. Do not dispatch another `1.0.0` publish from
+this later `main`: the byte comparison must reject it. Verify the existing
+release read-only against its artifact and npm metadata instead. A future
+publication needs a coordinated new version; [issue #798](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/798)
+tracks the proposed `1.0.1` README correction.
 
 | VC source edge | Stable release pin |
 | --- | --- |
@@ -184,7 +194,8 @@ cohort. Review the stable intake and validate the binding before promotion.
 | Packed adapter dependency: `@midnightntwrk/credential-compact` | `1.0.0` |
 
 The Compact edge remains `workspace:*` in source and is rewritten to the exact
-VC version in each published tarball. Refresh the lockfile and Nix pnpm hash,
+VC version in each published tarball. For the next stable release, refresh the
+lockfile and Nix pnpm hash,
 remove expired release-age exceptions, rebuild package-owned Compact artifacts,
 and rerun the light, docs, packed-consumer, and native compatibility gates
 against the published DID stable packages. Check DID stable provenance and
@@ -212,7 +223,7 @@ cataloged Node, TypeScript, browser, and applicable Compact checks.
 
 Pass `VERSION` and `TAG` as positional arguments to the verifier below so the
 selected values cannot be shadowed by defaults. This example verifies the
-currently published RC2 under the new scope:
+published stable `1.0.0` under `latest`:
 
 ```bash
 verify_release() (
@@ -263,11 +274,11 @@ verify_release() (
   exit "$verification_failed"
 )
 
-verify_release 1.0.0-rc3 rc
+verify_release 1.0.0 latest
 ```
 
-For a stable release, call the function with its exact stable version and
-`latest`. The workflow verifies the selected tag and fails
+For an RC readback, pass its exact prerelease version and `rc` instead. The
+workflow verifies the selected tag and fails
 if any other recorded tag is added, removed, or changed relative to the
 pre-dispatch snapshot. Inspecting `release-state.json` from the release-evidence
 artifact remains useful secondary evidence, but it is not the only guard for

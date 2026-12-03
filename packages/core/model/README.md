@@ -11,14 +11,13 @@ deployment, proof artifacts, or encoding.
 ## Install
 
 ```bash
-# Pin the published prerelease.
-pnpm add -E @midnightntwrk/credential-model@1.0.0-rc3
+# Pin the published stable release.
+pnpm add -E @midnightntwrk/credential-model@1.0.0
 ```
 
-The new scope published `1.0.0-rc3` under the `rc` tag on 2026-12-01. The RC
-is a prerelease; pin exact versions
-for reproducible builds. Inspect registry tags before selecting a stable or
-release-candidate version:
+The new scope published stable `1.0.0` under `latest` on 2026-12-03. Pin exact
+versions for reproducible builds. The earlier `1.0.0-rc3` remains under `rc` for
+explicit evaluation. Inspect registry tags before selecting a version:
 
 ```bash
 npm view @midnightntwrk/credential-model dist-tags --json

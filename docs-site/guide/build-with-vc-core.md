@@ -6,12 +6,13 @@ credential system, but the packages do not make a trust or business decision
 on their own. This guide follows the boundary in the
 [core-only decision](/architecture/core-only).
 
-**Release context.** The published VC packages are at 1.0.0-rc3 under the
-**rc** npm tag. The current source uses published Midnight DID 1.0.0; it does not
-change the dependencies inside the already published VC RC3 tarballs.
-[Install one exact VC package cohort](/guide/quickstart#install) before
-composing it. The release-specific facts here must be checked again when
-1.0.0 stable is published.
+**Release context.** All three VC packages are published at `1.0.0` under the
+`latest` npm tag and use the published Midnight DID `1.0.0` cohort where the
+optional binding needs it. [Install one exact VC package cohort](/guide/quickstart#install)
+before composing it. The older VC RC3 tarballs retain DID RC3 dependencies;
+do not mix them with the stable package graph. See the
+[stable release notes](https://github.com/midnightntwrk/midnight-verifiable-credentials/releases/tag/v1.0.0)
+for upgrade limits and evidence.
 
 ## What the packages provide
 

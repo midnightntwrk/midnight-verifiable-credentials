@@ -1,9 +1,9 @@
 # Ledger9 migration profile
 
-This is the selected migration profile for [issue 754](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/754),
-recorded in the VC `1.0.0-rc3` release guidance. The current source
-pins published DID `1.0.0` for the stable VC release. The VC packages require
-a reviewed stable release before consumers can install VC `1.0.0`.
+This is the selected migration profile for [issue 754](https://github.com/midnightntwrk/midnight-verifiable-credentials/issues/754).
+The published [VC Core 1.0.0 release](https://github.com/midnightntwrk/midnight-verifiable-credentials/releases/tag/v1.0.0)
+pins published DID `1.0.0`; its package cohort is available for exact-version
+installation. The historical VC RC3 package graph retains DID RC3 dependencies.
 
 ## Exact identities
 
