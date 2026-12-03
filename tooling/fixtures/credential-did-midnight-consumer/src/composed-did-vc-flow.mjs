@@ -7,8 +7,8 @@ import {
   resolveMidnightDIDMethodBinding,
   signMidnightDIDCredentialProof,
   signMidnightDIDPresentationProof,
-} from "@midnight-ntwrk/credential-did-midnight";
-import { defineCredentialFamily } from "@midnight-ntwrk/credential-model";
+} from "@midnightntwrk/credential-did-midnight";
+import { defineCredentialSchema } from "@midnightntwrk/credential-model";
 
 const [compiledOutput] = process.argv.slice(2);
 if (compiledOutput === undefined) {
@@ -18,8 +18,7 @@ const { pureCircuits } = await import(
   pathToFileURL(path.join(compiledOutput, "contract/index.js")).href
 );
 
-const bytes = (value) =>
-  Uint8Array.from({ length: 32 }, () => value);
+const bytes = (value) => Uint8Array.from({ length: 32 }, () => value);
 const digest = (value) =>
   Uint8Array.from(createHash("sha256").update(value, "utf8").digest());
 const encodeCoordinate = (value) =>
@@ -32,10 +31,9 @@ const expectReject = (id, expectedMessage, invoke) => {
     invoke();
   } catch (error) {
     if (String(error).includes(expectedMessage)) return;
-    throw new Error(
-      `${id} rejected for the wrong reason: ${String(error)}`,
-      { cause: error },
-    );
+    throw new Error(`${id} rejected for the wrong reason: ${String(error)}`, {
+      cause: error,
+    });
   }
   throw new Error(`${id} was accepted`);
 };
@@ -105,6 +103,7 @@ const resolveActor = async (actor, relationship) => {
   return resolveMidnightDIDMethodBinding({
     resolver,
     did,
+    expectedNetwork: "Testnet",
     verificationMethodId: actor.fragment,
     relationship,
   });
@@ -120,38 +119,32 @@ const attackerMethod = await resolveActor(actors.attacker, "authentication");
 const holderBinding = createMidnightDIDHolderBinding(holderMethod);
 const attackerBinding = createMidnightDIDHolderBinding(attackerMethod);
 
-const family = defineCredentialFamily({
-  id: "example.synthetic-assurance",
+const schemaDefinition = defineCredentialSchema({
+  id: "urn:example:synthetic-assurance",
   version: "1.0.0",
   name: "Synthetic assurance credential",
-  schema: {
-    id: "urn:example:synthetic-assurance",
-    version: "1.0.0",
-    credentialTypes: [
-      "VerifiableCredential",
-      "SyntheticAssuranceCredential",
-    ],
-    claims: [
-      {
-        id: "subjectId",
-        path: ["credentialSubject", "id"],
-        disclosure: "public",
-        required: true,
-        valueType: "bytes32",
-      },
-      {
-        id: "assuranceLevel",
-        path: ["credentialSubject", "assuranceLevel"],
-        disclosure: "public",
-        required: true,
-        valueType: "uint16",
-      },
-    ],
-  },
+  credentialTypes: ["VerifiableCredential", "SyntheticAssuranceCredential"],
+  claims: [
+    {
+      id: "subjectId",
+      path: ["credentialSubject", "id"],
+      disclosure: "public",
+      required: true,
+      valueType: "bytes32",
+    },
+    {
+      id: "assuranceLevel",
+      path: ["credentialSubject", "assuranceLevel"],
+      disclosure: "public",
+      required: true,
+      valueType: "uint16",
+    },
+  ],
 });
+const packageIdentifier = "@example/synthetic-assurance";
 const schema = {
-  packageId: digest(`${family.id}@${family.version}`),
-  schemaId: digest(`${family.schema.id}@${family.schema.version}`),
+  packageId: digest(packageIdentifier),
+  schemaId: digest(schemaDefinition.id),
   majorVersion: 1n,
   minorVersion: 0n,
 };
@@ -320,10 +313,8 @@ expectReject("key-substitution", "Jubjub points do not match", () =>
 const changedRelationship = clone(issuerMethod);
 changedRelationship.verificationRelationship =
   holderMethod.verificationRelationship;
-expectReject(
-  "relationship-substitution",
-  "requires assertionMethod",
-  () => verify(credential, issuerProof, changedRelationship),
+expectReject("relationship-substitution", "requires assertionMethod", () =>
+  verify(credential, issuerProof, changedRelationship),
 );
 
 const wrongContextProof = signMidnightDIDPresentationProof({

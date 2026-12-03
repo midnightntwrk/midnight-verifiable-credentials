@@ -19,15 +19,17 @@ overrides:
   brace-expansion@1: 5.0.12
   brace-expansion@2: 5.0.12
   brace-expansion@5: 5.0.12
-  # GHSA-ghv9-86vm-4v8m: eslint accepts patched 7.1.0 within ^7.0.6.
+  # GHSA-ghv9-86vm-4v8m: eslint accepts 7.1.0 within its ^7.0.6 range.
   cross-spawn@7: 7.1.0
   js-yaml: 4.3.2
-  # GHSA-g3hv-75wg-m249: older ESLint tooling pulls vulnerable minimatch 10.
+  # Mermaid 11 permits vulnerable KaTeX 0.16; use patched 0.18.10 (GHSA-238p-pmpm-9mq7).
+  katex: 0.18.10
+  # GHSA-g3hv-75wg-m249: retain main's patched minimatch pin across tooling updates.
   minimatch: 11.0.9
   postcss: 8.5.23
+  # Patch-only high-advisory remediation; no intake-policy exception.
   source-map-js: 1.2.2
   vite: 7.3.7
-  zod: 4.6.6
 
 blockExoticSubdeps: true
 minimumReleaseAge: 10080
@@ -35,8 +37,15 @@ minimumReleaseAgeExcludePrune: false
 minimumReleaseAgeIgnoreMissingTime: false
 minimumReleaseAgeStrict: true
 minimumReleaseAgeExclude:
-  # Critical cross-spawn fix; remove after 2026-12-05 18:49 UTC.
+  # GHSA-ghv9-86vm-4v8m security fix; published 2026-11-28 18:48 UTC.
+  # Remove after 2026-12-05 18:49 UTC, once the seven-day cooldown passes.
   - "cross-spawn@7.1.0"
+  # DID stable exact intake; remove after 2026-12-09 13:51 UTC.
+  # Published 2026-12-02 13:40-13:51 UTC; review this temporary exception.
+  - "@midnightntwrk/midnight-did@1.0.0"
+  - "@midnightntwrk/midnight-did-contract@1.0.0"
+  - "@midnightntwrk/midnight-did-domain@1.0.0"
+  - "@midnightntwrk/midnight-did-jubjub-schnorr@1.0.0"
   # Remove after 2026-10-03; develop already locked this before the cooldown.
   - "@types/node@26.6.3"
   # Remove after 2026-10-05, once this release train is at least seven days old.

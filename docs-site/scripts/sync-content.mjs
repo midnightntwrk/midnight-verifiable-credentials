@@ -48,8 +48,16 @@ const pages = [
     "docs-site/architecture/midnight-did-binding.md",
   ],
   [
+    "docs/decisions/0018-credential-schema-model.md",
+    "docs-site/architecture/credential-schema-model.md",
+  ],
+  [
     "docs/guides/npmjs-publication.md",
     "docs-site/development/npmjs-publication.md",
+  ],
+  [
+    "docs/guides/ledger9-migration.md",
+    "docs-site/development/ledger9-migration.md",
   ],
   ["SECURITY.md", "docs-site/development/security.md"],
 ];
@@ -63,6 +71,10 @@ for (const file of specFiles.filter((candidate) => candidate.endsWith(".md"))) {
 
 const rewriteLinks = (source, sourcePath) => {
   let rewritten = source
+    .replaceAll(
+      /\((?:\.\.?\/)+(?:(?:docs\/)?guides\/)?ledger9-migration\.md\)/gu,
+      "(/development/ledger9-migration)",
+    )
     .replaceAll("(../conformance/)", "(/conformance/)")
     .replaceAll(
       "(../conformance/manifest.json)",
@@ -136,9 +148,20 @@ const rewriteLinks = (source, sourcePath) => {
     sourcePath ===
     "docs/decisions/0016-core-only-specification-and-implementation.md"
   ) {
+    return rewritten
+      .replaceAll(
+        "(./0017-midnight-did-binding-extension.md)",
+        "(/architecture/midnight-did-binding)",
+      )
+      .replaceAll(
+        "(./0018-credential-schema-model.md)",
+        "(/architecture/credential-schema-model)",
+      );
+  }
+  if (sourcePath === "docs/guides/ledger9-migration.md") {
     return rewritten.replace(
-      "(./0017-midnight-did-binding-extension.md)",
-      "(/architecture/midnight-did-binding)",
+      "(../../nix/packages/compact-toolchain.nix)",
+      "(https://github.com/midnightntwrk/midnight-verifiable-credentials/blob/develop/nix/packages/compact-toolchain.nix)",
     );
   }
   if (sourcePath === "docs/guides/npmjs-publication.md") {

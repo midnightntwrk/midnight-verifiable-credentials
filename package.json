@@ -1,6 +1,6 @@
 {
   "name": "midnight-verifiable-credentials",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.25.0",
@@ -11,8 +11,8 @@
   "scripts": {
     "check:package-boundaries": "bash ./tooling/scripts/check-package-boundaries.sh",
     "clean:artifacts": "pnpm run clean && rm -rf .turbo tooling/artifacts/npm",
-    "test:release-tooling": "node --test ./tooling/scripts/release-tooling.test.mjs ./tooling/scripts/pnpm-supply-policy.test.mjs",
-    "test:core-conformance": "pnpm run build && pnpm --filter @midnight-ntwrk/credential-model --fail-if-no-match test:conformance && node --test ./tooling/scripts/core-conformance.test.mjs ./tooling/scripts/core-compact-conformance.test.mjs ./tooling/scripts/credential-did-midnight-conformance.test.mjs",
+    "test:release-tooling": "node --test ./tooling/scripts/release-tooling.test.mjs ./tooling/scripts/pnpm-supply-policy.test.mjs ./tooling/scripts/compact-build-profile.test.mjs",
+    "test:core-conformance": "pnpm run build && pnpm --filter @midnightntwrk/credential-model --fail-if-no-match test:conformance && node --test ./tooling/scripts/core-conformance.test.mjs ./tooling/scripts/core-compact-conformance.test.mjs ./tooling/scripts/credential-did-midnight-conformance.test.mjs",
     "audit": "pnpm audit --audit-level high",
     "docs:links": "node ./tooling/scripts/check-markdown-links.mjs README.md AGENT.md CONTRIBUTING.md .github docs spec conformance packages tooling",
     "docs:prepare": "pnpm --filter docs-site docs:prepare",
@@ -31,15 +31,15 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^26.6.2",
-    "@typescript-eslint/eslint-plugin": "8.70.1",
-    "@typescript-eslint/parser": "8.70.1",
-    "eslint": "^10.11.0",
-    "eslint-plugin-prettier": "^5.5.6",
+    "@types/node": "^26.6.7",
+    "@typescript-eslint/eslint-plugin": "8.74.0",
+    "@typescript-eslint/parser": "8.74.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-simple-import-sort": "^14.0.0",
-    "turbo": "^2.11.5",
+    "turbo": "^2.11.13",
     "typescript": "^5.8.3",
-    "vitest": "^4.1.12",
+    "vitest": "^5.1.1",
     "yaml": "2.9.1"
   }
 }

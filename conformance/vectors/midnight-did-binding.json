@@ -4,6 +4,7 @@
   "fixture": {
     "controllerAddressHex": "0101010101010101010101010101010101010101010101010101010101010101",
     "methodIdHex": "0202020202020202020202020202020202020202020202020202020202020202",
+    "networkCode": "2",
     "publicKey": {
       "x": "47805549206756120863994733988949966563868680443409072344285414365387721651928",
       "y": "10883866336127360287053583923937114185802477515052223349661086820822299756070"
@@ -23,7 +24,7 @@
     {
       "id": "derive-midnight-did-method-binding-root",
       "operation": "root",
-      "expectedHex": "59bdb59cb2f3b5ab800fd62fe933099f089c3cc111909a8e93c015506317ab9a"
+      "expectedHex": "31c6dc6d0e9671873f97e4a71b63fed725f499e578ee2181ac013edae3fe30e0"
     },
     {
       "id": "bind-proof-to-midnight-did-method",
@@ -43,31 +44,37 @@
       "id": "bind-substituted-midnight-did-controller-root",
       "operation": "root",
       "mutation": "root-controller",
-      "expectedHex": "135be5b034fe2499ce7628de0ed162d1adf54d46f6ab558207735bf639d3912d"
+      "expectedHex": "e3e3e6f8b4eb3ff8783a8f3c218f29d272fc63f28ddf32fa3e0343263f1241ff"
     },
     {
       "id": "bind-substituted-midnight-did-method-root",
       "operation": "root",
       "mutation": "root-method",
-      "expectedHex": "c83ff00030c01de7a9a1980f4d79c54729bafa6aeeae85090c0bcf5404f81907"
+      "expectedHex": "aa1cd53272660a0dcda6e68dd5c3750d0ae8b8f6e038c5ea9278dc8a411403c1"
     },
     {
       "id": "bind-substituted-midnight-did-key-root",
       "operation": "root",
       "mutation": "root-key",
-      "expectedHex": "0c9e5985cbcb12910f329b05f95da19060c66f77a83ad63dd23af4a9e770b4c5"
+      "expectedHex": "2c05e9f4f6f51b465f3211e7ce3074cbe5c95d3c7ef01146d3633890c97e5ab7"
+    },
+    {
+      "id": "bind-substituted-midnight-did-network-root",
+      "operation": "root",
+      "mutation": "root-network",
+      "expectedHex": "904a8208873e6b2fc758c8e30402d1b080f2a01fd4d3e94c30a185a2ae44cc20"
     },
     {
       "id": "bind-substituted-midnight-did-state-version-root",
       "operation": "root",
       "mutation": "root-state-version",
-      "expectedHex": "e0417ea7454e5d9da715be2a7e087aad0b01863ee6e6215a1ff267e6508fc20e"
+      "expectedHex": "a2ec890e637cb721764607a7ffee50694c3c95ddbe157171632d908986d5acce"
     },
     {
       "id": "bind-substituted-midnight-did-relationship-root",
       "operation": "root",
       "mutation": "root-relationship",
-      "expectedHex": "798ecfe01db4f533d922f76ec04b459993b50ed7fe0a42e91c64a20ee467bb1e"
+      "expectedHex": "968929949b41b56240e9fc68e64c84fc6ff8fdea9d126b3dc4b7c1d91bfda106"
     }
   ],
   "negative": [
@@ -93,13 +100,19 @@
       "id": "reject-off-curve-midnight-did-key",
       "operation": "validate",
       "mutation": "off-curve-key",
-      "errorIncludes": "unreachable"
+      "errorIncludes": "failed to decode for built-in type EmbeddedGroupAffine"
     },
     {
       "id": "reject-torsion-midnight-did-key",
       "operation": "validate",
       "mutation": "torsion-key",
       "errorIncludes": "unreachable"
+    },
+    {
+      "id": "reject-unsupported-midnight-did-network",
+      "operation": "validate",
+      "mutation": "unsupported-network",
+      "errorIncludes": "Unsupported Midnight DID network code"
     },
     {
       "id": "reject-zero-midnight-did-state-version",

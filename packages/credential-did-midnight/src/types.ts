@@ -6,13 +6,14 @@ import type {
   SignerRole,
   VerificationMethodRef,
   VerificationRelationship,
-} from "@midnight-ntwrk/credential-compact";
+} from "@midnightntwrk/credential-compact";
 import type {
   DIDDocumentMetadata,
   DIDKeyID,
+  MidnightNetwork,
   VerificationMethod,
-} from "@midnight-ntwrk/midnight-did-domain";
-import type { MidnightDIDString } from "@midnight-ntwrk/midnight-did-domain/midnight";
+} from "@midnightntwrk/midnight-did-domain";
+import type { MidnightDIDString } from "@midnightntwrk/midnight-did-domain/midnight";
 
 export type MidnightDIDVerificationRelationship =
   | "assertionMethod"
@@ -21,6 +22,7 @@ export type MidnightDIDVerificationRelationship =
 
 export type MidnightDIDMethodBinding = {
   readonly verificationMethodRef: VerificationMethodRef;
+  readonly networkCode: bigint;
   readonly publicKey: Proof["publicKey"];
   readonly didStateVersion: bigint;
   readonly verificationRelationship: VerificationRelationship;
@@ -56,6 +58,7 @@ export interface MidnightDIDResolutionSource {
 export type ResolveMidnightDIDMethodBindingOptions = {
   readonly resolver: MidnightDIDResolutionSource;
   readonly did: MidnightDIDString;
+  readonly expectedNetwork: MidnightNetwork;
   readonly verificationMethodId: string;
   readonly relationship: MidnightDIDVerificationRelationship;
 };

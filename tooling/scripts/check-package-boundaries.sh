@@ -51,7 +51,7 @@ const readManifest = (path) => JSON.parse(readFileSync(path, "utf8"));
 const model = readManifest("packages/core/model/package.json");
 const compact = readManifest("packages/core/compact/package.json");
 const didBinding = readManifest("packages/credential-did-midnight/package.json");
-const internalPrefix = "@midnight-ntwrk/credential-";
+const internalPrefix = "@midnightntwrk/credential-";
 const internalDependencies = (manifest) =>
   Object.keys(manifest.dependencies ?? {}).filter((name) =>
     name.startsWith(internalPrefix),
@@ -64,8 +64,8 @@ for (const manifest of [model, compact]) {
 }
 if (
   JSON.stringify(internalDependencies(didBinding)) !==
-    JSON.stringify(["@midnight-ntwrk/credential-compact"]) ||
-  didBinding.dependencies["@midnight-ntwrk/credential-compact"] !==
+    JSON.stringify(["@midnightntwrk/credential-compact"]) ||
+  didBinding.dependencies["@midnightntwrk/credential-compact"] !==
     "workspace:*"
 ) {
   throw new Error(

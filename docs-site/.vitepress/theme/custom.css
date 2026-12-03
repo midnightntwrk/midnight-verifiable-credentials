@@ -112,6 +112,19 @@ body,
   text-underline-offset: 0.18em;
 }
 
+.vp-doc .mermaid {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.vp-doc .mermaid svg[aria-roledescription="sequence"] {
+  min-width: 860px;
+}
+
+.vp-doc .mermaid svg[aria-roledescription="flowchart-v2"] {
+  min-width: 512px;
+}
+
 .VPSidebarItem.is-active > .item .text,
 .VPSidebarItem .item:hover .text {
   color: var(--midnight-text);

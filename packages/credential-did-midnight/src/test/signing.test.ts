@@ -1,7 +1,7 @@
 import {
   type Proof,
   pureCircuits as credentialPureCircuits,
-} from "@midnight-ntwrk/credential-compact";
+} from "@midnightntwrk/credential-compact";
 import {
   createMidnightDIDDocument,
   createMidnightDIDString,
@@ -9,12 +9,12 @@ import {
   type MidnightDIDResolverInterface,
   MidnightNetwork,
   parseContractAddress,
-} from "@midnight-ntwrk/midnight-did";
-import { VerificationMethodType } from "@midnight-ntwrk/midnight-did-domain";
+} from "@midnightntwrk/midnight-did";
+import { VerificationMethodType } from "@midnightntwrk/midnight-did-domain";
 import {
   deriveJubjubPublicKey,
   seedBytesToJubjubSecretScalar,
-} from "@midnight-ntwrk/midnight-did-jubjub-schnorr";
+} from "@midnightntwrk/midnight-did-jubjub-schnorr";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -61,6 +61,7 @@ const challengeHash = bytes(0xb2);
 describe("Midnight DID proof signing", () => {
   it("signs a credential proof with a resolved Midnight DID key", async () => {
     const methodBinding = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver,
       did,
       verificationMethodId: "#proof-key",
@@ -100,6 +101,7 @@ describe("Midnight DID proof signing", () => {
 
   it("signs a presentation proof and rejects signature substitution", async () => {
     const methodBinding = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver,
       did,
       verificationMethodId: "#proof-key",
@@ -169,12 +171,14 @@ describe("Midnight DID proof signing", () => {
 
   it("rejects wrong keys, relationships, and malformed signed inputs", async () => {
     const assertionMethod = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver,
       did,
       verificationMethodId: "#proof-key",
       relationship: "assertionMethod",
     });
     const authentication = await resolveMidnightDIDMethodBinding({
+      expectedNetwork: MidnightNetwork.Testnet,
       resolver,
       did,
       verificationMethodId: "#proof-key",

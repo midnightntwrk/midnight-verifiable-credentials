@@ -180,7 +180,7 @@ test("rejects broad and duplicate policy exceptions", () => {
     () =>
       validateRootPnpmSupplyPolicy({
         ...validPolicy,
-        minimumReleaseAgeExclude: ["@midnight-ntwrk/*"],
+        minimumReleaseAgeExclude: ["@midnightntwrk/*"],
       }),
     /must not contain broad selector/,
   );
@@ -432,7 +432,7 @@ test("preserves root policy for local clean consumers", () => {
     createConsumerPnpmWorkspace({
       rootPolicy: validateRootPnpmSupplyPolicy(validPolicy),
       overrides: {
-        "@midnight-ntwrk/credential-model": "file:./vendor/model.tgz",
+        "@midnightntwrk/credential-model": "file:./vendor/model.tgz",
       },
     }),
   );
@@ -444,7 +444,7 @@ test("preserves root policy for local clean consumers", () => {
   assert.deepEqual(workspace.allowBuilds, { esbuild: true });
   assert.deepEqual(workspace.overrides, {
     ...validPolicy.overrides,
-    "@midnight-ntwrk/credential-model": "file:./vendor/model.tgz",
+    "@midnightntwrk/credential-model": "file:./vendor/model.tgz",
   });
   assert.equal(workspace.blockExoticSubdeps, true);
   assert.equal(workspace.dangerouslyAllowAllBuilds, false);
@@ -465,20 +465,20 @@ test("exempts only the published package version in registry mode", () => {
       rootPolicy: validateRootPnpmSupplyPolicy({
         ...validPolicy,
         minimumReleaseAgeExclude: [
-          "@midnight-ntwrk/credential-model@0.2.0",
+          "@midnightntwrk/credential-model@0.2.0",
         ],
       }),
       publishedPackageNames: [
-        "@midnight-ntwrk/credential-model",
-        "@midnight-ntwrk/credential-compact",
+        "@midnightntwrk/credential-model",
+        "@midnightntwrk/credential-compact",
       ],
       expectedVersion: "0.3.0-rc.1",
     }),
   );
 
   assert.deepEqual(workspace.minimumReleaseAgeExclude, [
-    "@midnight-ntwrk/credential-model@0.2.0 || 0.3.0-rc.1",
-    "@midnight-ntwrk/credential-compact@0.3.0-rc.1",
+    "@midnightntwrk/credential-model@0.2.0 || 0.3.0-rc.1",
+    "@midnightntwrk/credential-compact@0.3.0-rc.1",
   ]);
 
   const unchangedWorkspace = JSON.parse(
@@ -486,14 +486,14 @@ test("exempts only the published package version in registry mode", () => {
       rootPolicy: validateRootPnpmSupplyPolicy({
         ...validPolicy,
         minimumReleaseAgeExclude: [
-          "@midnight-ntwrk/credential-model@0.3.0-rc.1",
+          "@midnightntwrk/credential-model@0.3.0-rc.1",
         ],
       }),
-      publishedPackageNames: ["@midnight-ntwrk/credential-model"],
+      publishedPackageNames: ["@midnightntwrk/credential-model"],
       expectedVersion: "0.3.0-rc.1",
     }),
   );
   assert.deepEqual(unchangedWorkspace.minimumReleaseAgeExclude, [
-    "@midnight-ntwrk/credential-model@0.3.0-rc.1",
+    "@midnightntwrk/credential-model@0.3.0-rc.1",
   ]);
 });
