@@ -11,13 +11,14 @@ credential schema implementation, proof artifact, or registry authority.
 ## Install
 
 ```bash
-# Pin the published prerelease.
-pnpm add -E @midnightntwrk/credential-compact@1.0.0-rc3
+# Pin the published stable release.
+pnpm add -E @midnightntwrk/credential-compact@1.0.0
 ```
 
-The new scope published `1.0.0-rc3` under the `rc` tag on 2026-12-01. Keep every package in the VC graph on
-the same version. The RC is a prerelease. Inspect registry tags before selecting
-a stable or release-candidate version:
+The new scope published stable `1.0.0` under `latest` on 2026-12-03. Keep every
+package in the VC graph on the same exact version. The earlier `1.0.0-rc3`
+remains under `rc` for explicit evaluation. Inspect registry tags before
+selecting a version:
 
 ```bash
 npm view @midnightntwrk/credential-compact dist-tags --json

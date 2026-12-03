@@ -1,6 +1,7 @@
 # Packages
 
-The supported release graph contains three public packages.
+The supported [1.0.0 release](https://github.com/midnightntwrk/midnight-verifiable-credentials/releases/tag/v1.0.0)
+contains three public packages. Pin one exact version across the package graph.
 
 | Package                                                   | Runtime                    | Primary consumer                            |
 | --------------------------------------------------------- | -------------------------- | ------------------------------------------- |

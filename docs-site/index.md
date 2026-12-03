@@ -8,6 +8,9 @@ the reusable packages published by this repository. Concrete credential
 implementations, protocols, wallets, applications, and deployment environments
 belong in independently versioned consumer repositories.
 
+Package version `1.0.0` is stable; the normative VC/VP specification remains
+at `0.2-draft` and is a working draft.
+
 ## Start Here
 
 - [Read the core specification](/spec/)
@@ -27,9 +30,10 @@ belong in independently versioned consumer repositories.
 The packages are intentionally small, composable building blocks. None defines
 an issuance or presentation protocol.
 
-The new npm scope has `1.0.0-rc3` under the `rc` tag; `latest` remains
-`1.0.0-rc2` (registry verified 2026-12-01). The
-[quickstart](/guide/quickstart) explains pinned prerelease installation.
+All three packages have stable `1.0.0` under the `latest` npm tag (registry
+verified 2026-12-03). Start with the [exact-version quickstart](/guide/quickstart)
+and read the [1.0.0 release notes](https://github.com/midnightntwrk/midnight-verifiable-credentials/releases/tag/v1.0.0)
+for upgrade and compatibility details.
 
 ## Trust Boundary
 

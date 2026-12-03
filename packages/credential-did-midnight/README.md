@@ -12,14 +12,15 @@ See [`CHANGELOG.md`](./CHANGELOG.md) for package release history.
 ## Install
 
 ```bash
-# Pin the published prerelease.
-pnpm add -E @midnightntwrk/credential-did-midnight@1.0.0-rc3
+# Pin the published stable release.
+pnpm add -E @midnightntwrk/credential-did-midnight@1.0.0
 ```
 
-The new scope published `1.0.0-rc3` under the `rc` tag on 2026-12-01. It installs the matching Compact core
-dependency; keep the model and Compact packages on that same version. The RC is
-a prerelease. Inspect the moving registry tags before selecting a stable or
-release-candidate graph.
+The new scope published stable `1.0.0` under `latest` on 2026-12-03. It installs
+the matching Compact core dependency; keep the model and Compact packages on
+that same exact version. The earlier `1.0.0-rc3` remains under `rc` with DID
+RC3 dependencies and must not be mixed with the stable graph. Inspect the
+moving registry tags before selecting a version.
 
 The TypeScript adapter resolves an on-chain `did:midnight` document through an
 injected structural `MidnightDIDResolutionSource`. The published
