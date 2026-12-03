@@ -24,6 +24,8 @@ overrides:
   js-yaml: 4.3.2
   # Mermaid 11 permits vulnerable KaTeX 0.16; use patched 0.18.10 (GHSA-238p-pmpm-9mq7).
   katex: 0.18.10
+  # GHSA-g3hv-75wg-m249: retain main's patched minimatch pin across tooling updates.
+  minimatch: 11.0.9
   postcss: 8.5.23
   # Patch-only high-advisory remediation; no intake-policy exception.
   source-map-js: 1.2.2
