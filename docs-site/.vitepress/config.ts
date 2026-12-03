@@ -29,6 +29,10 @@ export default withMermaid(defineConfig({
       { text: "Specification", link: "/spec/" },
       { text: "Conformance", link: "/conformance/" },
       { text: "Packages", link: "/packages/" },
+      {
+        text: "Releases",
+        link: "https://github.com/midnightntwrk/midnight-verifiable-credentials/releases",
+      },
       { text: "Development", link: "/development/" },
       {
         text: "GitHub",

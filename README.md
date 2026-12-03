@@ -11,6 +11,9 @@ contain concrete credential schemas, general adapter frameworks, product use
 cases, applications, exchange protocols, or deployment environments. Those
 belong in independently versioned consumer repositories.
 
+Package version `1.0.0` is stable; the normative VC/VP specification remains
+at `0.2-draft` and is a working draft.
+
 ## Start here
 
 - [Published documentation](https://midnightntwrk.github.io/midnight-verifiable-credentials/)
@@ -23,6 +26,7 @@ belong in independently versioned consumer repositories.
 - [Midnight DID binding decision](./docs/decisions/0017-midnight-did-binding-extension.md)
 - [Credential schema model decision](./docs/decisions/0018-credential-schema-model.md)
 - [npm publication runbook](./docs/guides/npmjs-publication.md)
+- [VC Core 1.0.0 release](https://github.com/midnightntwrk/midnight-verifiable-credentials/releases/tag/v1.0.0)
 
 ## Packages
 
@@ -34,8 +38,8 @@ belong in independently versioned consumer repositories.
 
 All three packages are in the executable publication allowlist, and their
 packed artifacts pass build and clean-consumer checks. They are ESM-only
-and follow semantic versioning; the planned 1.0 release candidate is still a
-prerelease, not a published stable release.
+and follow semantic versioning. The first stable release is
+[VC Core 1.0.0](https://github.com/midnightntwrk/midnight-verifiable-credentials/releases/tag/v1.0.0).
 
 Use the smallest package that owns the required boundary. A concrete credential
 repository normally depends on both: `credential-model` describes its schema,
@@ -51,19 +55,19 @@ packages and must not import this repository's source or generated internals.
 
 ## Release channels
 
-The source package graph uses the `1.0.0` release base. The new npm scope has
-`1.0.0-rc3` under `rc`, while `latest` remains `1.0.0-rc2`; neither tag points
-to a stable release (registry verified 2026-12-01). Install exact prerelease
-versions:
+The three packages are published at `1.0.0` under `latest` (registry verified
+2026-12-03). Pin exact stable versions so a consumer resolves one tested cohort:
 
 ```bash
 pnpm add -E \
-  @midnightntwrk/credential-model@1.0.0-rc3 \
-  @midnightntwrk/credential-compact@1.0.0-rc3
+  @midnightntwrk/credential-model@1.0.0 \
+  @midnightntwrk/credential-compact@1.0.0
 ```
 
-Add `@midnightntwrk/credential-did-midnight@1.0.0-rc3` only when the schema
-implementation or consumer uses Midnight DID methods. This is a prerelease.
+Add `@midnightntwrk/credential-did-midnight@1.0.0` only when the schema
+implementation or consumer uses Midnight DID methods. The historical RC3
+remains under the `rc` tag for explicit evaluation; it has a different DID
+dependency graph and must not be mixed with the stable packages.
 See the [quickstart](https://midnightntwrk.github.io/midnight-verifiable-credentials/guide/quickstart)
 for guarded stable and RC installation.
 

@@ -2,12 +2,14 @@
 
 ## Unreleased
 
+## 1.0.0 - 2026-12-03
+
 - Pin the domain, Schnorr, development resolver, and transitive contract
   dependencies to the published Midnight DID `1.0.0` cohort.
 
 - Validate the published Midnight DID `1.0.0-rc4` domain, Schnorr, resolver,
-  and transitive contract cohort. The VC RC3 package remains published with
-  RC3 pins; this source change prepares a later candidate.
+  and transitive contract cohort before the stable repin. The published VC RC3
+  tarballs retain their earlier DID RC3 pins.
 
 - BREAKING: require an expected Midnight DID network at resolution and commit
   a fixed network code to each method binding and root. Recompute and
@@ -36,9 +38,9 @@
   and keys together. Strict consumers and bounded native signer proof tests
   pass; see the migration guide for exact evidence and live-support limits.
 
-- Advance the package manifest to the `1.0.0` release base for the planned
-  `1.0.0-rc1` candidate and update the packed composition fixture for the flat
-  credential schema model; no version is published by this preparation.
+- Keep the package manifest at the `1.0.0` stable release base and update the
+  packed composition fixture for the flat credential schema model; publication
+  still requires the protected npm workflow.
 
 ## 0.3.0 - 2026-10-01
 

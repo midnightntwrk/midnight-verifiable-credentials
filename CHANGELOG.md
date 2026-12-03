@@ -6,18 +6,31 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-03
+
+The three supported packages were published by the protected
+[1.0.0 workflow](https://github.com/midnightntwrk/midnight-verifiable-credentials/actions/runs/47119217549)
+from the tagged `main` commit. See the [release record](./docs/releases/v1.0.0.md)
+for artifact, registry, and provenance evidence.
+
 ### Changed
 
 - BREAKING: replace credential-family metadata with one flat credential schema
   definition and rename the public TypeScript validation API;
-- advance the package graph release base to `1.0.0` for the planned
-  `1.0.0-rc1` candidate, superseding the unpublished `0.4.0` target without
-  changing the credential schema migration; this is preparation, not publication;
-- select Compact `0.36.0`, runtime `0.21.0`, and Midnight DID `1.0.0-rc1`;
+- set the three supported `@midnightntwrk` package manifests to the `1.0.0`
+  stable release base;
+- select Compact `0.36.0`, runtime `0.21.0`, and published Midnight DID
+  `1.0.0` stable dependencies; bind the expected DID network into method roots;
   BREAKING: packed build metadata uses schema 2 with explicit backend and public
   Ledger9 identities, so downstream artifacts and keys must be rebuilt together.
   See the [Ledger9 migration guide](./docs/guides/ledger9-migration.md) for bounded
   native signer proof evidence and live-integration limits.
+
+### Added
+
+- document supported VC Core primitives, consumer responsibilities, an
+  illustrative age-eligibility journey, verification outcomes, and credential
+  lifecycle behavior in the developer guide.
 
 ## [0.3.0] - 2026-10-01
 

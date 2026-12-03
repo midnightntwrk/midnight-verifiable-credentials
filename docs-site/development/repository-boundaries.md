@@ -21,10 +21,11 @@ This documentation site is built entirely from this repository. The
 
 ## DID compatibility baseline
 
-The selected issue-754 migration aligns the optional binding with exact public
-`midnight-did` domain/Schnorr `1.0.0-rc3` packages and uses DID RC3 as a
-development compatibility dependency. Strict selected-runtime consumers and
-bounded native signer proofs pass; see the [migration guide](/development/ledger9-migration).
+The stable VC `1.0.0` optional binding pins the published Midnight DID `1.0.0`
+domain and Schnorr packages, with the DID resolver as a development dependency.
+Strict packed consumers passed; the earlier bounded native signer proof covers
+the selected compiler/runtime profile but was not repeated for the final DID
+stable graph. See the [migration guide](/development/ledger9-migration).
 The core remains independent of DID packages. An application owns resolver
 configuration, DID lifecycle and snapshot trust; the thin binding maps canonical
 methods into the core's fixed-width `VerificationMethodRef`. Do not add DID-api,

@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- Align public Ledger 9 support metadata with the published DID RC3 Schnorr
+## 1.0.0 - 2026-12-03
+
+- Align public Ledger 9 support metadata with the published DID 1.0.0 Schnorr
   dependency at `@midnightntwrk/ledger-v9@1.0.2`; the Compact compiler,
   backend, runtime and circuit semantics remain on the selected profile.
 
@@ -23,8 +25,8 @@
   and keys together. Strict consumers and bounded native signer proof tests
   pass; see the migration guide for exact evidence and live-support limits.
 
-- Advance the package manifest to the `1.0.0` release base for the planned
-  `1.0.0-rc1` candidate; no version is published by this preparation. The schema
+- Keep the package manifest at the `1.0.0` stable release base pending the
+  protected npm publication workflow. The schema
   terminology migration itself does not change this package's runtime behavior.
 
 ## 0.3.0 - 2026-10-01

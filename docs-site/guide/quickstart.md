@@ -6,31 +6,31 @@
 - A pnpm version compatible with the consumer workspace; repository
   contributors use pnpm 11.25.0
 - Selected Ledger9 migration: Compact `0.36.0` / runtime `0.21.0`, measured
-  backend `zkir-3.2.0-rc.2`. Published VC RC3 contains DID RC3 dependencies;
-  current source pins published DID 1.0.0 for the stable VC candidate. Strict
-  packed consumers pass against that stable DID source graph. The earlier
-  bounded native signer proof evidence covers the compiler/runtime profile
-  separately and has not been rerun with DID 1.0.0. Read the
+  backend `zkir-3.2.0-rc.2`. Published VC `1.0.0` pins published DID `1.0.0`
+  where the optional binding needs it. Strict packed consumers pass against
+  that stable graph. The earlier bounded native signer proof evidence covers
+  the compiler/runtime profile separately and has not been rerun with the
+  final DID `1.0.0` graph. Read the
   [migration guide](/development/ledger9-migration) before adopting it.
   Do not mix older generated keys/artifacts or interpret compiler backend
   identity as the public `@midnightntwrk/ledger-v9@1.0.2` npm version.
 
 ## Install
 
-This source tree uses the `1.0.0` release base. The examples pin the published
-`1.0.0-rc3` prerelease. Install only the boundaries the consumer needs:
+The examples pin the published stable `1.0.0` package cohort. Install only the
+boundaries the consumer needs:
 
 ```bash
 # Metadata only
-pnpm add -E @midnightntwrk/credential-model@1.0.0-rc3
+pnpm add -E @midnightntwrk/credential-model@1.0.0
 
 # Metadata plus schema-neutral Compact primitives
 pnpm add -E \
-  @midnightntwrk/credential-model@1.0.0-rc3 \
-  @midnightntwrk/credential-compact@1.0.0-rc3
+  @midnightntwrk/credential-model@1.0.0 \
+  @midnightntwrk/credential-compact@1.0.0
 
 # Add only for did:midnight method binding
-pnpm add -E @midnightntwrk/credential-did-midnight@1.0.0-rc3
+pnpm add -E @midnightntwrk/credential-did-midnight@1.0.0
 ```
 
 The packages do not provide a concrete credential implementation, wallet flow, exchange
@@ -41,12 +41,12 @@ Use [Build with VC Core](/guide/build-with-vc-core) to see the shipped
 capabilities, the checks a verifier must add, and an annotated age-eligibility
 journey before choosing an application architecture.
 
-On 2026-12-01, `rc` points to `1.0.0-rc3` and `latest` remains
-`1.0.0-rc2`; no stable release exists under this scope yet.
+As verified on 2026-12-03, `latest` points to `1.0.0` for all three packages.
+The `rc` tag still points to `1.0.0-rc3`, which has a different DID dependency
+graph. Keep stable and RC packages separate.
 
-For release-sensitive automation, this guarded function demonstrates installing
-a published stable graph. It verifies every immutable version before recording
-it exactly; it does not publish or promote the planned candidate:
+For release-sensitive automation, this guarded function verifies each
+immutable stable version before recording the exact cohort:
 
 ```bash
 install_stable_graph() (
@@ -75,11 +75,12 @@ install_stable_graph() (
     "@midnightntwrk/credential-did-midnight@${EXPECTED_STABLE}"
 )
 
-# Invoke with an exact version once a stable release exists.
+# In a consumer project, invoke as: install_stable_graph 1.0.0
 ```
 
 Keep the package graph on one exact version for reproducible consumer
-builds. The moving `rc` dist-tag may identify a prerelease older or newer than
+builds. To evaluate an RC intentionally, the moving `rc` dist-tag may identify
+a prerelease older or newer than
 `latest`; inspect it before opting in:
 
 ```bash
