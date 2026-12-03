@@ -23,19 +23,17 @@ release-candidate graph.
 
 The TypeScript adapter resolves an on-chain `did:midnight` document through an
 injected structural `MidnightDIDResolutionSource`. The published
-`@midnightntwrk/midnight-did` RC4 resolver retains that interface, but the
-full resolver implementation is not a runtime dependency of this package. The
-adapter binds a subject-owned native Jubjub verification method to the core
+`@midnightntwrk/midnight-did` 1.0.0 resolver implements that interface. The
+adapter consumes a resolution source supplied by the application and binds a subject-owned native Jubjub verification method to the core
 `VerificationMethodRef`, an explicit expected network, the observed DID state version, and one supported
 verification relationship. Bounded software helpers can sign credential and
 presentation proofs with that method. The package does not store keys, deploy
 or mutate a DID, select a trust policy, or call another contract.
 
-The selected source profile is Midnight DID `1.0.0-rc4`, retaining the
-canonical 0.7 coordinate codec. Strict packed RC4 consumers pass. The bounded
-native signer proof evidence covers the compiler/runtime profile separately and
-has not been rerun with RC4; see the
-[Ledger9 migration guide](../../docs/guides/ledger9-migration.md).
+The selected source profile is published Midnight DID `1.0.0` with the
+canonical 0.7 coordinate codec. The
+[Ledger9 migration guide](../../docs/guides/ledger9-migration.md) records
+the tested package cohort and the limits of the native proof evidence.
 Jubjub JWK coordinates
 are canonical unpadded base64url of exactly 32 unsigned big-endian bytes and
 are decoded with `@midnightntwrk/midnight-did-domain`'s public codec. Persisted
@@ -246,11 +244,11 @@ establish live provider or deployment support.
 ## Compatibility and support
 
 - The TypeScript surface is ESM-only and supports Node.js 24 or newer.
-- The selected source adapter profile is Midnight DID `1.0.0-rc4`, with canonical
+- The selected source adapter profile is Midnight DID `1.0.0`, with canonical
   0.7-compatible coordinates; it is not compatible with raw
   0.6 little-endian DID-document snapshots.
 - Both Compact packages select compiler `0.36.0` / runtime `0.21.0` together.
-  Use exact published DID domain/Schnorr RC4 packages, never sibling sources.
+  Install the exact published DID domain and Schnorr `1.0.0` packages.
   Ledger8 DIDs require explicit application migration/rebinding, not a
   transparent history-preserving upgrade. See the migration guide for limits.
 - During `0.x`, breaking API changes may ship in a minor release. Keep exact

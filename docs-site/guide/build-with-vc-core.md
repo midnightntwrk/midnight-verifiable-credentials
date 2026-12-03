@@ -7,7 +7,7 @@ on their own. This guide follows the boundary in the
 [core-only decision](/architecture/core-only).
 
 **Release context.** The published VC packages are at 1.0.0-rc3 under the
-**rc** npm tag. The current source uses Midnight DID 1.0.0-rc4; it does not
+**rc** npm tag. The current source uses published Midnight DID 1.0.0; it does not
 change the dependencies inside the already published VC RC3 tarballs.
 [Install one exact VC package cohort](/guide/quickstart#install) before
 composing it. The release-specific facts here must be checked again when

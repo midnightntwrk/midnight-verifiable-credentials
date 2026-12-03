@@ -51,12 +51,12 @@
   "dependencies": {
     "@midnight-ntwrk/compact-runtime": "0.21.0",
     "@midnightntwrk/credential-compact": "workspace:*",
-    "@midnightntwrk/midnight-did-domain": "1.0.0-rc4",
-    "@midnightntwrk/midnight-did-jubjub-schnorr": "1.0.0-rc4",
+    "@midnightntwrk/midnight-did-domain": "1.0.0",
+    "@midnightntwrk/midnight-did-jubjub-schnorr": "1.0.0",
     "@noble/hashes": "^2.2.0"
   },
   "devDependencies": {
-    "@midnightntwrk/midnight-did": "1.0.0-rc4"
+    "@midnightntwrk/midnight-did": "1.0.0"
   },
   "files": [
     "dist/**",

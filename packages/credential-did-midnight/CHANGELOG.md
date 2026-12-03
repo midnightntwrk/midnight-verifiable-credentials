@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Pin the domain, Schnorr, development resolver, and transitive contract
+  dependencies to the published Midnight DID `1.0.0` cohort.
+
 - Validate the published Midnight DID `1.0.0-rc4` domain, Schnorr, resolver,
   and transitive contract cohort. The VC RC3 package remains published with
   RC3 pins; this source change prepares a later candidate.

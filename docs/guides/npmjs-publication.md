@@ -121,11 +121,10 @@ Use the existing undotted `-rcN` spelling, matching the
 and this repository's earlier npm RCs. Both `-rc1` and `-rc.1` are valid
 [SemVer prereleases](https://semver.org/spec/v2.0.0.html#spec-item-9), but they
 are distinct versions. Do not mix suffixes within this release sequence. The
-DID binding pins exact new-scope DID RC4 direct and development dependencies,
-with Ledger 9 `1.0.2`. The exact DID RC4 release-age exceptions in
+DID binding now pins exact `@midnightntwrk` DID `1.0.0` dependencies with
+Ledger 9 `1.0.2`. The exact stable DID release-age exceptions in
 `pnpm-workspace.yaml` require maintainer review and removal after
-2026-12-09 09:50 UTC. A Git tag is a separate release action; npm RC3 has no
-`v` prefix.
+2026-12-09 13:51 UTC. The npm RC3 version is `1.0.0-rc3`.
 
 Keep committed manifests at the stable base, not the suffixed version. The RC3
 preflight used this read-only candidate check:
@@ -172,17 +171,17 @@ Automatic publication on pushes is intentionally disabled.
 
 ## Stable publication
 
-For the first stable release, keep the root and supported package manifests at
-the approved `1.0.0` base. Wait for the upstream Midnight DID `1.0.0` stable
-package cohort, then repin and validate the VC binding before promotion:
+For stable publication, keep the root and supported package manifests at the
+approved `1.0.0` base. The current source uses the published DID `1.0.0`
+cohort. Review the stable intake and validate the binding before promotion.
 
-| VC source edge | Current RC4 source pin | Stable handoff pin |
-| --- | --- | --- |
-| Adapter runtime: `@midnightntwrk/midnight-did-domain` | `1.0.0-rc4` | `1.0.0` |
-| Adapter runtime: `@midnightntwrk/midnight-did-jubjub-schnorr` | `1.0.0-rc4` | `1.0.0` |
-| Adapter development: `@midnightntwrk/midnight-did` | `1.0.0-rc4` | `1.0.0` |
-| Resolved transitive: `@midnightntwrk/midnight-did-contract` | `1.0.0-rc4` | `1.0.0` |
-| Packed adapter dependency: `@midnightntwrk/credential-compact` | `1.0.0-rc3` | `1.0.0` |
+| VC source edge | Stable release pin |
+| --- | --- |
+| Adapter runtime: `@midnightntwrk/midnight-did-domain` | `1.0.0` |
+| Adapter runtime: `@midnightntwrk/midnight-did-jubjub-schnorr` | `1.0.0` |
+| Adapter development: `@midnightntwrk/midnight-did` | `1.0.0` |
+| Resolved transitive: `@midnightntwrk/midnight-did-contract` | `1.0.0` |
+| Packed adapter dependency: `@midnightntwrk/credential-compact` | `1.0.0` |
 
 The Compact edge remains `workspace:*` in source and is rewritten to the exact
 VC version in each published tarball. Refresh the lockfile and Nix pnpm hash,

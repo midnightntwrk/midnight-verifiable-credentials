@@ -7,10 +7,10 @@
   contributors use pnpm 11.25.0
 - Selected Ledger9 migration: Compact `0.36.0` / runtime `0.21.0`, measured
   backend `zkir-3.2.0-rc.2`. Published VC RC3 contains DID RC3 dependencies;
-  current source pins DID RC4 for a later VC candidate. Strict packed
-  consumers pass against that RC4 source graph. The earlier bounded native
-  signer proof evidence covers the compiler/runtime profile separately and
-  has not been rerun with DID RC4. Read the
+  current source pins published DID 1.0.0 for the stable VC candidate. Strict
+  packed consumers pass against that stable DID source graph. The earlier
+  bounded native signer proof evidence covers the compiler/runtime profile
+  separately and has not been rerun with DID 1.0.0. Read the
   [migration guide](/development/ledger9-migration) before adopting it.
   Do not mix older generated keys/artifacts or interpret compiler backend
   identity as the public `@midnightntwrk/ledger-v9@1.0.2` npm version.

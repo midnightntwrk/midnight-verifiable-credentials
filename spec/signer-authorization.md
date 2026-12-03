@@ -76,10 +76,10 @@ Jubjub prime-subgroup points and MUST NOT be the identity point.
 ### Midnight DID method references
 
 The published VC RC3 selected DID RC3, while current source pins the exact
-published DID RC4 cohort. Both retain canonical 0.7 big-endian Jubjub
-coordinates. Strict packed consumers pass on the RC4 source graph. The earlier
+published DID 1.0.0 cohort. Both retain canonical 0.7 big-endian Jubjub
+coordinates. Strict packed consumers pass on the stable DID source graph. The earlier
 bounded native signer proof evidence covers the compiler/runtime profile
-separately and has not been rerun with DID RC4; see the documented limits in the
+separately and has not been rerun with DID 1.0.0; see the documented limits in the
 [migration gates](../docs/guides/ledger9-migration.md). The optional
 `@midnightntwrk/credential-did-midnight` package owns the deterministic mapping
 and structural Compact binding. Consumers still own resolver configuration,
