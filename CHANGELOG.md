@@ -6,10 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-## [1.0.0] - Pending publication
+## [1.0.0] - 2026-12-03
 
-This entry describes the prepared stable source. The date and release evidence
-will be added after the protected npm publication is verified.
+The three supported packages were published by the protected
+[1.0.0 workflow](https://github.com/midnightntwrk/midnight-verifiable-credentials/actions/runs/47119217549)
+from the tagged `main` commit. See the [release record](./docs/releases/v1.0.0.md)
+for artifact, registry, and provenance evidence.
 
 ### Changed
 

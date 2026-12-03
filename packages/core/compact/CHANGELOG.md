@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## 1.0.0 - Pending publication
+## 1.0.0 - 2026-12-03
 
 - Align public Ledger 9 support metadata with the published DID 1.0.0 Schnorr
   dependency at `@midnightntwrk/ledger-v9@1.0.2`; the Compact compiler,
