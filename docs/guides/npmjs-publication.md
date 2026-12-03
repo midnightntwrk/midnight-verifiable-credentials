@@ -99,12 +99,12 @@ registry state is triaged explicitly.
 
 ## Prerelease publication
 
-Published channels for the new scope (registry verified 2026-12-01):
+Published channels for the new scope (registry verified 2026-12-03):
 
 | Channel | Version | Meaning |
 | --- | --- | --- |
-| `latest` | `1.0.0-rc2` | Earlier RC exposed by the current tag, not a stable release |
-| `rc` | `1.0.0-rc3` | Current evaluation release |
+| `latest` | `1.0.0` | First stable release; see the [GitHub release](https://github.com/midnightntwrk/midnight-verifiable-credentials/releases/tag/v1.0.0) |
+| `rc` | `1.0.0-rc3` | Preserved evaluation release |
 
 Update this table and all guarded install examples only after registry
 verification succeeds. Cutting a changelog section or merging a release PR does
