@@ -70,8 +70,8 @@ importers:
   packages/core/compact:
     dependencies:
       '@midnight-ntwrk/compact-runtime':
-        specifier: 0.21.0
-        version: 0.21.0
+        specifier: 0.22.0
+        version: 0.22.0
     devDependencies:
       fast-check:
         specifier: ^4.11.0
@@ -82,8 +82,8 @@ importers:
   packages/credential-did-midnight:
     dependencies:
       '@midnight-ntwrk/compact-runtime':
-        specifier: 0.21.0
-        version: 0.21.0
+        specifier: 0.22.0
+        version: 0.22.0
       '@midnightntwrk/credential-compact':
         specifier: workspace:*
         version: link:../core/compact
@@ -508,6 +508,9 @@ packages:
   '@midnight-ntwrk/compact-runtime@0.21.0':
     resolution: {integrity: sha512-M0tAjLul3nUhdAz8ZLV7BrNGR59Rg2l05pMOBwywPKlyJGqxsVhwB6+mpXXb6hnsgIJlwNQoezqLmaqnFM4S0g==}
 
+  '@midnight-ntwrk/compact-runtime@0.22.0':
+    resolution: {integrity: sha512-U8Sz0pPIAwzvslgYRp/u5oBemtsE1yp4YZVr0onIqKRFp9EuBD6CkTFmzf5JtFK7f8yM94pKRkuL3/kCx6NRDg==}
+
   '@midnightntwrk/ledger-v9@1.0.2':
     resolution: {integrity: sha512-rj4SBGSwFtNbVTi9GG+V7XV4FB5rm0pFiSAmQFamcubNHRChfSNzhCNbrDlOyoa3XLCrwldtcA9kU0Wd7D8JCg==}
 
@@ -529,6 +532,9 @@ packages:
 
   '@midnightntwrk/onchain-runtime-v4@4.0.1':
     resolution: {integrity: sha512-drKRjU8FfrjXFuQXnTvoTwy2/MqBOUDKmJ2mJApcjHTfy4Og/OvYJ0pWm5+aJ7rhAFVyWn9yrIuz6zJPyAa0RQ==}
+
+  '@midnightntwrk/onchain-runtime-v4@4.0.2':
+    resolution: {integrity: sha512-Y5IcEZjr3LvQbQSGaiZsaVjGtHSLWS5rF9HsYZnjKDmbPxmW3XzjvHrHOkKxVKLmNohb8NPUrFTx1USwsE7jWw==}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     resolution: {integrity: sha512-oTXEIha4SsuXdTA4Iyskj0kpdx2yVXdhd75c2v3xGrHFfVMsbhTPZU/nMPL4sWKo4pBHm3aucLaqGlF696dTyQ==}
@@ -2374,6 +2380,14 @@ snapshots:
       '@types/object-inspect': 1.13.0
       object-inspect: 1.13.4
 
+  '@midnight-ntwrk/compact-runtime@0.22.0':
+    dependencies:
+      '@midnightntwrk/onchain-runtime-v4': 4.0.2
+      '@noble/curves': 2.4.0
+      '@noble/hashes': 2.4.0
+      '@types/object-inspect': 1.13.0
+      object-inspect: 1.13.4
+
   '@midnightntwrk/ledger-v9@1.0.2': {}
 
   '@midnightntwrk/midnight-did-contract@1.0.0':
@@ -2402,6 +2416,8 @@ snapshots:
       zod: 4.6.7
 
   '@midnightntwrk/onchain-runtime-v4@4.0.1': {}
+
+  '@midnightntwrk/onchain-runtime-v4@4.0.2': {}
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
