@@ -53,7 +53,7 @@
     "@midnightntwrk/credential-compact": "workspace:*",
     "@midnightntwrk/midnight-did-domain": "1.0.0",
     "@midnightntwrk/midnight-did-jubjub-schnorr": "1.0.0",
-    "@noble/hashes": "^2.2.0"
+    "@noble/hashes": "^2.5.1"
   },
   "devDependencies": {
     "@midnightntwrk/midnight-did": "1.0.0"
